@@ -53,7 +53,8 @@ function loadState(): PlannerState {
     if (!raw) return INITIAL();
     const st = JSON.parse(raw) as PlannerState;
     if (!st.scenarios?.length || !PLAYERS_BY_TEAM[st.teamId]) return INITIAL();
-    return { ...st, mode: "real" }; // on ouvre toujours sur le réel
+    // on ouvre toujours sur le réel de Torpédo
+    return { ...st, mode: "real", teamId: league.myTeamId, activeId: st.scenarios.find((x) => x.teamId === league.myTeamId)?.id ?? "" };
   } catch {
     return INITIAL();
   }
