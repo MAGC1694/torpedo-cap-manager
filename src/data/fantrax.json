@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-11T15:57:14.041Z",
+ "syncedAt": "2026-12-11T20:00:45.011Z",
  "leagueId": "1g2v4isomo2ukdb9",
  "teams": [
   {
@@ -120,6 +120,19 @@
      "age": 30,
      "salary": 11500000,
      "gp": 32,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "02unz",
+     "name": "Nick Schmaltz",
+     "nhlTeam": "UTA",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 30,
+     "salary": 8000000,
+     "gp": 20,
      "minorsEligible": false,
      "rookie": false
     },
@@ -264,19 +277,6 @@
      "salary": 886667,
      "gp": 25,
      "minorsEligible": true,
-     "rookie": false
-    },
-    {
-     "fantraxId": "02unz",
-     "name": "Nick Schmaltz",
-     "nhlTeam": "UTA",
-     "pos": "F",
-     "status": "IR",
-     "fantraxStatusId": "3",
-     "age": 30,
-     "salary": 8000000,
-     "gp": 20,
-     "minorsEligible": false,
      "rookie": false
     },
     {
@@ -527,7 +527,7 @@
      "rookie": false
     }
    ],
-   "capUsed": 133530332,
+   "capUsed": 141530332,
    "cap": 145000000,
    "floor": 116000000
   },
@@ -1756,7 +1756,7 @@
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "1",
-     "age": 28,
+     "age": 29,
      "salary": 9500000,
      "gp": 32,
      "minorsEligible": false,
@@ -2197,6 +2197,19 @@
      "age": 30,
      "salary": 5000000,
      "gp": 33,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "01zto",
+     "name": "Charlie Coyle",
+     "nhlTeam": "CBJ",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 34,
+     "salary": 6000000,
+     "gp": 29,
      "minorsEligible": false,
      "rookie": false
     },
@@ -2734,7 +2747,7 @@
      "rookie": false
     }
    ],
-   "capUsed": 134774524,
+   "capUsed": 140774524,
    "cap": 145000000,
    "floor": 116000000
   },
