@@ -126,7 +126,7 @@ export default function Dashboard() {
       <section className="card">
         <h2>Projection sur 5 ans</h2>
         <p className="muted small">
-          Hypothèses : les joueurs à l'IR reviennent dans l'alignement les saisons suivantes ; les mineures ne comptent pas.
+          Hypothèses : les joueurs à l'IR reviennent dans l'effectif les saisons suivantes ; le minor spot ne compte pas.
           Les contrats de durée inconnue ne sont <em>pas</em> comptés au-delà de cette saison (signalés par « ? »).
         </p>
         <div className="proj">
@@ -153,13 +153,13 @@ export default function Dashboard() {
       </section>
 
       <section className="card">
-        <h2>Alignement et simulateur</h2>
-        <p className="muted small">Change le statut d'un joueur, libère-le ou ajoute une signature : tout se recalcule en direct. Le scénario est gardé dans ce navigateur.</p>
+        <h2>Effectif et contrats</h2>
+        <p className="muted small">Pour planifier : le menu « ⋯ » d'un joueur permet de le libérer ou de le déplacer (IR, minor spot), et le formulaire du bas d'ajouter une acquisition. Tout se recalcule ; le scénario est gardé dans ce navigateur.</p>
         <div className="table-wrap">
           <table className="roster">
             <thead>
               <tr>
-                <th>#</th><th className="left">Nom</th><th className="left">Prénom</th><th>Pos</th><th>LNH</th><th>Âge</th><th>Statut</th>
+                <th>#</th><th className="left">Nom</th><th className="left">Prénom</th><th>Pos</th><th>LNH</th><th>Âge</th>
                 {league.seasons.map((s) => <th key={s.id}>{s.id.slice(2)}</th>)}
                 <th />
               </tr>
@@ -171,12 +171,12 @@ export default function Dashboard() {
               return (
                 <tbody key={sec.key} className={`sec sec-${sec.key}`}>
                   <tr className="group">
-                    <td colSpan={8 + league.seasons.length}>
+                    <td colSpan={7 + league.seasons.length}>
                       {sec.title} <span className="count">{rows.length}{max ? ` / ${max}` : ""}</span>
                       {sec.note && <span className="sec-note">{sec.note}</span>}
                     </td>
                   </tr>
-                  {rows.length === 0 && <tr><td colSpan={8 + league.seasons.length} className="muted small">Aucun joueur</td></tr>}
+                  {rows.length === 0 && <tr><td colSpan={7 + league.seasons.length} className="muted small">Aucun joueur</td></tr>}
                   {rows.map((p, i) => {
                     const changed = !!sc.statuses[p.id] || p.hypothetical;
                     const [first, ...rest] = p.name.split(" ");
@@ -192,14 +192,6 @@ export default function Dashboard() {
                         <td>{p.pos}</td>
                         <td>{p.nhlTeam}</td>
                         <td>{p.age || ""}</td>
-                        <td>
-                          <select value={p.status} onChange={(e) => setStatus(p.id, e.target.value as Status)}
-                            className={`st ${p.status}`}>
-                            {STATUSES.map((st) => (
-                              <option key={st} value={st} disabled={st === "MINORS" && !p.minorsEligible}>{STATUS_LABEL[st]}</option>
-                            ))}
-                          </select>
-                        </td>
                         {league.seasons.map((s, si) => {
                           const hit = capHitFor(p, s.id, league.seasons);
                           const st = projectedStatus(p, s.id, league.currentSeason);
@@ -220,13 +212,24 @@ export default function Dashboard() {
                             </td>
                           );
                         })}
-                        <td><button className="x" title="Libérer (scénario)" onClick={() => release(p.id)}>×</button></td>
+                        <td>
+                          <select className="act" value="" title="Planifier un mouvement" onChange={(e) => {
+                            const v = e.target.value;
+                            if (v === "RELEASE") release(p.id); else if (v) setStatus(p.id, v as Status);
+                          }}>
+                            <option value="">⋯</option>
+                            {p.status !== "ACTIVE" && <option value="ACTIVE">→ Effectif</option>}
+                            {p.status !== "IR" && <option value="IR">→ IR</option>}
+                            {p.status !== "MINORS" && p.minorsEligible && <option value="MINORS">→ Minor spot</option>}
+                            <option value="RELEASE">Libérer</option>
+                          </select>
+                        </td>
                       </tr>
                     );
                   })}
                   {rows.length > 0 && (
                     <tr className="subtotal">
-                      <td colSpan={7} className="left">{sec.counted ? `Sous-total ${sec.title.toLowerCase()}` : sec.key === "IR" ? "Hors plafond cette saison · recomptent à leur retour" : "Ne compte pas dans le plafond"}</td>
+                      <td colSpan={6} className="left">{sec.counted ? `Sous-total ${sec.title.toLowerCase()}` : sec.key === "IR" ? "Hors plafond cette saison · recomptent à leur retour" : "Ne compte pas dans le plafond"}</td>
                       {league.seasons.map((s) => {
                         const sum = rows.reduce((acc, p) => {
                           const h = capHitFor(p, s.id, league.seasons);
@@ -242,17 +245,17 @@ export default function Dashboard() {
             })}
             <tfoot>
               <tr>
-                <td className="left" colSpan={7}>CAP</td>
+                <td className="left" colSpan={6}>CAP</td>
                 {proj.map((s) => <td key={s.season.id} className="num">{money(s.season.cap)}</td>)}
                 <td />
               </tr>
               <tr>
-                <td className="left" colSpan={7}>CAP HIT</td>
+                <td className="left" colSpan={6}>CAP HIT</td>
                 {proj.map((s) => <td key={s.season.id} className="num">{money(s.total)}</td>)}
                 <td />
               </tr>
               <tr>
-                <td className="left" colSpan={7}>CAP SPACE</td>
+                <td className="left" colSpan={6}>CAP SPACE</td>
                 {proj.map((s) => <td key={s.season.id} className={`num ${s.space < 0 ? "neg" : "pos"}`}>{money(s.space)}</td>)}
                 <td />
               </tr>
@@ -274,8 +277,8 @@ export default function Dashboard() {
       </section>
 
       <footer className="muted small">
-        Règles : plafond {fmtM(league.seasons[0].cap)}, plancher {fmtM(league.seasons[0].floor ?? 0)} · comptent : alignement (IR et minor spot exclus) ·
-        alignement {league.rules.roster.minTotal} à {league.rules.roster.maxTotal} joueurs, {league.rules.roster.maxIR} IR, {league.rules.roster.maxMinors} minor spot ·
+        Règles : plafond {fmtM(league.seasons[0].cap)}, plancher {fmtM(league.seasons[0].floor ?? 0)} · comptent : effectif (IR et minor spot exclus) ·
+        effectif {league.rules.roster.minTotal} à {league.rules.roster.maxTotal} joueurs, {league.rules.roster.maxIR} IR, {league.rules.roster.maxMinors} minor spot ·
         mineures : ≤ 165 PJ (patineurs), ≤ 125 PJ (gardiens) · date limite des échanges : {leagueJson.tradeDeadline}
       </footer>
     </main>

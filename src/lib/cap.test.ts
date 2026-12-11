@@ -47,9 +47,9 @@ describe("projections", () => {
 });
 
 describe("limites de joueurs et alertes", () => {
-  it("alignement 27/27, IR 3/3, minor spot 15/15 : tout est dans les limites", () => {
+  it("effectif 27/27, IR 3/3, minor spot 15/15 : tout est dans les limites", () => {
     const c = rosterChecks(players, league);
-    expect(c.map((x) => [x.label, x.value])).toEqual([["Alignement", 27], ["IR", 3], ["Minor spot", 15]]);
+    expect(c.map((x) => [x.label, x.value])).toEqual([["Effectif", 27], ["IR", 3], ["Minor spot", 15]]);
     expect(c.every((x) => x.ok)).toBe(true);
   });
 
@@ -60,7 +60,7 @@ describe("limites de joueurs et alertes", () => {
   it("un 28e joueur dans l'alignement déclenche une alerte", () => {
     const ps = clone();
     ps.find((p) => p.name === "Ryker Lee")!.status = "ACTIVE";
-    expect(alerts(ps, league).some((a) => a.level === "danger" && a.title.includes("Alignement = 28"))).toBe(true);
+    expect(alerts(ps, league).some((a) => a.level === "danger" && a.title.includes("Effectif = 28"))).toBe(true);
   });
 
   it("alerte sur le retour de Bedard de l'IR (−3,13 M$)", () => {

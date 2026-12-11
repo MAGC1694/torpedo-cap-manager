@@ -1,7 +1,7 @@
 // Moteur de calcul du plafond salarial — règles de la ligue Anti-Byfield 2.0.
 // Fonctions pures : aucune donnée n'est stockée, tout est recalculé.
 
-// ACTIVE = dans l'alignement (actif ou réserve dans Fantrax : la distinction est ignorée).
+// ACTIVE = dans l'effectif (compte dans le plafond). IR et MINORS sont hors plafond.
 export type Status = "ACTIVE" | "IR" | "MINORS";
 export type Pos = "F" | "D" | "G";
 
@@ -38,7 +38,7 @@ export interface League {
 }
 
 export const STATUS_LABEL: Record<Status, string> = {
-  ACTIVE: "Alignement", IR: "IR", MINORS: "Minor spot",
+  ACTIVE: "Effectif", IR: "IR", MINORS: "Minor spot",
 };
 
 /** Cap hit d'un joueur pour une saison. `undefined` = contrat inconnu pour cette saison. `0` = contrat terminé. */
@@ -51,7 +51,7 @@ export function capHitFor(p: Player, season: string, seasons: Season[]): number 
 }
 
 /** Statut projeté d'un joueur pour une saison future.
- *  Hypothèse : l'IR est temporaire, donc un joueur à l'IR revient dans l'alignement les saisons suivantes. */
+ *  Hypothèse : l'IR est temporaire, donc un joueur à l'IR revient dans l'effectif les saisons suivantes. */
 export function projectedStatus(p: Player, season: string, current: string): Status {
   if (season === current) return p.status;
   if (p.status === "IR") return "ACTIVE";
@@ -109,7 +109,7 @@ export function rosterChecks(players: Player[], league: League): RosterCheck[] {
   const r = league.rules.roster;
   const n = (st: Status) => players.filter((p) => p.status === st).length;
   const checks: RosterCheck[] = [
-    { label: "Alignement", value: n("ACTIVE"), min: r.minTotal, max: r.maxTotal, ok: false },
+    { label: "Effectif", value: n("ACTIVE"), min: r.minTotal, max: r.maxTotal, ok: false },
     { label: "IR", value: n("IR"), max: r.maxIR, ok: false },
     { label: "Minor spot", value: n("MINORS"), max: r.maxMinors, ok: false },
   ];
@@ -127,7 +127,7 @@ export function alerts(players: Player[], league: League): Alert[] {
   const out: Alert[] = [];
   const cur = seasonSummary(players, league, league.currentSeason);
 
-  // 1. Alignement illégal
+  // 1. Limites de joueurs
   for (const c of rosterChecks(players, league)) {
     if (!c.ok) {
       const lim = c.max !== undefined && c.value > c.max ? `max ${c.max}` : `min ${c.min}`;
@@ -162,7 +162,7 @@ export function alerts(players: Player[], league: League): Alert[] {
   }
   // 6. Données manquantes
   const unknown = players.filter((p) => !p.contract.lengthKnown && counts(p.status === "IR" ? "ACTIVE" : p.status, league));
-  if (unknown.length) out.push({ level: "info", title: `Durée de contrat inconnue pour ${unknown.length} joueur(s) de l'alignement`,
+  if (unknown.length) out.push({ level: "info", title: `Durée de contrat inconnue pour ${unknown.length} joueur(s) de l'effectif`,
     detail: "À compléter avec PuckPedia : " + unknown.map((p) => p.name).join(", ") });
   return out;
 }
