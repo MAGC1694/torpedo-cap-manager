@@ -10,12 +10,12 @@ import {
 
 const league = leagueJson as League;
 const BASE = teamJson.players as Player[];
-const STORAGE_KEY = "torpedo-scenario-v1";
-const STATUSES: Status[] = ["ACTIVE", "RESERVE", "IR", "MINORS"];
+const STORAGE_KEY = "torpedo-scenario-v2";
+const STATUSES: Status[] = ["ACTIVE", "IR", "MINORS"];
 const money = (n: number) => `${n < 0 ? "−" : ""}${Math.round(Math.abs(n)).toLocaleString("fr-CA")} $`;
 
 interface Section { key: string; title: string; filter: (p: Player) => boolean; counted: boolean; note?: string; max?: (l: League) => number }
-const inLineup = (p: Player) => p.status === "ACTIVE" || p.status === "RESERVE";
+const inLineup = (p: Player) => p.status === "ACTIVE";
 const SECTIONS: Section[] = [
   { key: "F", title: "Attaquants", filter: (p) => p.pos === "F" && inLineup(p), counted: true },
   { key: "D", title: "Défenseurs", filter: (p) => p.pos === "D" && inLineup(p), counted: true },
@@ -99,6 +99,10 @@ export default function Dashboard() {
           delta={cur.space - baseProj[0].space} />
         <Kpi label="Plancher" value={fmtM(cur.floor)} sub={cur.total >= cur.floor ? "respecté" : "NON respecté"}
           tone={cur.total >= cur.floor ? undefined : "bad"} />
+        {(["F", "D", "G"] as Pos[]).map((pos) => (
+          <Kpi key={pos} label={pos === "F" ? "Attaquants" : pos === "D" ? "Défenseurs" : "Gardiens"} small
+            value={String(players.filter((p) => p.pos === pos && p.status === "ACTIVE").length)} />
+        ))}
         {checks.map((c) => (
           <Kpi key={c.label} label={c.label} value={`${c.value}${c.max !== undefined ? ` / ${c.max}` : ""}`}
             tone={c.ok ? undefined : "bad"} small />
@@ -162,8 +166,7 @@ export default function Dashboard() {
             </thead>
             {SECTIONS.map((sec) => {
               const rows = players.filter(sec.filter)
-                .sort((a, b) => STATUSES.indexOf(a.status) - STATUSES.indexOf(b.status)
-                  || (b.contract.years[0]?.capHit ?? 0) - (a.contract.years[0]?.capHit ?? 0));
+                .sort((a, b) => (b.contract.years[0]?.capHit ?? 0) - (a.contract.years[0]?.capHit ?? 0));
               const max = sec.max?.(league);
               return (
                 <tbody key={sec.key} className={`sec sec-${sec.key}`}>
@@ -244,7 +247,7 @@ export default function Dashboard() {
                 <td />
               </tr>
               <tr>
-                <td className="left" colSpan={7}>CAP HIT (actifs + réserve)</td>
+                <td className="left" colSpan={7}>CAP HIT</td>
                 {proj.map((s) => <td key={s.season.id} className="num">{money(s.total)}</td>)}
                 <td />
               </tr>
@@ -271,8 +274,8 @@ export default function Dashboard() {
       </section>
 
       <footer className="muted small">
-        Règles : plafond {fmtM(league.seasons[0].cap)}, plancher {fmtM(league.seasons[0].floor ?? 0)} · comptent : actifs + réserve ·
-        max {league.rules.roster.maxActive} actifs, {league.rules.roster.maxReserve} réserve, {league.rules.roster.maxIR} IR, {league.rules.roster.maxMinors} mineures ·
+        Règles : plafond {fmtM(league.seasons[0].cap)}, plancher {fmtM(league.seasons[0].floor ?? 0)} · comptent : alignement (IR et minor spot exclus) ·
+        alignement {league.rules.roster.minTotal} à {league.rules.roster.maxTotal} joueurs, {league.rules.roster.maxIR} IR, {league.rules.roster.maxMinors} minor spot ·
         mineures : ≤ 165 PJ (patineurs), ≤ 125 PJ (gardiens) · date limite des échanges : {leagueJson.tradeDeadline}
       </footer>
     </main>
@@ -299,7 +302,7 @@ function SigningForm({ onAdd }: { onAdd: (p: Player) => void }) {
   const [pos, setPos] = useState<Pos>("F");
   const [salary, setSalary] = useState("");
   const [years, setYears] = useState("3");
-  const [status, setStatus] = useState<Status>("RESERVE");
+  const [status, setStatus] = useState<Status>("ACTIVE");
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -328,7 +331,7 @@ function SigningForm({ onAdd }: { onAdd: (p: Player) => void }) {
       <input placeholder="Salaire (M$)" inputMode="decimal" value={salary} onChange={(e) => setSalary(e.target.value)} className="w-sm" />
       <input placeholder="Années" inputMode="numeric" value={years} onChange={(e) => setYears(e.target.value)} className="w-xs" />
       <select value={status} onChange={(e) => setStatus(e.target.value as Status)}>
-        {(["ACTIVE", "RESERVE", "IR"] as Status[]).map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
+        {(["ACTIVE", "IR"] as Status[]).map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
       </select>
       <button type="submit">Ajouter</button>
     </form>

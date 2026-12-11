@@ -7,7 +7,7 @@ Site : https://magc1694.github.io/torpedo-cap-manager/
 ## Module 1 — Plafond salarial (MVP)
 
 - Masse salariale et espace sous le plafond, calculés au dollar près comme Fantrax
-- Vérification de l'alignement (actifs, réserve, IR, mineures, max 12 F actifs)
+- Limites de joueurs : alignement 23 à 27 (actif et réserve confondus), IR 3, minor spot 15
 - Projection sur 5 ans, avec et sans hypothèse de reconduction des contrats inconnus
 - Alertes : alignement illégal, retours de l'IR, cap crunch, contrats à renouveler
 - Simulateur : changer un statut, libérer un joueur, ajouter une signature (gardé dans le navigateur)
@@ -18,8 +18,8 @@ Site : https://magc1694.github.io/torpedo-cap-manager/
 |---|---|
 | Plafond 26-27 / 27-28 / 28-29 / 29-30 | 145 / 157 / 171,3 / 191 M$ |
 | Plancher 26-27 | 116 M$ (80 % du plafond, ratio appliqué aux saisons futures) |
-| Comptent au plafond | Actifs + réserve (IR et mineures exclus) |
-| Effectif | 23 à 27 · max 20 actifs, 7 réserve, 3 IR, 15 mineures · max 12 F actifs |
+| Comptent au plafond | Alignement (IR et minor spot exclus) |
+| Effectif | Alignement 23 à 27 (actif/réserve ignorés) · 3 IR · 15 minor spot |
 | Admissibilité mineures | ≤ 165 PJ carrière (patineurs), ≤ 125 PJ (gardiens) |
 | Rachats / retenue de salaire | Non |
 

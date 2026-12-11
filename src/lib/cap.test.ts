@@ -8,7 +8,7 @@ const players = teamJson.players as Player[];
 const clone = () => structuredClone(players);
 
 describe("plafond — saison en cours", () => {
-  it("reproduit exactement le total de Fantrax (actifs + réserve)", () => {
+  it("reproduit exactement le total de Fantrax (alignement)", () => {
     const s = seasonSummary(players, league, "2026-27");
     expect(s.total).toBe(teamJson.fantraxCapUsed);
     expect(s.space).toBe(145_000_000 - 133_130_825);
@@ -19,7 +19,7 @@ describe("plafond — saison en cours", () => {
     const ps = clone();
     const bedard = ps.find((p) => p.name === "Connor Bedard")!;
     expect(bedard.status).toBe("IR");
-    bedard.status = "RESERVE";
+    bedard.status = "ACTIVE";
     expect(seasonSummary(ps, league, "2026-27").total).toBe(133_130_825 + 15_000_000);
   });
 });
@@ -46,12 +46,21 @@ describe("projections", () => {
   });
 });
 
-describe("alignement et alertes", () => {
-  it("détecte les 13 attaquants actifs (max 12)", () => {
-    const f = rosterChecks(players, league).find((c) => c.label === "F actifs")!;
-    expect(f.value).toBe(13);
-    expect(f.ok).toBe(false);
-    expect(alerts(players, league).some((a) => a.level === "danger" && a.title.includes("F actifs"))).toBe(true);
+describe("limites de joueurs et alertes", () => {
+  it("alignement 27/27, IR 3/3, minor spot 15/15 : tout est dans les limites", () => {
+    const c = rosterChecks(players, league);
+    expect(c.map((x) => [x.label, x.value])).toEqual([["Alignement", 27], ["IR", 3], ["Minor spot", 15]]);
+    expect(c.every((x) => x.ok)).toBe(true);
+  });
+
+  it("la distinction actif / réserve n'existe plus", () => {
+    expect(players.some((p) => (p.status as string) === "RESERVE")).toBe(false);
+  });
+
+  it("un 28e joueur dans l'alignement déclenche une alerte", () => {
+    const ps = clone();
+    ps.find((p) => p.name === "Ryker Lee")!.status = "ACTIVE";
+    expect(alerts(ps, league).some((a) => a.level === "danger" && a.title.includes("Alignement = 28"))).toBe(true);
   });
 
   it("alerte sur le retour de Bedard de l'IR (−3,13 M$)", () => {
@@ -59,17 +68,9 @@ describe("alignement et alertes", () => {
     expect(a?.title).toContain("−3,13 M$");
   });
 
-  it("mettre seulement un attaquant en réserve ne suffit pas (réserve 8 > 7)", () => {
+  it("un 4e joueur à l'IR dépasse la limite", () => {
     const ps = clone();
-    ps.find((p) => p.name === "Brad Marchand")!.status = "RESERVE";
-    const r = rosterChecks(ps, league).find((c) => c.label === "Réserve")!;
-    expect(r.ok).toBe(false);
-  });
-
-  it("échanger un attaquant actif avec Chychrun (réserve) rend l'alignement légal", () => {
-    const ps = clone();
-    ps.find((p) => p.name === "Brad Marchand")!.status = "RESERVE";
-    ps.find((p) => p.name === "Jakob Chychrun")!.status = "ACTIVE";
-    expect(rosterChecks(ps, league).every((c) => c.ok)).toBe(true);
+    ps.find((p) => p.name === "Timo Meier")!.status = "IR";
+    expect(rosterChecks(ps, league).find((c) => c.label === "IR")!.ok).toBe(false);
   });
 });

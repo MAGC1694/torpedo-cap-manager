@@ -1,7 +1,8 @@
 // Moteur de calcul du plafond salarial — règles de la ligue Anti-Byfield 2.0.
 // Fonctions pures : aucune donnée n'est stockée, tout est recalculé.
 
-export type Status = "ACTIVE" | "RESERVE" | "IR" | "MINORS";
+// ACTIVE = dans l'alignement (actif ou réserve dans Fantrax : la distinction est ignorée).
+export type Status = "ACTIVE" | "IR" | "MINORS";
 export type Pos = "F" | "D" | "G";
 
 export interface ContractYear { season: string; capHit: number; source: string }
@@ -30,15 +31,14 @@ export interface League {
   rules: {
     countedStatuses: Status[];
     roster: {
-      minTotal: number; maxTotal: number; maxActive: number; maxReserve: number;
-      maxIR: number; maxMinors: number; maxActiveByPos: Partial<Record<Pos, number>>;
+      minTotal: number; maxTotal: number; maxIR: number; maxMinors: number;
     };
     floorRatio: number;
   };
 }
 
 export const STATUS_LABEL: Record<Status, string> = {
-  ACTIVE: "Actif", RESERVE: "Réserve", IR: "IR", MINORS: "Mineures",
+  ACTIVE: "Alignement", IR: "IR", MINORS: "Minor spot",
 };
 
 /** Cap hit d'un joueur pour une saison. `undefined` = contrat inconnu pour cette saison. `0` = contrat terminé. */
@@ -54,7 +54,7 @@ export function capHitFor(p: Player, season: string, seasons: Season[]): number 
  *  Hypothèse : l'IR est temporaire, donc un joueur à l'IR revient dans l'alignement les saisons suivantes. */
 export function projectedStatus(p: Player, season: string, current: string): Status {
   if (season === current) return p.status;
-  if (p.status === "IR") return "RESERVE";
+  if (p.status === "IR") return "ACTIVE";
   return p.status;
 }
 
@@ -107,18 +107,12 @@ export interface RosterCheck { label: string; value: number; max?: number; min?:
 
 export function rosterChecks(players: Player[], league: League): RosterCheck[] {
   const r = league.rules.roster;
-  const n = (st: Status, pos?: Pos) => players.filter((p) => p.status === st && (!pos || p.pos === pos)).length;
-  const active = n("ACTIVE"), reserve = n("RESERVE");
+  const n = (st: Status) => players.filter((p) => p.status === st).length;
   const checks: RosterCheck[] = [
-    { label: "Effectif (actifs + réserve)", value: active + reserve, min: r.minTotal, max: r.maxTotal, ok: false },
-    { label: "Actifs", value: active, max: r.maxActive, ok: false },
-    { label: "Réserve", value: reserve, max: r.maxReserve, ok: false },
+    { label: "Alignement", value: n("ACTIVE"), min: r.minTotal, max: r.maxTotal, ok: false },
     { label: "IR", value: n("IR"), max: r.maxIR, ok: false },
-    { label: "Mineures", value: n("MINORS"), max: r.maxMinors, ok: false },
+    { label: "Minor spot", value: n("MINORS"), max: r.maxMinors, ok: false },
   ];
-  for (const [pos, max] of Object.entries(r.maxActiveByPos) as [Pos, number][]) {
-    checks.push({ label: `${pos} actifs`, value: n("ACTIVE", pos), max, ok: false });
-  }
   for (const c of checks) c.ok = (c.max === undefined || c.value <= c.max) && (c.min === undefined || c.value >= c.min);
   return checks;
 }
@@ -137,8 +131,7 @@ export function alerts(players: Player[], league: League): Alert[] {
   for (const c of rosterChecks(players, league)) {
     if (!c.ok) {
       const lim = c.max !== undefined && c.value > c.max ? `max ${c.max}` : `min ${c.min}`;
-      out.push({ level: "danger", title: `Alignement illégal : ${c.label} = ${c.value} (${lim})`,
-        detail: "Fantrax n'accumule aucune stat tant que l'alignement est illégal." });
+      out.push({ level: "danger", title: `Limite de joueurs dépassée : ${c.label} = ${c.value} (${lim})` });
     }
   }
   // 2. Plafond de la saison en cours
@@ -168,7 +161,7 @@ export function alerts(players: Player[], league: League): Alert[] {
       detail: cur.expiring.map((e) => `${e.name} (${e.status ?? "?"})`).join(", ") });
   }
   // 6. Données manquantes
-  const unknown = players.filter((p) => !p.contract.lengthKnown && counts(p.status === "IR" ? "RESERVE" : p.status, league));
+  const unknown = players.filter((p) => !p.contract.lengthKnown && counts(p.status === "IR" ? "ACTIVE" : p.status, league));
   if (unknown.length) out.push({ level: "info", title: `Durée de contrat inconnue pour ${unknown.length} joueur(s) de l'alignement`,
     detail: "À compléter avec PuckPedia : " + unknown.map((p) => p.name).join(", ") });
   return out;
