@@ -10,7 +10,6 @@ import {
 
 const league = leagueJson as League;
 const BASE = teamJson.players as Player[];
-const STORAGE_KEY = "torpedo-scenario-v2";
 const STATUSES: Status[] = ["ACTIVE", "IR", "MINORS"];
 const money = (n: number) => `${n < 0 ? "−" : ""}${Math.round(Math.abs(n)).toLocaleString("fr-CA")} $`;
 
@@ -26,36 +25,53 @@ const SECTIONS: Section[] = [
 const short = (n: number) => (n / 1e6).toLocaleString("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 interface Scenario {
+  id: string;
+  name: string;
   statuses: Record<string, Status>;
   released: string[];
   signings: Player[];
 }
-const EMPTY: Scenario = { statuses: {}, released: [], signings: [] };
+interface PlannerState { mode: "real" | "planner"; scenarios: Scenario[]; activeId: string }
+const STORAGE_KEY = "torpedo-planner-v3";
+const newScenario = (n: number): Scenario => ({ id: `s${Date.now()}`, name: `Scénario ${n}`, statuses: {}, released: [], signings: [] });
+const INITIAL = (): PlannerState => { const s = newScenario(1); return { mode: "real", scenarios: [s], activeId: s.id }; };
 
-function loadScenario(): Scenario {
+function loadState(): PlannerState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? { ...EMPTY, ...JSON.parse(raw) } : EMPTY;
+    if (!raw) return INITIAL();
+    const st = JSON.parse(raw) as PlannerState;
+    return st.scenarios?.length ? st : INITIAL();
   } catch {
-    return EMPTY;
+    return INITIAL();
   }
 }
 
+/** Applique un scénario par-dessus l'alignement réel (Fantrax). L'alignement réel n'est jamais modifié. */
+function applyScenario(base: Player[], sc: Scenario): Player[] {
+  const known = new Set(base.map((p) => p.id));
+  const out = base.filter((p) => !sc.released.includes(p.id))
+    .map((p) => (sc.statuses[p.id] ? { ...p, status: sc.statuses[p.id] } : p));
+  return [...out, ...sc.signings.filter((p) => !known.has(p.id))
+    .map((p) => (sc.statuses[p.id] ? { ...p, status: sc.statuses[p.id] } : p))];
+}
+
 export default function Dashboard() {
-  const [sc, setSc] = useState<Scenario>(EMPTY);
+  const [state, setState] = useState<PlannerState>(INITIAL);
   const [loaded, setLoaded] = useState(false);
 
-  useEffect(() => { setSc(loadScenario()); setLoaded(true); }, []);
+  useEffect(() => { setState(loadState()); setLoaded(true); }, []);
   useEffect(() => {
     if (!loaded) return;
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sc)); } catch { /* stockage indisponible */ }
-  }, [sc, loaded]);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { /* stockage indisponible */ }
+  }, [state, loaded]);
 
-  const players = useMemo<Player[]>(() => {
-    const base = BASE.filter((p) => !sc.released.includes(p.id))
-      .map((p) => (sc.statuses[p.id] ? { ...p, status: sc.statuses[p.id] } : p));
-    return [...base, ...sc.signings.map((p) => (sc.statuses[p.id] ? { ...p, status: sc.statuses[p.id] } : p))];
-  }, [sc]);
+  const planner = state.mode === "planner";
+  const sc = state.scenarios.find((x) => x.id === state.activeId) ?? state.scenarios[0];
+  const setSc = (fn: (s: Scenario) => Scenario) =>
+    setState((st) => ({ ...st, scenarios: st.scenarios.map((x) => (x.id === sc.id ? fn(x) : x)) }));
+
+  const players = useMemo<Player[]>(() => (planner ? applyScenario(BASE, sc) : BASE), [planner, sc]);
 
   const proj = useMemo(() => projection(players, league), [players]);
   const baseProj = useMemo(() => projection(BASE, league), []);
@@ -63,6 +79,20 @@ export default function Dashboard() {
   const alertList = useMemo(() => alerts(players, league), [players]);
   const cur = proj[0];
   const modified = Object.keys(sc.statuses).length + sc.released.length + sc.signings.length;
+  const setMode = (mode: PlannerState["mode"]) => setState((st) => ({ ...st, mode }));
+  const addScenario = () => setState((st) => {
+    const n = newScenario(st.scenarios.length + 1);
+    return { ...st, scenarios: [...st.scenarios, n], activeId: n.id };
+  });
+  const renameScenario = () => {
+    const name = window.prompt("Nom du scénario", sc.name);
+    if (name?.trim()) setSc((s) => ({ ...s, name: name.trim() }));
+  };
+  const deleteScenario = () => setState((st) => {
+    const rest = st.scenarios.filter((x) => x.id !== sc.id);
+    const list = rest.length ? rest : [newScenario(1)];
+    return { ...st, scenarios: list, activeId: list[0].id };
+  });
 
   const setStatus = (id: string, st: Status) =>
     setSc((s) => {
@@ -81,22 +111,39 @@ export default function Dashboard() {
       <header className="top">
         <div>
           <div className="eyebrow">{league.name} · Fantrax</div>
-          <h1>{teamJson.name}</h1>
+          <h1>{teamJson.name}{planner && <span className="h1-tag">{sc.name}</span>}</h1>
           <div className="muted">Données Fantrax au {leagueJson.dataAsOf} · saison {league.currentSeason}</div>
         </div>
-        {modified > 0 && (
-          <div className="scenario-badge">
-            <span>Scénario : {modified} changement{modified > 1 ? "s" : ""}</span>
-            <button onClick={() => setSc(EMPTY)}>Réinitialiser</button>
-          </div>
-        )}
+        <div className="modes" role="tablist">
+          <button className={!planner ? "on" : ""} onClick={() => setMode("real")}>Réel · Fantrax</button>
+          <button className={planner ? "on planner" : ""} onClick={() => setMode("planner")}>Planner</button>
+        </div>
       </header>
+
+      {planner && (
+        <div className="planner-bar">
+          <div>
+            <strong>Mode Planner</strong>
+            <span className="muted"> — les changements restent dans le scénario et ne touchent jamais l'alignement réel.</span>
+          </div>
+          <div className="planner-actions">
+            <select value={sc.id} onChange={(e) => setState((st) => ({ ...st, activeId: e.target.value }))}>
+              {state.scenarios.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+            </select>
+            <span className="muted small">{modified} changement{modified > 1 ? "s" : ""}</span>
+            <button onClick={addScenario}>+ Nouveau</button>
+            <button onClick={renameScenario}>Renommer</button>
+            <button onClick={() => setSc((s) => ({ ...s, statuses: {}, released: [], signings: [] }))} disabled={!modified}>Vider</button>
+            <button onClick={deleteScenario} className="danger">Supprimer</button>
+          </div>
+        </div>
+      )}
 
       <section className="kpis">
         <Kpi label="Masse salariale" value={fmtM(cur.total)} sub={`plafond ${fmtM(cur.season.cap)}`}
-          delta={cur.total - baseProj[0].total} />
+          delta={planner ? cur.total - baseProj[0].total : undefined} />
         <Kpi label="Espace sous le plafond" value={fmtM(cur.space)} tone={cur.space < 0 ? "bad" : cur.space < 5e6 ? "warn" : "good"}
-          delta={cur.space - baseProj[0].space} />
+          delta={planner ? cur.space - baseProj[0].space : undefined} upIsGood />
         <Kpi label="Plancher" value={fmtM(cur.floor)} sub={cur.total >= cur.floor ? "respecté" : "NON respecté"}
           tone={cur.total >= cur.floor ? undefined : "bad"} />
         {(["F", "D", "G"] as Pos[]).map((pos) => (
@@ -138,6 +185,10 @@ export default function Dashboard() {
                 <div className="bar"><div className={`fill ${s.space < 0 ? "over" : ""}`} style={{ height: `${pct}%` }} /></div>
                 <div className={`proj-space ${s.space < 0 ? "neg" : ""}`}>{fmtM(s.space)}</div>
                 <div className="muted small">{short(s.total)} / {short(s.season.cap)} M$</div>
+                {planner && (() => {
+                  const d = s.space - (baseProj.find((b) => b.season.id === s.season.id)?.space ?? s.space);
+                  return d ? <div className={`small ${d > 0 ? "pos" : "neg"}`}>{d > 0 ? "+" : ""}{fmtM(d)} vs réel</div> : null;
+                })()}
                 {s.unknownCount > 0 && (
                   <div className="unknown small" title={s.unknownNames.join(", ")}>
                     + {s.unknownCount} contrat{s.unknownCount > 1 ? "s" : ""} ?<br />
@@ -154,7 +205,9 @@ export default function Dashboard() {
 
       <section className="card">
         <h2>Effectif et contrats</h2>
-        <p className="muted small">Pour planifier : le menu « ⋯ » d'un joueur permet de le libérer ou de le déplacer (IR, minor spot), et le formulaire du bas d'ajouter une acquisition. Tout se recalcule ; le scénario est gardé dans ce navigateur.</p>
+        <p className="muted small">{planner
+          ? "Planner : le menu « ⋯ » d'un joueur permet de le libérer ou de le déplacer (IR, minor spot), et le formulaire du bas d'ajouter une acquisition. Les écarts avec le réel s'affichent en haut."
+          : "Alignement réel, tel que dans Fantrax. Passe en mode Planner pour créer des scénarios."}</p>
         <div className="table-wrap">
           <table className="roster">
             <thead>
@@ -213,7 +266,7 @@ export default function Dashboard() {
                           );
                         })}
                         <td>
-                          <select className="act" value="" title="Planifier un mouvement" onChange={(e) => {
+                          {planner && <select className="act" value="" title="Planifier un mouvement" onChange={(e) => {
                             const v = e.target.value;
                             if (v === "RELEASE") release(p.id); else if (v) setStatus(p.id, v as Status);
                           }}>
@@ -222,7 +275,7 @@ export default function Dashboard() {
                             {p.status !== "IR" && <option value="IR">→ IR</option>}
                             {p.status !== "MINORS" && p.minorsEligible && <option value="MINORS">→ Minor spot</option>}
                             <option value="RELEASE">Libérer</option>
-                          </select>
+                          </select>}
                         </td>
                       </tr>
                     );
@@ -267,13 +320,13 @@ export default function Dashboard() {
           <span className="from-excel-demo"> souligné</span> = années futures tirées de l'ancien Excel, à confirmer avec PuckPedia ·
           <span className="unknown"> ?</span> = inconnu
         </div>
-        {sc.released.length > 0 && (
+        {planner && sc.released.length > 0 && (
           <div className="small muted released">
             Libérés dans ce scénario : {sc.released.map((id) => BASE.find((p) => p.id === id)?.name).join(", ")}{" "}
             <button className="link" onClick={() => setSc((s) => ({ ...s, released: [] }))}>annuler</button>
           </div>
         )}
-        <SigningForm onAdd={(p) => setSc((s) => ({ ...s, signings: [...s.signings, p] }))} />
+        {planner && <SigningForm onAdd={(p) => setSc((s) => ({ ...s, signings: [...s.signings, p] }))} />}
       </section>
 
       <footer className="muted small">
@@ -285,15 +338,15 @@ export default function Dashboard() {
   );
 }
 
-function Kpi({ label, value, sub, tone, delta, small }: {
-  label: string; value: string; sub?: string; tone?: "good" | "warn" | "bad"; delta?: number; small?: boolean;
+function Kpi({ label, value, sub, tone, delta, small, upIsGood }: {
+  label: string; value: string; sub?: string; tone?: "good" | "warn" | "bad"; delta?: number; small?: boolean; upIsGood?: boolean;
 }) {
   return (
     <div className={`kpi ${tone ?? ""} ${small ? "small-kpi" : ""}`}>
       <div className="kpi-label">{label}</div>
       <div className="kpi-value">{value}</div>
       {delta !== undefined && Math.abs(delta) > 0 && (
-        <div className={`kpi-delta ${delta > 0 ? "up" : "down"}`}>{delta > 0 ? "+" : ""}{fmtM(delta)} vs actuel</div>
+        <div className={`kpi-delta ${(delta > 0) !== !!upIsGood ? "up" : "down"}`}>{delta > 0 ? "+" : ""}{fmtM(delta)} vs réel</div>
       )}
       {sub && <div className="kpi-sub">{sub}</div>}
     </div>

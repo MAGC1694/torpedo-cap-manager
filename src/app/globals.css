@@ -114,3 +114,17 @@ td.exp.ufa { background: rgba(244, 106, 106, .22); color: #ffb3b3; }
 td.exp.rfa { background: rgba(241, 180, 76, .2); color: #ffd98f; }
 select.act { appearance: none; -webkit-appearance: none; text-align: center; width: 30px; background: transparent; border: 1px solid transparent; color: var(--muted); border-radius: 6px; cursor: pointer; padding: 1px 2px; }
 select.act:hover { border-color: var(--line); color: var(--text); }
+
+/* Modes Réel / Planner */
+.modes { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.modes button { background: none; border: 0; padding: 7px 16px; border-radius: 7px; cursor: pointer; color: var(--muted); font-weight: 600; }
+.modes button.on { background: var(--panel-2); color: var(--text); }
+.modes button.on.planner { background: #3b2f6b; color: #ddd4ff; }
+.planner-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: #211b38; border: 1px solid #5b4b9a; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; }
+.planner-bar strong { color: #ddd4ff; }
+.planner-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.planner-actions select, .planner-actions button { background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.planner-actions button:disabled { opacity: .4; cursor: default; }
+.planner-actions button.danger:hover { border-color: var(--bad); color: var(--bad); }
+.h1-tag { font-size: 13px; font-weight: 600; background: #3b2f6b; color: #ddd4ff; padding: 3px 9px; border-radius: 6px; margin-left: 10px; vertical-align: 5px; }
