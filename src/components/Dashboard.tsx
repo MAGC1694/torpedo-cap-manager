@@ -2,14 +2,20 @@
 
 import { useEffect, useMemo, useState } from "react";
 import leagueJson from "@/data/league.json";
-import teamJson from "@/data/torpedo.json";
+import fantraxJson from "@/data/fantrax.json";
+import contractsJson from "@/data/contracts.json";
+import { buildPlayers, ContractEntry, FantraxData } from "@/lib/data";
 import {
   alerts, capHitFor, counts, fmtM, League, Player, Pos, projectedStatus, projection,
   rosterChecks, Status, STATUS_LABEL,
 } from "@/lib/cap";
 
-const league = leagueJson as League;
-const BASE = teamJson.players as Player[];
+const league = leagueJson as unknown as League & { myTeamId: string; fantraxLeagueId: string };
+const FX = fantraxJson as unknown as FantraxData;
+const CONTRACTS = contractsJson.players as Record<string, ContractEntry>;
+const TEAMS = [...FX.teams].sort((a, b) => (a.id === league.myTeamId ? -1 : b.id === league.myTeamId ? 1 : a.name.localeCompare(b.name)));
+const PLAYERS_BY_TEAM = Object.fromEntries(TEAMS.map((t) => [t.id, buildPlayers(t, CONTRACTS, league)]));
+const syncedLabel = new Date(FX.syncedAt).toLocaleString("fr-CA", { dateStyle: "long", timeStyle: "short", timeZone: "America/Toronto" });
 const STATUSES: Status[] = ["ACTIVE", "IR", "MINORS"];
 const money = (n: number) => `${n < 0 ? "−" : ""}${Math.round(Math.abs(n)).toLocaleString("fr-CA")} $`;
 
@@ -26,22 +32,28 @@ const short = (n: number) => (n / 1e6).toLocaleString("fr-CA", { minimumFraction
 
 interface Scenario {
   id: string;
+  teamId: string;
   name: string;
   statuses: Record<string, Status>;
   released: string[];
   signings: Player[];
 }
-interface PlannerState { mode: "real" | "planner"; scenarios: Scenario[]; activeId: string }
-const STORAGE_KEY = "torpedo-planner-v3";
-const newScenario = (n: number): Scenario => ({ id: `s${Date.now()}`, name: `Scénario ${n}`, statuses: {}, released: [], signings: [] });
-const INITIAL = (): PlannerState => { const s = newScenario(1); return { mode: "real", scenarios: [s], activeId: s.id }; };
+interface PlannerState { mode: "real" | "planner"; teamId: string; scenarios: Scenario[]; activeId: string }
+const STORAGE_KEY = "torpedo-planner-v4";
+const newScenario = (teamId: string, n: number): Scenario =>
+  ({ id: `s${Date.now()}`, teamId, name: `Scénario ${n}`, statuses: {}, released: [], signings: [] });
+const INITIAL = (): PlannerState => {
+  const s = newScenario(league.myTeamId, 1);
+  return { mode: "real", teamId: league.myTeamId, scenarios: [s], activeId: s.id };
+};
 
 function loadState(): PlannerState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return INITIAL();
     const st = JSON.parse(raw) as PlannerState;
-    return st.scenarios?.length ? st : INITIAL();
+    if (!st.scenarios?.length || !PLAYERS_BY_TEAM[st.teamId]) return INITIAL();
+    return { ...st, mode: "real" }; // on ouvre toujours sur le réel
   } catch {
     return INITIAL();
   }
@@ -67,21 +79,29 @@ export default function Dashboard() {
   }, [state, loaded]);
 
   const planner = state.mode === "planner";
-  const sc = state.scenarios.find((x) => x.id === state.activeId) ?? state.scenarios[0];
+  const teamId = state.teamId;
+  const team = TEAMS.find((t) => t.id === teamId)!;
+  const BASE = PLAYERS_BY_TEAM[teamId];
+  const teamScenarios = state.scenarios.filter((x) => x.teamId === teamId);
+  const sc = teamScenarios.find((x) => x.id === state.activeId) ?? teamScenarios[0] ?? newScenario(teamId, 1);
   const setSc = (fn: (s: Scenario) => Scenario) =>
-    setState((st) => ({ ...st, scenarios: st.scenarios.map((x) => (x.id === sc.id ? fn(x) : x)) }));
+    setState((st) => {
+      const exists = st.scenarios.some((x) => x.id === sc.id);
+      const list = exists ? st.scenarios.map((x) => (x.id === sc.id ? fn(x) : x)) : [...st.scenarios, fn(sc)];
+      return { ...st, scenarios: list, activeId: sc.id };
+    });
 
-  const players = useMemo<Player[]>(() => (planner ? applyScenario(BASE, sc) : BASE), [planner, sc]);
+  const players = useMemo<Player[]>(() => (planner ? applyScenario(BASE, sc) : BASE), [planner, sc, BASE]);
 
   const proj = useMemo(() => projection(players, league), [players]);
-  const baseProj = useMemo(() => projection(BASE, league), []);
+  const baseProj = useMemo(() => projection(BASE, league), [BASE]);
   const checks = useMemo(() => rosterChecks(players, league), [players]);
   const alertList = useMemo(() => alerts(players, league), [players]);
   const cur = proj[0];
   const modified = Object.keys(sc.statuses).length + sc.released.length + sc.signings.length;
   const setMode = (mode: PlannerState["mode"]) => setState((st) => ({ ...st, mode }));
   const addScenario = () => setState((st) => {
-    const n = newScenario(st.scenarios.length + 1);
+    const n = newScenario(teamId, teamScenarios.length + 1);
     return { ...st, scenarios: [...st.scenarios, n], activeId: n.id };
   });
   const renameScenario = () => {
@@ -90,9 +110,10 @@ export default function Dashboard() {
   };
   const deleteScenario = () => setState((st) => {
     const rest = st.scenarios.filter((x) => x.id !== sc.id);
-    const list = rest.length ? rest : [newScenario(1)];
-    return { ...st, scenarios: list, activeId: list[0].id };
+    const mine = rest.filter((x) => x.teamId === teamId);
+    return { ...st, scenarios: rest, activeId: mine[0]?.id ?? "" };
   });
+  const setTeam = (id: string) => setState((st) => ({ ...st, teamId: id, activeId: st.scenarios.find((x) => x.teamId === id)?.id ?? "" }));
 
   const setStatus = (id: string, st: Status) =>
     setSc((s) => {
@@ -111,8 +132,18 @@ export default function Dashboard() {
       <header className="top">
         <div>
           <div className="eyebrow">{league.name} · Fantrax</div>
-          <h1>{teamJson.name}{planner && <span className="h1-tag">{sc.name}</span>}</h1>
-          <div className="muted">Données Fantrax au {leagueJson.dataAsOf} · saison {league.currentSeason}</div>
+          <h1>
+            <select className="team-pick" value={teamId} onChange={(e) => setTeam(e.target.value)}>
+              {TEAMS.map((t) => <option key={t.id} value={t.id}>{t.name}{t.id === league.myTeamId ? " ★" : ""}</option>)}
+            </select>
+            {planner && <span className="h1-tag">{sc.name}</span>}
+          </h1>
+          <div className="muted">
+            Synchronisé avec Fantrax le {syncedLabel} · saison {league.currentSeason}
+            {team.capUsed != null && team.capUsed !== baseProj[0].total && (
+              <span className="neg"> · écart avec Fantrax : {fmtM(team.capUsed - baseProj[0].total)}</span>
+            )}
+          </div>
         </div>
         <div className="modes" role="tablist">
           <button className={!planner ? "on" : ""} onClick={() => setMode("real")}>Réel · Fantrax</button>
@@ -128,7 +159,7 @@ export default function Dashboard() {
           </div>
           <div className="planner-actions">
             <select value={sc.id} onChange={(e) => setState((st) => ({ ...st, activeId: e.target.value }))}>
-              {state.scenarios.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+              {(teamScenarios.length ? teamScenarios : [sc]).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
             </select>
             <span className="muted small">{modified} changement{modified > 1 ? "s" : ""}</span>
             <button onClick={addScenario}>+ Nouveau</button>
@@ -332,7 +363,7 @@ export default function Dashboard() {
       <footer className="muted small">
         Règles : plafond {fmtM(league.seasons[0].cap)}, plancher {fmtM(league.seasons[0].floor ?? 0)} · comptent : effectif (IR et minor spot exclus) ·
         effectif {league.rules.roster.minTotal} à {league.rules.roster.maxTotal} joueurs, {league.rules.roster.maxIR} IR, {league.rules.roster.maxMinors} minor spot ·
-        mineures : ≤ 165 PJ (patineurs), ≤ 125 PJ (gardiens) · date limite des échanges : {leagueJson.tradeDeadline}
+        mineures : ≤ 165 PJ (patineurs), ≤ 125 PJ (gardiens) · date limite des échanges : {(leagueJson as { tradeDeadline: string }).tradeDeadline}
       </footer>
     </main>
   );

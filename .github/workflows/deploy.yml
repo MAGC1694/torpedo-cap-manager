@@ -1,18 +1,20 @@
-name: Déploiement GitHub Pages
+name: Synchro Fantrax et déploiement
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 8 * * *"   # chaque nuit vers 3 h 17 (heure de Toronto)
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -24,6 +26,23 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+
+      - name: Synchroniser les alignements Fantrax
+        id: sync
+        continue-on-error: true   # si Fantrax ne répond pas, on garde les dernières données
+        run: node scripts/sync-fantrax.mjs
+
+      - name: Enregistrer les nouvelles données
+        if: steps.sync.outcome == 'success'
+        run: |
+          if ! git diff --quiet -- src/data/fantrax.json; then
+            git config user.name "fantrax-sync[bot]"
+            git config user.email "fantrax-sync@users.noreply.github.com"
+            git add src/data/fantrax.json
+            git commit -m "Synchro Fantrax $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
       - run: npm test
       - run: npm run build
         env:

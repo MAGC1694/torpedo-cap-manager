@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
 import leagueJson from "@/data/league.json";
-import teamJson from "@/data/torpedo.json";
+import fantraxJson from "@/data/fantrax.json";
+import contractsJson from "@/data/contracts.json";
 import { alerts, capHitFor, League, Player, projection, rosterChecks, seasonSummary } from "./cap";
+import { buildPlayers, ContractEntry, FantraxData } from "./data";
 
-const league = leagueJson as League;
-const players = teamJson.players as Player[];
+const league = leagueJson as unknown as League & { myTeamId: string };
+const team = (fantraxJson as unknown as FantraxData).teams.find((t) => t.id === league.myTeamId)!;
+const players: Player[] = buildPlayers(team, contractsJson.players as Record<string, ContractEntry>, league);
+const teamJson = { fantraxCapUsed: team.capUsed! };
 const clone = () => structuredClone(players);
 
 describe("plafond — saison en cours", () => {

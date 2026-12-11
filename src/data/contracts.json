@@ -1,0 +1,461 @@
+{
+ "_note": "Contrats pluriannuels (clé = nom normalisé). Saison en cours : toujours le salaire Fantrax. Années futures : ce fichier (source excel = ancien Excel, à confirmer ; puckpedia = vérifié).",
+ "players": {
+  "quintonbyfield": {
+   "name": "Quinton Byfield",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6250000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "excel"
+  },
+  "adamfantilli": {
+   "name": "Adam Fantilli",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 13750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 13750000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 13750000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 13750000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 13750000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 13750000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": null,
+   "source": "excel"
+  },
+  "tysonfoerster": {
+   "name": "Tyson Foerster",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7100000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7100000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7100000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7100000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 7100000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 7100000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 7100000
+    },
+    {
+     "season": "2034-35",
+     "capHit": 7100000
+    }
+   ],
+   "endSeason": "2034-35",
+   "expiryStatus": null,
+   "source": "excel"
+  },
+  "antonlundell": {
+   "name": "Anton Lundell",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5000000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "excel"
+  },
+  "franknazar": {
+   "name": "Frank Nazar",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6599991
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6599991
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6599991
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6599991
+    },
+    {
+     "season": "2030-31",
+     "capHit": 6599991
+    },
+    {
+     "season": "2031-32",
+     "capHit": 6599991
+    },
+    {
+     "season": "2032-33",
+     "capHit": 6599991
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "excel"
+  },
+  "brockfaber": {
+   "name": "Brock Faber",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 8500000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 8500000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "excel"
+  },
+  "lukehughes": {
+   "name": "Luke Hughes",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 9000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 9000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 9000000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "excel"
+  },
+  "devonlevi": {
+   "name": "Devon Levi",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 812500
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "excel"
+  },
+  "josephwoll": {
+   "name": "Joseph Woll",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3666667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3666667
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "excel"
+  },
+  "paveldorofeyev": {
+   "name": "Pavel Dorofeyev",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 11000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 11000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 11000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 11000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 11000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 11000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 11000000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "excel"
+  },
+  "alexnewhook": {
+   "name": "Alex Newhook",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2900000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "excel"
+  },
+  "gabeperreault": {
+   "name": "Gabe Perreault",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 941667
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "excel"
+  },
+  "mackiesamoskevich": {
+   "name": "Mackie Samoskevich",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3850000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3850000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 3850000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "excel"
+  },
+  "jakobchychrun": {
+   "name": "Jakob Chychrun",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 9000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 9000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 9000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 9000000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "excel"
+  },
+  "jakubdobes": {
+   "name": "Jakub Dobes",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 965000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5357575
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5357575
+    },
+    {
+     "season": "2029-30",
+     "capHit": 5357575
+    },
+    {
+     "season": "2030-31",
+     "capHit": 5357575
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "excel"
+  },
+  "connorbedard": {
+   "name": "Connor Bedard",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 15000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 15000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 15000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 15000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 15000000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "excel"
+  },
+  "bowenbyram": {
+   "name": "Bowen Byram",
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 12500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 12500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 12500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 12500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 12500000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 12500000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "excel"
+  }
+ }
+}

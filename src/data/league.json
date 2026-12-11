@@ -2,7 +2,6 @@
   "name": "Anti-Byfield 2.0",
   "fantraxLeagueId": "1g2v4isomo2ukdb9",
   "currentSeason": "2026-27",
-  "dataAsOf": "2026-12-11",
   "tradeDeadline": "2027-02-02",
   "seasons": [
     {
@@ -55,5 +54,6 @@
     "buyouts": false,
     "salaryRetention": false,
     "draftPicksTradable": true
-  }
+  },
+  "myTeamId": "bl4ksvf3mo2ukdbg"
 }
