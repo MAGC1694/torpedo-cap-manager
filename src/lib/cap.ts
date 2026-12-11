@@ -5,7 +5,11 @@
 export type Status = "ACTIVE" | "IR" | "MINORS";
 export type Pos = "F" | "D" | "G";
 
-export interface ContractYear { season: string; capHit: number; source: string }
+export interface ContractYear {
+  season: string; capHit: number; source: string;
+  predicted?: "RFA" | "UFA"; // prédiction du Planner (affichée en jaune / rouge)
+  edited?: boolean;          // salaire modifié à la main dans le Planner
+}
 export interface Player {
   id: string;
   name: string;
@@ -21,8 +25,13 @@ export interface Player {
     expiryStatus: "RFA" | "UFA" | null;
     lengthKnown: boolean;
   };
-  hypothetical?: boolean; // ajouté dans le simulateur
+  hypothetical?: boolean; // ajouté dans le Planner
+  statusBySeason?: Partial<Record<string, Status>>; // statut prévu par saison (Planner)
+  joinsFrom?: string; // ajouté dans le Planner : arrive à partir de cette saison
 }
+
+/** Le joueur fait-il partie de l'équipe cette saison-là ? (faux pour une arrivée future) */
+export const presentIn = (p: Player, season: string) => !p.joinsFrom || p.joinsFrom <= season;
 export interface Season { id: string; cap: number; floor: number | null; capSource: string }
 export interface League {
   name: string;
@@ -53,6 +62,8 @@ export function capHitFor(p: Player, season: string, seasons: Season[]): number 
 /** Statut projeté d'un joueur pour une saison future.
  *  Hypothèse : l'IR est temporaire, donc un joueur à l'IR revient dans l'effectif les saisons suivantes. */
 export function projectedStatus(p: Player, season: string, current: string): Status {
+  const planned = p.statusBySeason?.[season];
+  if (planned) return planned;
   if (season === current) return p.status;
   if (p.status === "IR") return "ACTIVE";
   return p.status;
@@ -107,7 +118,8 @@ export interface RosterCheck { label: string; value: number; max?: number; min?:
 
 export function rosterChecks(players: Player[], league: League): RosterCheck[] {
   const r = league.rules.roster;
-  const n = (st: Status) => players.filter((p) => p.status === st).length;
+  const cur = league.currentSeason;
+  const n = (st: Status) => players.filter((p) => p.status === st && presentIn(p, cur)).length;
   const checks: RosterCheck[] = [
     { label: "Effectif", value: n("ACTIVE"), min: r.minTotal, max: r.maxTotal, ok: false },
     { label: "IR", value: n("IR"), max: r.maxIR, ok: false },
@@ -160,7 +172,11 @@ export function alerts(players: Player[], league: League): Alert[] {
     out.push({ level: "info", title: `${cur.expiring.length} contrat(s) se terminent après ${cur.season.id}`,
       detail: cur.expiring.map((e) => `${e.name} (${e.status ?? "?"})`).join(", ") });
   }
-  // 6. Données manquantes
+  // 6. Minor spot : admissibilité
+  const notEligible = players.filter((p) => p.status === "MINORS" && !p.minorsEligible);
+  if (notEligible.length) out.push({ level: "warning", title: `Non admissible(s) au minor spot : ${notEligible.map((p) => p.name).join(", ")}`,
+    detail: "Plus de 165 PJ (125 pour un gardien) : Fantrax refuserait ce mouvement." });
+  // 7. Données manquantes
   const unknown = players.filter((p) => !p.contract.lengthKnown && counts(p.status === "IR" ? "ACTIVE" : p.status, league));
   if (unknown.length) out.push({ level: "info", title: `Durée de contrat inconnue pour ${unknown.length} joueur(s) de l'effectif`,
     detail: "À compléter avec PuckPedia : " + unknown.map((p) => p.name).join(", ") });

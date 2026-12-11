@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import leagueJson from "@/data/league.json";
 import fantraxJson from "@/data/fantrax.json";
 import contractsJson from "@/data/contracts.json";
 import { buildPlayers, ContractEntry, FantraxData } from "@/lib/data";
 import {
   alerts, capHitFor, counts, fmtM, League, Player, Pos, projectedStatus, projection,
-  rosterChecks, Status, STATUS_LABEL,
+  presentIn, rosterChecks, Status, STATUS_LABEL,
 } from "@/lib/cap";
+import {
+  applyScenario, changeCount, emptyScenario, migrateScenario, parseMoney, predictAllExpiring, Scenario,
+} from "@/lib/scenario";
 
 const league = leagueJson as unknown as League & { myTeamId: string; fantraxLeagueId: string };
 const FX = fantraxJson as unknown as FantraxData;
@@ -28,20 +31,14 @@ const SECTIONS: Section[] = [
   { key: "IR", title: "IR", filter: (p) => p.status === "IR", counted: false, note: "hors plafond tant qu'ils sont sur l'IR", max: (l) => l.rules.roster.maxIR },
   { key: "MIN", title: "Minor spot", filter: (p) => p.status === "MINORS", counted: false, note: "hors plafond · ≤ 165 PJ (≤ 125 gardiens)", max: (l) => l.rules.roster.maxMinors },
 ];
+const SEASONS = league.seasons.map((x) => x.id);
+const ALL_LEAGUE = TEAMS.flatMap((t) => PLAYERS_BY_TEAM[t.id].map((p) => ({ ...p, fromTeam: t.name, fromTeamId: t.id })));
 const short = (n: number) => (n / 1e6).toLocaleString("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-interface Scenario {
-  id: string;
-  teamId: string;
-  name: string;
-  statuses: Record<string, Status>;
-  released: string[];
-  signings: Player[];
-}
 interface PlannerState { mode: "real" | "planner"; teamId: string; scenarios: Scenario[]; activeId: string }
-const STORAGE_KEY = "torpedo-planner-v4";
-const newScenario = (teamId: string, n: number): Scenario =>
-  ({ id: `s${Date.now()}`, teamId, name: `Scénario ${n}`, statuses: {}, released: [], signings: [] });
+const STORAGE_KEY = "torpedo-planner-v5";
+const OLD_KEYS = ["torpedo-planner-v4"];
+const newScenario = (teamId: string, n: number) => emptyScenario(teamId, `Scénario ${n}`);
 const INITIAL = (): PlannerState => {
   const s = newScenario(league.myTeamId, 1);
   return { mode: "real", teamId: league.myTeamId, scenarios: [s], activeId: s.id };
@@ -49,24 +46,17 @@ const INITIAL = (): PlannerState => {
 
 function loadState(): PlannerState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    let raw = localStorage.getItem(STORAGE_KEY);
+    for (const k of OLD_KEYS) if (!raw) raw = localStorage.getItem(k);
     if (!raw) return INITIAL();
     const st = JSON.parse(raw) as PlannerState;
-    if (!st.scenarios?.length || !PLAYERS_BY_TEAM[st.teamId]) return INITIAL();
+    if (!st.scenarios?.length) return INITIAL();
+    const scenarios = st.scenarios.map((x) => migrateScenario(x as unknown as Record<string, unknown>, league.currentSeason));
     // on ouvre toujours sur le réel de Torpédo
-    return { ...st, mode: "real", teamId: league.myTeamId, activeId: st.scenarios.find((x) => x.teamId === league.myTeamId)?.id ?? "" };
+    return { mode: "real", teamId: league.myTeamId, scenarios, activeId: scenarios.find((x) => x.teamId === league.myTeamId)?.id ?? "" };
   } catch {
     return INITIAL();
   }
-}
-
-/** Applique un scénario par-dessus l'alignement réel (Fantrax). L'alignement réel n'est jamais modifié. */
-function applyScenario(base: Player[], sc: Scenario): Player[] {
-  const known = new Set(base.map((p) => p.id));
-  const out = base.filter((p) => !sc.released.includes(p.id))
-    .map((p) => (sc.statuses[p.id] ? { ...p, status: sc.statuses[p.id] } : p));
-  return [...out, ...sc.signings.filter((p) => !known.has(p.id))
-    .map((p) => (sc.statuses[p.id] ? { ...p, status: sc.statuses[p.id] } : p))];
 }
 
 export default function Dashboard() {
@@ -92,14 +82,15 @@ export default function Dashboard() {
       return { ...st, scenarios: list, activeId: sc.id };
     });
 
-  const players = useMemo<Player[]>(() => (planner ? applyScenario(BASE, sc) : BASE), [planner, sc, BASE]);
+  const players = useMemo<Player[]>(() => (planner ? applyScenario(BASE, sc, league) : BASE), [planner, sc, BASE]);
+  const [openRow, setOpenRow] = useState<string | null>(null);
 
   const proj = useMemo(() => projection(players, league), [players]);
   const baseProj = useMemo(() => projection(BASE, league), [BASE]);
   const checks = useMemo(() => rosterChecks(players, league), [players]);
   const alertList = useMemo(() => alerts(players, league), [players]);
   const cur = proj[0];
-  const modified = Object.keys(sc.statuses).length + sc.released.length + sc.signings.length;
+  const modified = changeCount(sc);
   const setMode = (mode: PlannerState["mode"]) => setState((st) => ({ ...st, mode }));
   const addScenario = () => setState((st) => {
     const n = newScenario(teamId, teamScenarios.length + 1);
@@ -116,17 +107,45 @@ export default function Dashboard() {
   });
   const setTeam = (id: string) => setState((st) => ({ ...st, teamId: id, activeId: st.scenarios.find((x) => x.teamId === id)?.id ?? "" }));
 
-  const setStatus = (id: string, st: Status) =>
+  const isSigning = (id: string) => sc.signings.some((p) => p.id === id);
+  const setMove = (id: string, status: Status, from: string) =>
     setSc((s) => {
+      const moves = { ...s.moves };
       const orig = BASE.find((p) => p.id === id)?.status;
-      const statuses = { ...s.statuses };
-      if (orig === st) delete statuses[id]; else statuses[id] = st;
-      return { ...s, statuses };
+      if (from === league.currentSeason && orig === status) delete moves[id]; else moves[id] = { status, from };
+      return { ...s, moves };
     });
-  const release = (id: string) =>
-    setSc((s) => s.signings.some((p) => p.id === id)
+  const clearMove = (id: string) => setSc((s) => { const moves = { ...s.moves }; delete moves[id]; return { ...s, moves }; });
+  const setSalary = (id: string, season: string, v: number | null) =>
+    setSc((s) => {
+      const e = { ...(s.salaryEdits[id] ?? {}) };
+      if (v === null) delete e[season]; else e[season] = v;
+      const salaryEdits = { ...s.salaryEdits, [id]: e };
+      if (!Object.keys(e).length) delete salaryEdits[id];
+      return { ...s, salaryEdits };
+    });
+  const setExtension = (id: string, ext: { capHit: number; years: number } | null) =>
+    setSc((s) => {
+      const extensions = { ...s.extensions };
+      if (ext) extensions[id] = ext; else delete extensions[id];
+      return { ...s, extensions };
+    });
+  const resetPlayer = (id: string) =>
+    setSc((s) => {
+      const moves = { ...s.moves }; delete moves[id];
+      const salaryEdits = { ...s.salaryEdits }; delete salaryEdits[id];
+      const extensions = { ...s.extensions }; delete extensions[id];
+      return { ...s, moves, salaryEdits, extensions };
+    });
+  const release = (id: string) => {
+    setOpenRow(null);
+    setSc((s) => isSigning(id)
       ? { ...s, signings: s.signings.filter((p) => p.id !== id) }
       : { ...s, released: [...s.released, id] });
+  };
+  const predictAll = () => setSc((s) => ({ ...s, extensions: predictAllExpiring(applyScenario(BASE, { ...s, extensions: {} }, league), s, league) }));
+  const playerChanged = (id: string) => !!(sc.moves[id] || sc.salaryEdits[id] || sc.extensions[id]) || isSigning(id);
+  const cols = 7 + league.seasons.length;
 
   return (
     <main className="wrap">
@@ -165,7 +184,8 @@ export default function Dashboard() {
             <span className="muted small">{modified} changement{modified > 1 ? "s" : ""}</span>
             <button onClick={addScenario}>+ Nouveau</button>
             <button onClick={renameScenario}>Renommer</button>
-            <button onClick={() => setSc((s) => ({ ...s, statuses: {}, released: [], signings: [] }))} disabled={!modified}>Vider</button>
+            <button onClick={predictAll} title="Renouvelle chaque contrat à échéance au même salaire, jusqu'en 2030-31">Prédire les échéances</button>
+            <button onClick={() => setSc((s) => ({ ...emptyScenario(s.teamId, s.name), id: s.id }))} disabled={!modified}>Vider</button>
             <button onClick={deleteScenario} className="danger">Supprimer</button>
           </div>
         </div>
@@ -180,7 +200,7 @@ export default function Dashboard() {
           tone={cur.total >= cur.floor ? undefined : "bad"} />
         {(["F", "D", "G"] as Pos[]).map((pos) => (
           <Kpi key={pos} label={pos === "F" ? "Attaquants" : pos === "D" ? "Défenseurs" : "Gardiens"} small
-            value={String(players.filter((p) => p.pos === pos && p.status === "ACTIVE").length)} />
+            value={String(players.filter((p) => p.pos === pos && p.status === "ACTIVE" && presentIn(p, league.currentSeason)).length)} />
         ))}
         {checks.map((c) => (
           <Kpi key={c.label} label={c.label} value={`${c.value}${c.max !== undefined ? ` / ${c.max}` : ""}`}
@@ -238,7 +258,7 @@ export default function Dashboard() {
       <section className="card">
         <h2>Effectif et contrats</h2>
         <p className="muted small">{planner
-          ? "Planner : le menu « ⋯ » d'un joueur permet de le libérer ou de le déplacer (IR, minor spot), et le formulaire du bas d'ajouter une acquisition. Les écarts avec le réel s'affichent en haut."
+          ? "Planner : clique sur n'importe quel montant pour le modifier, sur une case RFA / UFA pour prédire le prochain contrat, ou sur « ⋯ » pour déplacer (effectif, IR, minor spot) ou libérer un joueur. Le formulaire du bas ajoute des joueurs."
           : "Alignement réel, tel que dans Fantrax. Passe en mode Planner pour créer des scénarios."}</p>
         <div className="table-wrap">
           <table className="roster">
@@ -263,53 +283,86 @@ export default function Dashboard() {
                   </tr>
                   {rows.length === 0 && <tr><td colSpan={7 + league.seasons.length} className="muted small">Aucun joueur</td></tr>}
                   {rows.map((p, i) => {
-                    const changed = !!sc.statuses[p.id] || p.hypothetical;
+                    const changed = planner && playerChanged(p.id);
                     const [first, ...rest] = p.name.split(" ");
+                    const mv = planner ? sc.moves[p.id] : undefined;
                     return (
-                      <tr key={p.id} className={changed ? "changed" : ""}>
-                        <td className="idx">{i + 1}</td>
-                        <td className="left name">
-                          {rest.join(" ").toUpperCase() || first.toUpperCase()}
-                          {p.minorsEligible && <span className="tag m" title="Admissible au minor spot">M</span>}
-                          {p.hypothetical && <span className="tag h">simulé</span>}
-                        </td>
-                        <td className="left first">{rest.length ? first.toUpperCase() : ""}</td>
-                        <td>{p.pos}</td>
-                        <td>{p.nhlTeam}</td>
-                        <td>{p.age || ""}</td>
-                        {league.seasons.map((s, si) => {
-                          const hit = capHitFor(p, s.id, league.seasons);
-                          const st = projectedStatus(p, s.id, league.currentSeason);
-                          const counted = counts(st, league);
-                          const src = p.contract.years.find((y) => y.season === s.id)?.source;
-                          const prev = league.seasons[si - 1]?.id;
-                          if (hit === undefined) return <td key={s.id} className="num unknown" title="Contrat inconnu — à compléter avec PuckPedia">?</td>;
-                          if (hit === 0) {
-                            const expiresHere = prev && p.contract.endSeason === prev && p.contract.expiryStatus;
-                            return expiresHere
-                              ? <td key={s.id} className={`num exp ${p.contract.expiryStatus!.toLowerCase()}`}>{p.contract.expiryStatus}</td>
-                              : <td key={s.id} className="num empty" />;
-                          }
-                          return (
-                            <td key={s.id} className={`num ${counted ? "" : "not-counted"} ${src?.includes("montant Fantrax") ? "from-excel" : ""}`}
-                              title={`${counted ? "Compte" : "Ne compte pas"} dans le plafond · source : ${src}`}>
-                              {money(hit)}
+                      <FragmentRow key={p.id}>
+                        <tr className={`${changed ? "changed" : ""} ${openRow === p.id ? "open" : ""}`}>
+                          <td className="idx">{i + 1}</td>
+                          <td className="left name">
+                            {rest.join(" ").toUpperCase() || first.toUpperCase()}
+                            {p.minorsEligible && <span className="tag m" title="Admissible au minor spot">M</span>}
+                            {p.hypothetical && <span className="tag h">{p.joinsFrom ? `arrive en ${p.joinsFrom.slice(2)}` : "ajouté"}</span>}
+                            {mv && mv.from !== league.currentSeason && (
+                              <span className="tag mv" title="Mouvement prévu">→ {STATUS_LABEL[mv.status]} dès {mv.from.slice(2)}</span>
+                            )}
+                          </td>
+                          <td className="left first">{rest.length ? first.toUpperCase() : ""}</td>
+                          <td>{p.pos}</td>
+                          <td>{p.nhlTeam}</td>
+                          <td>{p.age || ""}</td>
+                          {league.seasons.map((s, si) => {
+                            const hit = capHitFor(p, s.id, league.seasons);
+                            const st = projectedStatus(p, s.id, league.currentSeason);
+                            const counted = counts(st, league);
+                            const y = p.contract.years.find((x) => x.season === s.id);
+                            const prev = league.seasons[si - 1]?.id;
+                            const edit = (v: number | null) => setSalary(p.id, s.id, v);
+                            if (hit === undefined)
+                              return <MoneyCell key={s.id} planner={planner} value={undefined} cls="unknown" label="?" onSave={edit}
+                                title="Contrat inconnu" />;
+                            if (hit === 0) {
+                              const expiresHere = prev && p.contract.endSeason === prev && p.contract.expiryStatus;
+                              if (expiresHere) {
+                                return (
+                                  <td key={s.id} className={`num exp ${p.contract.expiryStatus!.toLowerCase()} ${planner ? "clickable" : ""}`}
+                                    title={planner ? "Prédire le prochain contrat" : undefined}
+                                    onClick={planner ? () => setOpenRow(p.id) : undefined}>
+                                    {p.contract.expiryStatus}{planner && <span className="plus"> +</span>}
+                                  </td>
+                                );
+                              }
+                              return <MoneyCell key={s.id} planner={planner} value={undefined} cls="empty" label="" onSave={edit} />;
+                            }
+                            const cls = [
+                              counted ? "" : "not-counted",
+                              y?.source?.includes("montant Fantrax") ? "from-excel" : "",
+                              y?.predicted ? `pred ${y.predicted.toLowerCase()}` : "",
+                              y?.edited ? "edited" : "",
+                            ].join(" ");
+                            return <MoneyCell key={s.id} planner={planner} value={hit} cls={cls} label={money(hit)} onSave={edit}
+                              title={`${counted ? "Compte" : "Ne compte pas"} dans le plafond · ${y?.source ?? ""}`} />;
+                          })}
+                          <td>
+                            {planner && (
+                              <button className={`act ${openRow === p.id ? "on" : ""}`} title="Modifier ce joueur"
+                                onClick={() => setOpenRow(openRow === p.id ? null : p.id)}>⋯</button>
+                            )}
+                          </td>
+                        </tr>
+                        {planner && openRow === p.id && (
+                          <tr className="editor-row">
+                            <td colSpan={cols}>
+                              <PlayerEditor
+                                player={p}
+                                base={BASE.find((b) => b.id === p.id) ?? p}
+                                move={sc.moves[p.id]}
+                                extension={sc.extensions[p.id]}
+                                hasEdits={!!sc.salaryEdits[p.id]}
+                                isSigning={isSigning(p.id)}
+                                onMove={(st, from) => setMove(p.id, st, from)}
+                                onClearMove={() => clearMove(p.id)}
+                                onExtension={(e) => setExtension(p.id, e)}
+                                onClearEdits={() => setSc((s) => { const e = { ...s.salaryEdits }; delete e[p.id]; return { ...s, salaryEdits: e }; })}
+                                onRelease={() => release(p.id)}
+                                onReset={() => resetPlayer(p.id)}
+                                onClose={() => setOpenRow(null)}
+                              />
                             </td>
-                          );
-                        })}
-                        <td>
-                          {planner && <select className="act" value="" title="Planifier un mouvement" onChange={(e) => {
-                            const v = e.target.value;
-                            if (v === "RELEASE") release(p.id); else if (v) setStatus(p.id, v as Status);
-                          }}>
-                            <option value="">⋯</option>
-                            {p.status !== "ACTIVE" && <option value="ACTIVE">→ Effectif</option>}
-                            {p.status !== "IR" && <option value="IR">→ IR</option>}
-                            {p.status !== "MINORS" && p.minorsEligible && <option value="MINORS">→ Minor spot</option>}
-                            <option value="RELEASE">Libérer</option>
-                          </select>}
-                        </td>
-                      </tr>
+                          </tr>
+                        )}
+                      </FragmentRow>
                     );
                   })}
                   {rows.length > 0 && (
@@ -350,15 +403,22 @@ export default function Dashboard() {
         <div className="legend small muted">
           <span className="not-counted-demo">gris</span> = ne compte pas (IR / minor spot) ·
           années futures : PuckPedia (<span className="from-excel-demo">souligné</span> = durée PuckPedia, montant Fantrax) ·
-          <span className="unknown"> ?</span> = inconnu
+          <span className="unknown"> ?</span> = inconnu · RFA / UFA = statut à l&apos;échéance
+          {planner && <> · <span className="pred-demo rfa">prédiction RFA</span> <span className="pred-demo ufa">prédiction UFA</span> · <span className="edited-demo">modifié</span></>}
         </div>
         {planner && sc.released.length > 0 && (
           <div className="small muted released">
-            Libérés dans ce scénario : {sc.released.map((id) => BASE.find((p) => p.id === id)?.name).join(", ")}{" "}
-            <button className="link" onClick={() => setSc((s) => ({ ...s, released: [] }))}>annuler</button>
+            Libérés dans ce scénario :{" "}
+            {sc.released.map((id) => (
+              <span key={id} className="chip">
+                {BASE.find((p) => p.id === id)?.name}
+                <button className="link" title="Annuler" onClick={() => setSc((s) => ({ ...s, released: s.released.filter((x) => x !== id) }))}>×</button>
+              </span>
+            ))}
           </div>
         )}
-        {planner && <SigningForm onAdd={(p) => setSc((s) => ({ ...s, signings: [...s.signings, p] }))} />}
+        {planner && <SigningForm teamId={teamId} existing={players.map((p) => p.id)}
+          onAdd={(p) => setSc((s) => ({ ...s, signings: [...s.signings, p] }))} />}
       </section>
 
       <footer className="muted small">
@@ -385,41 +445,183 @@ function Kpi({ label, value, sub, tone, delta, small, upIsGood }: {
   );
 }
 
-function SigningForm({ onAdd }: { onAdd: (p: Player) => void }) {
+function FragmentRow({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}
+
+/** Cellule de salaire : en mode Planner, un clic permet de la modifier. */
+function MoneyCell({ planner, value, cls, label, title, onSave }: {
+  planner: boolean; value: number | undefined; cls: string; label: string; title?: string; onSave: (v: number | null) => void;
+}) {
+  const [editing, setEditing] = useState(false);
+  const [text, setText] = useState("");
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (editing) ref.current?.select(); }, [editing]);
+  if (!planner) return <td className={`num ${cls}`} title={title}>{label}</td>;
+  if (editing) {
+    const commit = () => {
+      setEditing(false);
+      if (text.trim() === "") { onSave(null); return; }
+      const v = parseMoney(text);
+      if (v !== null) onSave(v);
+    };
+    return (
+      <td className="num editing">
+        <input ref={ref} value={text} onChange={(e) => setText(e.target.value)} onBlur={commit} autoFocus
+          onKeyDown={(e) => { if (e.key === "Enter") commit(); if (e.key === "Escape") setEditing(false); }}
+          placeholder="M$" />
+      </td>
+    );
+  }
+  return (
+    <td className={`num ${cls} clickable`} title={`${title ? title + " · " : ""}Cliquer pour modifier (vide = rétablir)`}
+      onClick={() => { setText(value !== undefined ? String(value / 1e6).replace(".", ",") : ""); setEditing(true); }}>
+      {label}
+    </td>
+  );
+}
+
+function PlayerEditor({ player, base, move, extension, hasEdits, isSigning, onMove, onClearMove, onExtension, onClearEdits, onRelease, onReset, onClose }: {
+  player: Player; base: Player; move?: { status: Status; from: string }; extension?: { capHit: number; years: number };
+  hasEdits: boolean; isSigning: boolean;
+  onMove: (s: Status, from: string) => void; onClearMove: () => void;
+  onExtension: (e: { capHit: number; years: number } | null) => void; onClearEdits: () => void;
+  onRelease: () => void; onReset: () => void; onClose: () => void;
+}) {
+  const [st, setSt] = useState<Status>(move?.status ?? (player.status === "ACTIVE" ? "MINORS" : "ACTIVE"));
+  const [from, setFrom] = useState(move?.from ?? league.currentSeason);
+  const lastHit = base.contract.years.find((y) => y.season === base.contract.endSeason)?.capHit ?? base.contract.years[0]?.capHit ?? 0;
+  const [extSal, setExtSal] = useState(extension ? String(extension.capHit / 1e6).replace(".", ",") : lastHit ? String(lastHit / 1e6).replace(".", ",") : "");
+  const [extYears, setExtYears] = useState(String(extension?.years ?? 3));
+  const kind = base.contract.expiryStatus;
+  const endsInWindow = !base.contract.lengthKnown || (base.contract.endSeason && base.contract.endSeason < SEASONS[SEASONS.length - 1]);
+
+  return (
+    <div className="editor">
+      <div className="ed-block">
+        <div className="ed-title">Statut</div>
+        <div className="ed-row">
+          <select value={st} onChange={(e) => setSt(e.target.value as Status)}>
+            {(["ACTIVE", "IR", "MINORS"] as Status[]).map((s) => (
+              <option key={s} value={s}>{STATUS_LABEL[s]}{s === "MINORS" && !player.minorsEligible ? " (non admissible)" : ""}</option>
+            ))}
+          </select>
+          <span className="muted">à partir de</span>
+          <select value={from} onChange={(e) => setFrom(e.target.value)}>
+            {SEASONS.map((s) => <option key={s} value={s}>{s === league.currentSeason ? `${s} (maintenant)` : s}</option>)}
+          </select>
+          <button onClick={() => onMove(st, from)}>Appliquer</button>
+        </div>
+        {move && (
+          <div className="ed-note">
+            Prévu : {STATUS_LABEL[move.status]} dès {move.from} <button className="link" onClick={onClearMove}>retirer</button>
+          </div>
+        )}
+      </div>
+
+      {endsInWindow && (
+        <div className="ed-block">
+          <div className={`ed-title ${kind === "RFA" ? "t-rfa" : kind === "UFA" ? "t-ufa" : ""}`}>
+            Prédiction {kind ?? "de contrat"} {base.contract.endSeason ? `après ${base.contract.endSeason}` : ""}
+          </div>
+          <div className="ed-row">
+            <input className="w-sm" inputMode="decimal" placeholder="Salaire (M$)" value={extSal} onChange={(e) => setExtSal(e.target.value)} />
+            <span className="muted">×</span>
+            <input className="w-xs" inputMode="numeric" value={extYears} onChange={(e) => setExtYears(e.target.value)} />
+            <span className="muted">ans</span>
+            <button onClick={() => {
+              const v = parseMoney(extSal); const n = Math.max(1, Math.min(8, parseInt(extYears) || 1));
+              if (v !== null) onExtension({ capHit: v, years: n });
+            }}>{extension ? "Mettre à jour" : "Prédire"}</button>
+            {extension && <button className="link" onClick={() => onExtension(null)}>retirer</button>}
+          </div>
+        </div>
+      )}
+
+      <div className="ed-block">
+        <div className="ed-title">Salaires</div>
+        <div className="ed-note">Clique sur un montant du tableau pour le modifier.
+          {hasEdits && <> <button className="link" onClick={onClearEdits}>Rétablir les salaires d&apos;origine</button></>}</div>
+      </div>
+
+      <div className="ed-actions">
+        <button className="danger" onClick={onRelease}>{isSigning ? "Retirer ce joueur ajouté" : "Libérer"}</button>
+        <button onClick={onReset}>Annuler ses changements</button>
+        <button onClick={onClose}>Fermer</button>
+      </div>
+    </div>
+  );
+}
+
+function SigningForm({ teamId, existing, onAdd }: { teamId: string; existing: string[]; onAdd: (p: Player) => void }) {
   const [name, setName] = useState("");
   const [pos, setPos] = useState<Pos>("F");
   const [salary, setSalary] = useState("");
   const [years, setYears] = useState("3");
+  const [start, setStart] = useState(league.currentSeason);
+  const [expiry, setExpiry] = useState<"UFA" | "RFA">("UFA");
   const [status, setStatus] = useState<Status>("ACTIVE");
+
+  const others = useMemo(() => ALL_LEAGUE.filter((p) => p.fromTeamId !== teamId && !existing.includes(p.id)), [teamId, existing]);
+  const match = others.find((p) => p.name.toLowerCase() === name.trim().toLowerCase());
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const sal = Math.round(parseFloat(salary.replace(",", ".")) * 1e6);
-    const n = Math.max(1, Math.min(8, parseInt(years) || 1));
-    if (!name.trim() || !sal) return;
-    const seasons = league.seasons.map((s) => s.id);
-    onAdd({
-      id: `sim-${Date.now()}`, name: name.trim(), nhlTeam: "—", pos, status, age: 0,
-      minorsEligible: false, rookie: false, hypothetical: true,
-      contract: {
-        years: seasons.slice(0, n).map((season) => ({ season, capHit: sal, source: "simulation" })),
-        endSeason: seasons[Math.min(n, seasons.length) - 1], expiryStatus: null, lengthKnown: true,
-      },
-    });
+    if (match) {
+      const { fromTeam, fromTeamId, ...pl } = match;
+      void fromTeamId;
+      onAdd({ ...pl, status, hypothetical: true, nhlTeam: `${pl.nhlTeam}`, name: pl.name, rookie: pl.rookie,
+        contract: { ...pl.contract, years: pl.contract.years.map((y) => ({ ...y, source: `${y.source} · via ${fromTeam}` })) } });
+    } else {
+      const sal = parseMoney(salary);
+      const n = Math.max(1, Math.min(8, parseInt(years) || 1));
+      if (!name.trim() || sal === null) return;
+      const startIdx = SEASONS.indexOf(start);
+      const first = parseInt(start.slice(0, 4), 10);
+      const seasons = Array.from({ length: n }, (_, i) => `${first + i}-${String(first + i + 1).slice(2)}`);
+      onAdd({
+        id: `sim-${Date.now()}`, name: name.trim(), nhlTeam: "—", pos, status, age: 0,
+        minorsEligible: status === "MINORS", rookie: false, hypothetical: true,
+        joinsFrom: startIdx > 0 ? start : undefined,
+        contract: {
+          years: seasons.map((season) => ({ season, capHit: sal, source: "ajouté (Planner)" })),
+          endSeason: seasons[seasons.length - 1], expiryStatus: expiry, lengthKnown: true,
+        },
+      });
+    }
     setName(""); setSalary("");
   };
 
   return (
     <form className="signing" onSubmit={submit}>
-      <strong>+ Simuler une acquisition / signature</strong>
-      <input placeholder="Nom du joueur" value={name} onChange={(e) => setName(e.target.value)} />
-      <select value={pos} onChange={(e) => setPos(e.target.value as Pos)}>
-        <option value="F">F</option><option value="D">D</option><option value="G">G</option>
-      </select>
-      <input placeholder="Salaire (M$)" inputMode="decimal" value={salary} onChange={(e) => setSalary(e.target.value)} className="w-sm" />
-      <input placeholder="Années" inputMode="numeric" value={years} onChange={(e) => setYears(e.target.value)} className="w-xs" />
+      <strong>+ Ajouter un joueur</strong>
+      <input list="league-players" placeholder="Nom (joueur de la ligue ou nouveau)" value={name} onChange={(e) => setName(e.target.value)} className="w-name" />
+      <datalist id="league-players">
+        {others.map((p) => <option key={p.id} value={p.name}>{p.fromTeam}</option>)}
+      </datalist>
+      {match ? (
+        <span className="small muted">
+          Acquisition de <b>{match.fromTeam}</b> — contrat repris : {fmtM(match.contract.years[0]?.capHit ?? 0)}
+          {match.contract.endSeason ? ` jusqu'en ${match.contract.endSeason}` : ""}{match.contract.expiryStatus ? ` (${match.contract.expiryStatus})` : ""}
+        </span>
+      ) : (
+        <>
+          <select value={pos} onChange={(e) => setPos(e.target.value as Pos)}>
+            <option value="F">F</option><option value="D">D</option><option value="G">G</option>
+          </select>
+          <input placeholder="Salaire (M$)" inputMode="decimal" value={salary} onChange={(e) => setSalary(e.target.value)} className="w-sm" />
+          <input placeholder="Ans" inputMode="numeric" value={years} onChange={(e) => setYears(e.target.value)} className="w-xs" />
+          <span className="muted small">dès</span>
+          <select value={start} onChange={(e) => setStart(e.target.value)}>
+            {SEASONS.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+          <select value={expiry} onChange={(e) => setExpiry(e.target.value as "UFA" | "RFA")} title="Statut à l'échéance">
+            <option value="UFA">puis UFA</option><option value="RFA">puis RFA</option>
+          </select>
+        </>
+      )}
       <select value={status} onChange={(e) => setStatus(e.target.value as Status)}>
-        {(["ACTIVE", "IR"] as Status[]).map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
+        {(["ACTIVE", "IR", "MINORS"] as Status[]).map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
       </select>
       <button type="submit">Ajouter</button>
     </form>

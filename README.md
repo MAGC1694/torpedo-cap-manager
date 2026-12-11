@@ -10,7 +10,11 @@ Site : https://magc1694.github.io/torpedo-cap-manager/
 - Limites de joueurs : effectif 23 à 27, IR 3, minor spot 15
 - Projection sur 5 ans, avec et sans hypothèse de reconduction des contrats inconnus
 - Alertes : alignement illégal, retours de l'IR, cap crunch, contrats à renouveler
-- Simulateur : changer un statut, libérer un joueur, ajouter une signature (gardé dans le navigateur)
+- Mode Planner (scénarios nommés, gardés dans le navigateur, sans effet sur le réel) :
+  - modifier n'importe quel salaire, saison par saison (clic sur le montant)
+  - prédire le prochain contrat des RFA / UFA (affiché en jaune / rouge), ou toutes les échéances d'un coup
+  - monter / descendre du minor spot, sortir de l'IR ou y placer un joueur, à partir de la saison voulue
+  - libérer un joueur, ajouter un joueur de la ligue (contrat repris) ou un nouveau joueur (salaire, durée, saison d'arrivée)
 
 ## Règles de la ligue (`src/data/league.json`)
 

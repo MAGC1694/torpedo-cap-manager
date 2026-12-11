@@ -1,0 +1,116 @@
+// Scénarios du Planner : une liste de modifications appliquées par-dessus l'alignement réel.
+// L'alignement réel (Fantrax + PuckPedia) n'est jamais modifié.
+import type { ContractYear, League, Player, Status } from "./cap";
+
+export interface Move { status: Status; from: string }          // nouveau statut à partir d'une saison
+export interface Extension { capHit: number; years: number }      // prédiction de contrat RFA/UFA après l'échéance
+
+export interface Scenario {
+  id: string;
+  teamId: string;
+  name: string;
+  moves: Record<string, Move>;
+  released: string[];
+  salaryEdits: Record<string, Record<string, number>>;           // joueur → saison → cap hit
+  extensions: Record<string, Extension>;
+  signings: Player[];                                             // acquisitions / signatures ajoutées
+}
+
+export const emptyScenario = (teamId: string, name: string): Scenario => ({
+  id: `s${Date.now()}${Math.floor(Math.random() * 1000)}`, teamId, name,
+  moves: {}, released: [], salaryEdits: {}, extensions: {}, signings: [],
+});
+
+/** Met à niveau un scénario enregistré par une version précédente de l'outil. */
+export function migrateScenario(raw: Record<string, unknown>, current: string): Scenario {
+  const s = raw as Partial<Scenario> & { statuses?: Record<string, Status> };
+  const moves: Record<string, Move> = { ...(s.moves ?? {}) };
+  for (const [id, st] of Object.entries(s.statuses ?? {})) moves[id] = { status: st, from: current };
+  return {
+    id: s.id ?? `s${Date.now()}`, teamId: s.teamId ?? "", name: s.name ?? "Scénario",
+    moves, released: s.released ?? [], salaryEdits: s.salaryEdits ?? {},
+    extensions: s.extensions ?? {}, signings: s.signings ?? [],
+  };
+}
+
+export const changeCount = (s: Scenario) =>
+  Object.keys(s.moves).length + s.released.length + s.signings.length
+  + Object.values(s.salaryEdits).reduce((a, e) => a + Object.keys(e).length, 0)
+  + Object.keys(s.extensions).length;
+
+export const seasonLabel = (startYear: number) => `${startYear}-${String(startYear + 1).slice(2)}`;
+export const startYear = (season: string) => parseInt(season.slice(0, 4), 10);
+
+/** Saisons de la prédiction : celles qui suivent la fin du contrat (ou la saison en cours si durée inconnue). */
+export function extensionSeasons(p: Player, ext: Extension, current: string): string[] {
+  const first = (p.contract.endSeason ? startYear(p.contract.endSeason) : startYear(current)) + 1;
+  return Array.from({ length: Math.max(0, ext.years) }, (_, i) => seasonLabel(first + i));
+}
+
+export function applyToPlayer(base: Player, sc: Scenario, league: League): Player {
+  const cur = league.currentSeason;
+  const p: Player = { ...base, contract: { ...base.contract, years: base.contract.years.map((y) => ({ ...y })) } };
+
+  // 1. Prédiction RFA / UFA
+  const ext = sc.extensions[p.id];
+  if (ext) {
+    const kind = p.contract.expiryStatus ?? "UFA";
+    const seasons = extensionSeasons(p, ext, cur);
+    for (const season of seasons) {
+      p.contract.years = p.contract.years.filter((y) => y.season !== season);
+      p.contract.years.push({ season, capHit: ext.capHit, source: `prédiction ${kind}`, predicted: kind });
+    }
+    if (seasons.length) {
+      p.contract.endSeason = seasons[seasons.length - 1];
+      p.contract.lengthKnown = true;
+    }
+  }
+
+  // 2. Salaires modifiés à la main
+  for (const [season, capHit] of Object.entries(sc.salaryEdits[p.id] ?? {})) {
+    const prev = p.contract.years.find((y) => y.season === season);
+    const y: ContractYear = { season, capHit, source: "modifié (Planner)", edited: true, predicted: prev?.predicted };
+    p.contract.years = [...p.contract.years.filter((x) => x.season !== season), y];
+  }
+  p.contract.years.sort((a, b) => a.season.localeCompare(b.season));
+
+  // 3. Mouvement (effectif / IR / minor spot) à partir d'une saison
+  const mv = sc.moves[p.id];
+  if (mv) {
+    const by: Partial<Record<string, Status>> = { ...(p.statusBySeason ?? {}) };
+    for (const s of league.seasons) if (s.id >= mv.from) by[s.id] = mv.status;
+    p.statusBySeason = by;
+    if (mv.from <= cur) p.status = mv.status;
+  }
+  return p;
+}
+
+export function applyScenario(base: Player[], sc: Scenario, league: League): Player[] {
+  const known = new Set(base.map((p) => p.id));
+  const kept = base.filter((p) => !sc.released.includes(p.id));
+  const added = sc.signings.filter((p) => !known.has(p.id));
+  return [...kept, ...added].map((p) => applyToPlayer(p, sc, league));
+}
+
+/** Prédit le renouvellement de toutes les échéances visibles au même salaire, jusqu'à la fin de la projection. */
+export function predictAllExpiring(players: Player[], sc: Scenario, league: League): Record<string, Extension> {
+  const last = startYear(league.seasons[league.seasons.length - 1].id);
+  const out = { ...sc.extensions };
+  for (const p of players) {
+    if (out[p.id] || !p.contract.lengthKnown || !p.contract.endSeason || !p.contract.expiryStatus) continue;
+    const end = startYear(p.contract.endSeason);
+    if (end >= last) continue;
+    const lastHit = p.contract.years.find((y) => y.season === p.contract.endSeason)?.capHit ?? 0;
+    if (lastHit > 0) out[p.id] = { capHit: lastHit, years: last - end };
+  }
+  return out;
+}
+
+/** Interprète une saisie de salaire : « 6,25 » ou « 6.25 » = M$, « 6250000 » = dollars. */
+export function parseMoney(input: string): number | null {
+  const t = input.trim().replace(/\s|\$|M/gi, "").replace(",", ".");
+  if (!t) return null;
+  const v = Number(t);
+  if (!Number.isFinite(v) || v < 0) return null;
+  return Math.round(v < 1000 ? v * 1e6 : v);
+}
