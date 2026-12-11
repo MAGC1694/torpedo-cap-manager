@@ -30,15 +30,28 @@ describe("plafond — saison en cours", () => {
 
 describe("projections", () => {
   it("un contrat de durée connue vaut 0 après sa fin", () => {
-    const newhook = players.find((p) => p.name === "Alex Newhook")!;
-    expect(capHitFor(newhook, "2026-27", league.seasons)).toBe(2_900_000);
-    expect(capHitFor(newhook, "2027-28", league.seasons)).toBe(0);
+    const levi = players.find((p) => p.name === "Devon Levi")!;
+    expect(capHitFor(levi, "2026-27", league.seasons)).toBe(812_500);
+    expect(capHitFor(levi, "2027-28", league.seasons)).toBe(0);
   });
 
-  it("un contrat de durée inconnue est signalé, pas compté à 0", () => {
-    const meier = players.find((p) => p.name === "Timo Meier")!;
+  it("PuckPedia : la prolongation de Newhook (5,55 M$) est prise en compte", () => {
+    const newhook = players.find((p) => p.name === "Alex Newhook")!;
+    expect(capHitFor(newhook, "2027-28", league.seasons)).toBe(5_550_000);
+    expect(newhook.contract.endSeason).toBe("2030-31");
+  });
+
+  it("un joueur sans contrat connu est signalé, pas compté à 0", () => {
+    const ps = structuredClone(players);
+    const meier = ps.find((p) => p.name === "Timo Meier")!;
+    meier.contract = { years: meier.contract.years.slice(0, 1), endSeason: null, expiryStatus: null, lengthKnown: false };
     expect(capHitFor(meier, "2027-28", league.seasons)).toBeUndefined();
-    expect(seasonSummary(players, league, "2027-28").unknownNames).toContain("Timo Meier");
+    expect(seasonSummary(ps, league, "2027-28").unknownNames).toContain("Timo Meier");
+  });
+
+  it("tous les joueurs payés de Torpédo ont un contrat connu", () => {
+    const unknown = players.filter((p) => p.contract.years[0].capHit > 0 && !p.contract.lengthKnown).map((p) => p.name);
+    expect(unknown).toEqual([]);
   });
 
   it("les joueurs à l'IR sont projetés de retour les saisons suivantes", () => {

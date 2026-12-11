@@ -9,7 +9,7 @@ export interface FantraxPlayer {
 export interface FantraxTeam { id: string; name: string; capUsed: number | null; cap: number | null; floor: number | null; players: FantraxPlayer[] }
 export interface FantraxData { syncedAt: string; leagueId: string; teams: FantraxTeam[] }
 export interface ContractEntry {
-  name: string;
+  name?: string;
   years: { season: string; capHit: number }[];
   endSeason: string | null;
   expiryStatus: "RFA" | "UFA" | null;
@@ -26,7 +26,13 @@ export function buildPlayers(team: FantraxTeam, contracts: Record<string, Contra
     const years = [{ season: cur, capHit: fp.salary, source: "fantrax" }];
     let lengthKnown = false;
     if (c) {
-      for (const y of c.years) if (y.season > cur) years.push({ ...y, source: c.source });
+      // Si PuckPedia et Fantrax ne s'entendent pas sur la saison en cours (retenue de salaire, etc.),
+      // on garde la durée de PuckPedia mais le montant de Fantrax (le salaire de la ligue).
+      const ppCur = c.years.find((y) => y.season === cur)?.capHit;
+      const aligned = ppCur === undefined || ppCur === fp.salary;
+      for (const y of c.years) {
+        if (y.season > cur) years.push({ season: y.season, capHit: aligned ? y.capHit : fp.salary, source: aligned ? c.source : `${c.source} (montant Fantrax)` });
+      }
       // un contrat dont la fin est déjà passée (ex. prolongation signée depuis) n'est plus fiable
       lengthKnown = !!c.endSeason && c.endSeason >= cur;
     }

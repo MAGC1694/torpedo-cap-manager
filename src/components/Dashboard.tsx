@@ -139,7 +139,7 @@ export default function Dashboard() {
             {planner && <span className="h1-tag">{sc.name}</span>}
           </h1>
           <div className="muted">
-            Synchronisé avec Fantrax le {syncedLabel} · saison {league.currentSeason}
+            Alignements : Fantrax, {syncedLabel} · Contrats : PuckPedia, {(contractsJson as { updatedAt?: string }).updatedAt} · saison {league.currentSeason}
             {team.capUsed != null && team.capUsed !== baseProj[0].total && (
               <span className="neg"> · écart avec Fantrax : {fmtM(team.capUsed - baseProj[0].total)}</span>
             )}
@@ -290,7 +290,7 @@ export default function Dashboard() {
                               : <td key={s.id} className="num empty" />;
                           }
                           return (
-                            <td key={s.id} className={`num ${counted ? "" : "not-counted"} ${src === "excel" ? "from-excel" : ""}`}
+                            <td key={s.id} className={`num ${counted ? "" : "not-counted"} ${src?.includes("montant Fantrax") ? "from-excel" : ""}`}
                               title={`${counted ? "Compte" : "Ne compte pas"} dans le plafond · source : ${src}`}>
                               {money(hit)}
                             </td>
@@ -348,7 +348,7 @@ export default function Dashboard() {
         </div>
         <div className="legend small muted">
           <span className="not-counted-demo">gris</span> = ne compte pas (IR / minor spot) ·
-          <span className="from-excel-demo"> souligné</span> = années futures tirées de l'ancien Excel, à confirmer avec PuckPedia ·
+          années futures : PuckPedia (<span className="from-excel-demo">souligné</span> = durée PuckPedia, montant Fantrax) ·
           <span className="unknown"> ?</span> = inconnu
         </div>
         {planner && sc.released.length > 0 && (

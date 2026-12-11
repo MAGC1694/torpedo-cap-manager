@@ -1,28 +1,8 @@
 {
- "_note": "Contrats pluriannuels (clé = nom normalisé). Saison en cours : toujours le salaire Fantrax. Années futures : ce fichier (source excel = ancien Excel, à confirmer ; puckpedia = vérifié).",
+ "_note": "Contrats pluriannuels (clé = nom normalisé). Saison en cours : toujours le salaire Fantrax. Années futures : PuckPedia (pages d'équipes, relevé du 2026-12-11). Si le cap hit PuckPedia de la saison en cours diffère du salaire Fantrax (ex. retenue de salaire), la durée vient de PuckPedia et le montant de Fantrax.",
+ "updatedAt": "2026-12-11",
  "players": {
-  "quintonbyfield": {
-   "name": "Quinton Byfield",
-   "years": [
-    {
-     "season": "2026-27",
-     "capHit": 6250000
-    },
-    {
-     "season": "2027-28",
-     "capHit": 6250000
-    },
-    {
-     "season": "2028-29",
-     "capHit": 6250000
-    }
-   ],
-   "endSeason": "2028-29",
-   "expiryStatus": "UFA",
-   "source": "excel"
-  },
   "adamfantilli": {
-   "name": "Adam Fantilli",
    "years": [
     {
      "season": "2026-27",
@@ -50,11 +30,8401 @@
     }
    ],
    "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "adamfox": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9500000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "adamjiricek": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 941667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 941667
+    },
+    {
+     "season": "2028-29",
+     "capHit": 941667
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "adamnovotny": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "adamwilsby": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 850000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "adinhill": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6250000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6250000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 6250000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "adriankempe": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 10625000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 10625000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 10625000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 10625000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 10625000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 10625000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 10625000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 10625000
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "akiraschmid": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 2000000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "albertssmits": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "aleksanderbarkov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 10000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 10000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 10000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 10000000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "aleksanterikaskimaki": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 945000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "alexanderbilecki": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1007500
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1007500
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1007500
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "alexandernikishin": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3000000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "alexanderwennberg": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6000000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "alexbump": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 972500
+    },
+    {
+     "season": "2027-28",
+     "capHit": 972500
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "alexdebrincat": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7875000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 13000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 13000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 13000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 13000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 13000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 13000000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 13000000
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "alexeimedvedev": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 965000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 965000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 965000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "alexislafreniere": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7450000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7450000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7450000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7450000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7450000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 7450000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "alexlaferriere": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4100000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 4100000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "alexlyon": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1500000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "alexnedeljkovic": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3000000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "alexnewhook": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2900000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5550000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5550000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 5550000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 5550000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "alextuch": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 10500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 10500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 10500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 10500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 10500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 10500000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 10500000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 10500000
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "aliakseiprotas": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3375000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3375000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 3375000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "amadeuslombardi": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 875000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 875000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "andreisvechnikov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7750000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7750000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "andreivasilevskiy": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9500000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "andrewcristall": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 889166
+    },
+    {
+     "season": "2027-28",
+     "capHit": 889166
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "anthonycirelli": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6250000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6250000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 6250000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "anthonystolarz": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3750000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 3750000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 3750000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "antonfrondell": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 986250
+    },
+    {
+     "season": "2027-28",
+     "capHit": 986250
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "antonjohansson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 970000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 970000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "antonlundell": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 5000000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "arsenygritsyuk": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 3250000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "artemipanarin": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 11000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 11000000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "arttuhyry": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 875000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 875000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "artturilehkonen": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4500000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "arturakhtyamov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 900000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 900000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 900000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "arturssilovs": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2800000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "artyomlevshunov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 975000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "austonmatthews": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 13250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 13250000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "axelsandinpellikka": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 940833
+    },
+    {
+     "season": "2027-28",
+     "capHit": 940833
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "aydarsuniev": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 923333
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "beckettsennecke": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 953750
+    },
+    {
+     "season": "2027-28",
+     "capHit": 953750
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "benjaminkindel": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 986250
+    },
+    {
+     "season": "2027-28",
+     "capHit": 986250
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "benjaminrautiainen": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1007500
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1007500
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1007500
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "berklycatton": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 953750
+    },
+    {
+     "season": "2027-28",
+     "capHit": 953750
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "billzonnon": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "bobbybrink": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2750000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "bohorvat": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8500000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "bowenbyram": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 12500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 12500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 12500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 12500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 12500000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 12500000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "bradlynadeau": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 918333
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "bradmarchand": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5250000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 5250000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 5250000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "bradymartin": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 974167
+    },
+    {
+     "season": "2027-28",
+     "capHit": 974167
+    },
+    {
+     "season": "2028-29",
+     "capHit": 974167
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "bradytkachuk": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8205714
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8205714
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "braedenbowman": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 912500
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3400000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 3400000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 3400000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 3400000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 3400000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 3400000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "braedencootes": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 974167
+    },
+    {
+     "season": "2027-28",
+     "capHit": 974167
+    },
+    {
+     "season": "2028-29",
+     "capHit": 974167
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "brandonbussi": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1900000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1900000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1900000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "brandonhagel": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 6500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 6500000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "brandonmontour": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7142857
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7142857
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7142857
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7142857
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7142857
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "brandtclarke": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7400000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7400000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7400000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7400000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7400000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "braydenpoint": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 9500000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "braydenschenn": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6500000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "braydenyager": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 940833
+    },
+    {
+     "season": "2027-28",
+     "capHit": 940833
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "brentburns": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 850000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "brockboeser": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7250000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7250000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7250000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 7250000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "brockfaber": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 8500000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 8500000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "brocknelson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7500000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "bryanrust": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5125000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5125000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "brycepickford": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 965000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 965000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 965000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "calebdesnoyers": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "calemakar": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 20400000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 20400000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 20400000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 20400000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 20400000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 20400000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 20400000
+    },
+    {
+     "season": "2034-35",
+     "capHit": 20400000
+    }
+   ],
+   "endSeason": "2034-35",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "calumritchie": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 940833
+    },
+    {
+     "season": "2027-28",
+     "capHit": 940833
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "camtalbot": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 950000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "carsonbjarnason": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 885000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 885000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "carterbear": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 974167
+    },
+    {
+     "season": "2027-28",
+     "capHit": 974167
+    },
+    {
+     "season": "2028-29",
+     "capHit": 974167
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "cartergeorge": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 929166
+    },
+    {
+     "season": "2027-28",
+     "capHit": 929166
+    },
+    {
+     "season": "2028-29",
+     "capHit": 929166
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "carterhart": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2000000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "carterverhaeghe": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 7000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 7000000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "carteryakemchuk": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 941667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 941667
+    },
+    {
+     "season": "2028-29",
+     "capHit": 941667
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "caseydesmith": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1050000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 2500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 2500000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "caseymittelstadt": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5750000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "charleedouarddastous": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 875000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "charliecerrato": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 915000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 915000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "charliemcavoy": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 9500000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "chriskreider": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2150000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "claudegiroux": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2000000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "claytonkeller": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7150000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7150000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "colbybarlow": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 909166
+    },
+    {
+     "season": "2027-28",
+     "capHit": 909166
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "colebeaudoin": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 941667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 941667
+    },
+    {
+     "season": "2028-29",
+     "capHit": 941667
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "colecaufield": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7850000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7850000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7850000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7850000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7850000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "coleeiserman": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "colehutson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 952083
+    },
+    {
+     "season": "2027-28",
+     "capHit": 952083
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "coleperfetti": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 6000000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "collingraf": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 4250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 4250000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "connorbedard": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 15000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 15000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 15000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 15000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 15000000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "connorbrown": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 3000000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "connorhellebuyck": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8098182
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8500000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "connormcdavid": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 12500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 12500000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "connormcmichael": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6750000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6750000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6750000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 6750000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 6750000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "conorgeekie": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 886666
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "cuttergauthier": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 13500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 13500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 13500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 13500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 13500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 13500000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "dalibordvorsky": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 909166
+    },
+    {
+     "season": "2027-28",
+     "capHit": 909166
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "danielvladar": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3350000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 5500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 5500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 5500000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "daniilbut": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 972500
+    },
+    {
+     "season": "2027-28",
+     "capHit": 972500
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "daniiltarasov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2000000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "danilayurov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 972500
+    },
+    {
+     "season": "2027-28",
+     "capHit": 972500
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "darcykuemper": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5250000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "darrenraddysh": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 8500000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 8500000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 8500000
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "davidedstrom": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 909166
+    },
+    {
+     "season": "2027-28",
+     "capHit": 909166
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "davidpastrnak": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 11250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 11250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 11250000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 11250000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 11250000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "davidreinbacher": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 909166
+    },
+    {
+     "season": "2027-28",
+     "capHit": 909166
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "dawsonmercer": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4000000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "dentonmateychuk": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 886666
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "denverbarkey": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 925833
+    },
+    {
+     "season": "2027-28",
+     "capHit": 925833
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "devincooley": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1350000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1350000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "devonlevi": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 812500
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "devontoews": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7250000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7250000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7250000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "dmitrisimashev": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 972500
+    },
+    {
+     "season": "2027-28",
+     "capHit": 972500
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "dmitryorlov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6500000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "dougiehamilton": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9000000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "drakebatherson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4975000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 10750000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 10750000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 10750000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 10750000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 10750000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 10750000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 10750000
+    },
+    {
+     "season": "2034-35",
+     "capHit": 10750000
+    }
+   ],
+   "endSeason": "2034-35",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "drewcommesso": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 875000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 875000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "dustinwolf": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 7500000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 7500000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "dylancozens": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7100000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7100000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7100000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7100000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "dylangarand": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 875000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 875000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "dylanguenther": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7142875
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7142875
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7142875
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7142875
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7142875
+    },
+    {
+     "season": "2031-32",
+     "capHit": 7142875
+    },
+    {
+     "season": "2032-33",
+     "capHit": 7142875
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "dylanholloway": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7750000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7750000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7750000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7750000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "dylanlarkin": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8700000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8700000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8700000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8700000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8700000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "dylanstrome": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5000000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "eastoncowan": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 900000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 900000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "eddiegenborg": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 997500
+    },
+    {
+     "season": "2027-28",
+     "capHit": 997500
+    },
+    {
+     "season": "2028-29",
+     "capHit": 997500
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "eliaspettersson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 11600000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 11600000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 11600000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 11600000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 11600000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 11600000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "eliassalomonsson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 865000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "eltonhermansson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "emilhemming": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 941667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 941667
+    },
+    {
+     "season": "2028-29",
+     "capHit": 941667
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "emmittfinnie": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 921667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 921667
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "ericpohlkamp": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1050000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1050000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "erikcernak": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5200000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5200000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5200000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 5200000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 5200000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "erikgustafsson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1000000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "erikkarlsson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1500000
+    }
+   ],
+   "endSeason": "2026-27",
    "expiryStatus": null,
-   "source": "excel"
+   "source": "puckpedia"
+  },
+  "evanbouchard": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 10500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 10500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 10500000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "evanrodrigues": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3075000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "evgenimalkin": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5500000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "fedorsvechkov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1250000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "felixungersorum": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 903334
+    },
+    {
+     "season": "2027-28",
+     "capHit": 903334
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "filipbystedt": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 918333
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "filipforsberg": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8500000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "filipgustavsson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6800000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6800000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6800000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6800000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 6800000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "filiphronek": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7250000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7250000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7250000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 7250000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "franknazar": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6599991
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6599991
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6599991
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6599991
+    },
+    {
+     "season": "2030-31",
+     "capHit": 6599991
+    },
+    {
+     "season": "2031-32",
+     "capHit": 6599991
+    },
+    {
+     "season": "2032-33",
+     "capHit": 6599991
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "fraserminten": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 879166
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7200000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7200000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7200000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7200000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 7200000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 7200000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 7200000
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "fredericbrunet": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 875000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 875000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "frederickgaudreau": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2100000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 2100000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "gabeperreault": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 941667
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "gabriellandeskog": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7000000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "gabrielvilardi": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7500000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "gagegoncalves": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1200000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "gavinmckenna": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "hamptonslukynsky": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "harrisonbrunicke": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 929166
+    },
+    {
+     "season": "2027-28",
+     "capHit": 929166
+    },
+    {
+     "season": "2028-29",
+     "capHit": 929166
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "henrybrzustewicz": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "ianmoore": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1150000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1150000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "igorchernyshov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 945417
+    },
+    {
+     "season": "2027-28",
+     "capHit": 945417
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "igorshesterkin": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 11567857
+    },
+    {
+     "season": "2027-28",
+     "capHit": 11567857
+    },
+    {
+     "season": "2028-29",
+     "capHit": 11567857
+    },
+    {
+     "season": "2029-30",
+     "capHit": 11567857
+    },
+    {
+     "season": "2030-31",
+     "capHit": 11567857
+    },
+    {
+     "season": "2031-32",
+     "capHit": 11567857
+    },
+    {
+     "season": "2032-33",
+     "capHit": 11567857
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "ilyanabokov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 975000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "ilyaprotas": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 932500
+    },
+    {
+     "season": "2027-28",
+     "capHit": 932500
+    },
+    {
+     "season": "2028-29",
+     "capHit": 932500
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "ilyasorokin": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8250000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8250000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8250000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 8250000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "isaachoward": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 972500
+    },
+    {
+     "season": "2027-28",
+     "capHit": 972500
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "isakrosen": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 925000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 925000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "ivanbarbashev": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5000000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "ivandemidov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 940833
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9150000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9150000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 9150000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 9150000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 9150000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 9150000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 9150000
+    },
+    {
+     "season": "2034-35",
+     "capHit": 9150000
+    }
+   ],
+   "endSeason": "2034-35",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "ivanmiroshnichenko": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 925000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 925000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "ivanryabkin": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 952222
+    },
+    {
+     "season": "2027-28",
+     "capHit": 952222
+    },
+    {
+     "season": "2028-29",
+     "capHit": 952222
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "ivarstenberg": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "jackeichel": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 13500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 13500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 13500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 13500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 13500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 13500000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 13500000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 13500000
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jackhughes": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8000000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jackquinn": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3375000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "jackroslovic": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 4000000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jacksonblake": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5117002
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5117002
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5117002
+    },
+    {
+     "season": "2029-30",
+     "capHit": 5117002
+    },
+    {
+     "season": "2030-31",
+     "capHit": 5117002
+    },
+    {
+     "season": "2031-32",
+     "capHit": 5117002
+    },
+    {
+     "season": "2032-33",
+     "capHit": 5117002
+    },
+    {
+     "season": "2033-34",
+     "capHit": 5117002
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jacksonlacombe": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 9000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 9000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 9000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 9000000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 9000000
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jacobfowler": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 945833
+    },
+    {
+     "season": "2027-28",
+     "capHit": 945833
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "jacobmarkstrom": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6000000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jaggerfirkus": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 891666
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "jakeguentzel": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 9000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 9000000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jakeneighbours": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3750000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "jakeobrien": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 974167
+    },
+    {
+     "season": "2027-28",
+     "capHit": 974167
+    },
+    {
+     "season": "2028-29",
+     "capHit": 974167
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "jakeoettinger": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8250000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8250000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8250000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 8250000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 8250000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jakesanderson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8050000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8050000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8050000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8050000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8050000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 8050000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jakobchychrun": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 9000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 9000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 9000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 9000000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jakubdobes": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 965000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5357575
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5357575
+    },
+    {
+     "season": "2029-30",
+     "capHit": 5357575
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jameshagens": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 986250
+    },
+    {
+     "season": "2027-28",
+     "capHit": 986250
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "jamiebenn": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 850000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jamiedrysdale": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6500000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jaredmccann": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5000000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jaredspurgeon": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7575000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jasonrobertson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 12000000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jaxoncover": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "jeremyswayman": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8250000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8250000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8250000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 8250000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jesperbratt": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7875000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7875000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7875000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7875000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7875000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jesperwallstedt": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2200000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "jetgreaves": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5000000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jettluchanko": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 941667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 941667
+    },
+    {
+     "season": "2028-29",
+     "capHit": 941667
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "jimmysnuggerud": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 950000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "jirikulich": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 886666
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "jjpeterka": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7700000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7700000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7700000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7700000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "joakimkemell": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 886666
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "joelerikssonek": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5250000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "joelfarabee": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5000000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "joelhofer": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3400000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "joeydaccord": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 5000000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "johncarlson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8500000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "johngibson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6400000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "johnmarino": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4400000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6750000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6750000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6750000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 6750000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 6750000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 6750000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 6750000
+    },
+    {
+     "season": "2034-35",
+     "capHit": 6750000
+    }
+   ],
+   "endSeason": "2034-35",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "johntavares": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4389280
+    },
+    {
+     "season": "2027-28",
+     "capHit": 4389280
+    },
+    {
+     "season": "2028-29",
+     "capHit": 4389280
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jonathanlekkerimaki": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 918333
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "joonaskorpisalo": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1000000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": null,
+   "source": "puckpedia"
+  },
+  "jordankyrou": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8125000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8125000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8125000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8125000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8125000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "josephwoll": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3666667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3666667
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "joshdoan": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6950000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6950000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6950000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6950000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 6950000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 6950000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 6950000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "joshmorrissey": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6250000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "jtmiller": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8000000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "juddcaulfield": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 875000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 875000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "juliusmiettinen": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 965000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 965000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 965000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "jurajslafkovsky": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7600000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7600000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7600000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7600000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7600000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 7600000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 7600000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "justinbarron": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1575000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "justincarbonneau": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 974167
+    },
+    {
+     "season": "2027-28",
+     "capHit": 974167
+    },
+    {
+     "season": "2028-29",
+     "capHit": 974167
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "justinhryckowian": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 950000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 950000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "juusesaros": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7740000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7740000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7740000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7740000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7740000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 7740000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 7740000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "kaapokakko": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4525000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 4525000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "kaedankorczak": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 3250000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 3250000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "kaileryamamoto": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1750000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "karelvejmelka": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 4750000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 4750000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 4750000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "kashawnaitcheson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "kasperhalttunen": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 899166
+    },
+    {
+     "season": "2027-28",
+     "capHit": 899166
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "kentjohnson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1800000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "kevinfiala": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7875000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7875000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7875000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "kirillkaprizov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 17000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 17000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 17000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 17000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 17000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 17000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 17000000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 17000000
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "kirillmarchenko": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3850000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 12500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 12500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 12500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 12500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 12500000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 12500000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "konstahelenius": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 953750
+    },
+    {
+     "season": "2027-28",
+     "capHit": 953750
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "kyleconnor": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 12000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 12000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 12000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 12000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 12000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 12000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 12000000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 12000000
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "lanehutson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8850000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8850000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8850000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8850000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8850000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 8850000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 8850000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 8850000
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "leevimerilainen": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1100000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "lennihameenaho": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 972500
+    },
+    {
+     "season": "2027-28",
+     "capHit": 972500
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "leocarlsson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 18000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 18000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 18000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 18000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 18000000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "leondraisaitl": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 14000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 14000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 14000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 14000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 14000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 14000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 14000000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "liamgreentree": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 941667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 941667
+    },
+    {
+     "season": "2028-29",
+     "capHit": 941667
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "liamohgren": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 886666
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "linuskarlsson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 2250000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "linusullmark": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8250000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "logancooley": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 10000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 10000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 10000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 10000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 10000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 10000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 10000000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 10000000
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "loganmailloux": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 850000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "loganstankoven": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 6000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 6000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 6000000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 6000000
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "loganthompson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5850000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5850000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5850000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 5850000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 5850000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "lucacagnoni": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 920000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "lucadelbelbelluz": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 859999
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "lucamarrelli": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 931944
+    },
+    {
+     "season": "2027-28",
+     "capHit": 931944
+    },
+    {
+     "season": "2028-29",
+     "capHit": 931944
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "lucasbeckman": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1028333
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1028333
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1028333
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "lucasraymond": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8075000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8075000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8075000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 8075000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "lukasdostal": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6500000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "lukasdragicevic": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 914166
+    },
+    {
+     "season": "2027-28",
+     "capHit": 914166
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "lukeevangelista": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7250000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7250000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7250000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 7250000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "lukehughes": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 9000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 9000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 9000000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "lukemittelstadt": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1013750
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1013750
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "lyndenlakovic": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 974167
+    },
+    {
+     "season": "2027-28",
+     "capHit": 974167
+    },
+    {
+     "season": "2028-29",
+     "capHit": 974167
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "mackenzieblackwood": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5250000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 5250000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "mackiesamoskevich": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3850000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3850000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 3850000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "macklincelebrini": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 975000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 18800000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 18800000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 18800000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 18800000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 18800000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "marcokasper": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 886666
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "marcorossi": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5000000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "marcusnordmark": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "marekvanacker": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 941667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 941667
+    },
+    {
+     "season": "2028-29",
+     "capHit": 941667
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "markjankowski": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1850000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1850000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "markscheifele": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8500000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "markstone": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9000000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "martinnecas": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 11500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 11500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 11500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 11500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 11500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 11500000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 11500000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 11500000
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "masonlohrei": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3200000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "masonmctavish": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7000000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "mathewbarzal": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9150000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9150000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9150000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 9150000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 9150000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "matiasmaccelli": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2250000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "matszuccarello": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1000000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "mattboldy": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7000000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "mattcoronato": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 6500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 6500000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "mattduchene": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1555556
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1555556
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1555556
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": null,
+   "source": "puckpedia"
+  },
+  "matthewknies": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7750000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7750000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7750000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7750000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "matthewpoitras": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 850000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "matthewschaefer": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 986250
+    },
+    {
+     "season": "2027-28",
+     "capHit": 986250
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "matthewtkachuk": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 9500000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "matthewwood": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 950000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "mattiasekholm": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 4000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 4000000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "mattiassamuelsson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4285714
+    },
+    {
+     "season": "2027-28",
+     "capHit": 4285714
+    },
+    {
+     "season": "2028-29",
+     "capHit": 4285715
+    },
+    {
+     "season": "2029-30",
+     "capHit": 4285715
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "mattsavoie": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 886666
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "mattybeniers": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7142857
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7142857
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7142857
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7142857
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7142857
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "matveigridin": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 953750
+    },
+    {
+     "season": "2027-28",
+     "capHit": 953750
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "matveimichkov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 950000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "mavericlamoureux": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 886666
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "mavrikbourque": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 5500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 5500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 5500000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "maximshabanov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1600000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "michaelbrandseggnygard": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 953750
+    },
+    {
+     "season": "2027-28",
+     "capHit": 953750
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "michaeldipietro": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 812500
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "michaelhrabal": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "michaelmisa": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 986250
+    },
+    {
+     "season": "2027-28",
+     "capHit": 986250
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "michalpostava": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 975000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "mikaelgranlund": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7000000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "mikazibanejad": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8500000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "mikematheson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 6000000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "mikhaililyin": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 951667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 951667
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "mikhailsergachev": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8500000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "mikkorantanen": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 12000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 12000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 12000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 12000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 12000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 12000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 12000000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "miroheiskanen": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8450000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8450000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8450000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "mitchmarner": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 12000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 12000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 12000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 12000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 12000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 12000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 12000000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "morganfrost": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4375000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "morgangeekie": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 5500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 5500000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "morganrielly": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7500000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "moritzseider": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8550000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8550000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8550000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8550000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8550000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "nathanaspinall": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 955555
+    },
+    {
+     "season": "2027-28",
+     "capHit": 955555
+    },
+    {
+     "season": "2028-29",
+     "capHit": 955555
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "nathangaucher": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 886666
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "nathanmackinnon": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 12604000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 12604000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 12604000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 12604000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 12604000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "nazemkadri": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5600000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5600000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5600000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "nealpionk": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7000000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "nicklardis": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 925000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 925000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "nickschmaltz": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 8000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 8000000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 8000000
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "nicksuzuki": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7875000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7875000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7875000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7875000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "nicohischier": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 11700000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 11700000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 11700000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 11700000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 11700000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "nicolasdaws": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1100000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1100000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "nikitaklepov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "nikitakucherov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9500000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "niklaskokko": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 891666
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "nikolajehlers": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8500000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "nilslundkvist": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1750000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "noahdobson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 9500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 9500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 9500000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 9500000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "noahostlund": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 886666
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6600000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6600000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6600000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 6600000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 6600000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 6600000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 6600000
+    },
+    {
+     "season": "2034-35",
+     "capHit": 6600000
+    }
+   ],
+   "endSeason": "2034-35",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "olenzellweger": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3100000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3100000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 3100000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "oliverbonk": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 909166
+    },
+    {
+     "season": "2027-28",
+     "capHit": 909166
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "oliverkapanen": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 942500
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "olivermoore": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 941667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 4250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 4250000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 4250000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 4250000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 4250000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "oliversuvanto": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "ottostenberg": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 940833
+    },
+    {
+     "season": "2027-28",
+     "capHit": 940833
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "owenpower": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8350000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8350000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8350000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8350000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8350000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "owentippett": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6200000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6200000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6200000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6200000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 6200000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 6200000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "paveldorofeyev": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 11000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 11000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 11000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 11000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 11000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 11000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 11000000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "pavelmintyukov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7200000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7200000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7200000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7200000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7200000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "pavelzacha": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4750000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "philipbroberg": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 8000000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "philippgrubauer": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5900000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "pierrelucdubois": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8500000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "portermartone": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 977917
+    },
+    {
+     "season": "2027-28",
+     "capHit": 977917
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "pyotrkochetkov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3950000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 3950000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "quentinmusty": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 909166
+    },
+    {
+     "season": "2027-28",
+     "capHit": 909166
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "quinnhughes": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7850000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "quintonbyfield": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6250000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "radimmrtka": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 974167
+    },
+    {
+     "season": "2027-28",
+     "capHit": 974167
+    },
+    {
+     "season": "2028-29",
+     "capHit": 974167
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "rasmusdahlin": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 11000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 11000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 11000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 11000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 11000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 11000000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "rickardrakell": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5000000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "robertthomas": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8125000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8125000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8125000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8125000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8125000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "rogermcqueen": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "romanjosi": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9059000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9059000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "romankantserov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "roopehintz": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8450000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8450000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8450000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8450000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8450000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "rutgermcgroarty": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 950000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "ryanleonard": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 950000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 10500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 10500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 10500000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 10500000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 10500000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 10500000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 10500000
+    },
+    {
+     "season": "2034-35",
+     "capHit": 10500000
+    }
+   ],
+   "endSeason": "2034-35",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "ryannugenthopkins": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5125000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5125000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5125000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "ryanoreilly": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4500000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "ryanufko": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 942500
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "rykerevans": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2050000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "sachaboisvert": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 977917
+    },
+    {
+     "season": "2027-28",
+     "capHit": 977917
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "sambennett": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8000000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8000000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 8000000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 8000000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "samdickinson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 953750
+    },
+    {
+     "season": "2027-28",
+     "capHit": 953750
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "sammalinski": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 4750000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 4750000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 4750000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "sammontembeault": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3150000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "samoreilly": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 936056
+    },
+    {
+     "season": "2027-28",
+     "capHit": 936056
+    },
+    {
+     "season": "2028-29",
+     "capHit": 936056
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "samreinhart": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8625000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8625000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8625000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8625000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8625000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 8625000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "samrinzel": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 941667
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "samuelgirard": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5000000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "sandisvilmanis": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 930000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 925000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 925000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "scottmorrow": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 850000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "scottwedgewood": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2500000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "seamuscasey": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 950000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "seanwalker": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3625000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3625000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 3625000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "sebastianaho": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9750000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9750000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 9750000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 9750000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 9750000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "sebastiancossa": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 2000000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "sergeibobrovsky": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7000000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "sergeimurashov": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 936110
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "sethjarvis": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7420087
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7420087
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7420087
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7420087
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7420087
+    },
+    {
+     "season": "2031-32",
+     "capHit": 7420087
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "sethjones": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7000000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "shanepinto": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7500000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7500000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "shanewright": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 886666
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "shaynegostisbehere": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3200000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "sheatheodore": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7425000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7425000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7425000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7425000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7425000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 7425000
+    }
+   ],
+   "endSeason": "2031-32",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "sidneycrosby": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8700000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "simonedvinsson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9500000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "simonholmstrom": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3625000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "simonnemec": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7250000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7250000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7250000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7250000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7250000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "spencerknight": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5833333
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5833333
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5833333
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "stephenhalliday": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "stevenstamkos": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8000000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "stiansolberg": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 941667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 941667
+    },
+    {
+     "season": "2028-29",
+     "capHit": 941667
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "stuartskinner": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3750000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "tagethompson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7142857
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7142857
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7142857
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7142857
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "tannermolendyk": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 909166
+    },
+    {
+     "season": "2027-28",
+     "capHit": 909166
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "taylorhall": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3166667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 3166667
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "thomasharley": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 10587000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 10587000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 10587000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 10587000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 10587000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 10587000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 10587000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 10587000
+    }
+   ],
+   "endSeason": "2033-34",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "tijiginla": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 941667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 941667
+    },
+    {
+     "season": "2028-29",
+     "capHit": 941667
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "timomeier": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8800000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8800000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8800000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8800000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8800000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "timstutzle": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8350000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8350000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8350000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8350000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8350000
+    }
+   ],
+   "endSeason": "2030-31",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "tjhughes": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 952500
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "tomasgalvas": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1007500
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1007500
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1007500
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "tomashertl": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 6750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 6750000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 6750000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 6750000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "tommynovak": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 4650000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 4650000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 4650000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "tomwillander": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 972500
+    },
+    {
+     "season": "2027-28",
+     "capHit": 972500
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "traviskonecny": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8750000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8750000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 8750000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 8750000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 8750000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 8750000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "trevorconnelly": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 974167
+    },
+    {
+     "season": "2027-28",
+     "capHit": 974167
+    },
+    {
+     "season": "2028-29",
+     "capHit": 974167
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "trevorzegras": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 9125000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9125000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 9125000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 9125000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "treyaugustine": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "tristanjarry": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5375000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5375000
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "tristanluneau": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 865000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7200000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7200000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7200000
+    },
+    {
+     "season": "2030-31",
+     "capHit": 7200000
+    },
+    {
+     "season": "2031-32",
+     "capHit": 7200000
+    },
+    {
+     "season": "2032-33",
+     "capHit": 7200000
+    }
+   ],
+   "endSeason": "2032-33",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "troyterry": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 7000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 7000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 7000000
+    },
+    {
+     "season": "2029-30",
+     "capHit": 7000000
+    }
+   ],
+   "endSeason": "2029-30",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "tyekartye": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1250000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
   },
   "tysonfoerster": {
-   "name": "Tyson Foerster",
    "years": [
     {
      "season": "2026-27",
@@ -94,368 +8464,502 @@
     }
    ],
    "endSeason": "2034-35",
-   "expiryStatus": null,
-   "source": "excel"
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
   },
-  "antonlundell": {
-   "name": "Anton Lundell",
+  "tysonjugnauth": {
    "years": [
     {
      "season": "2026-27",
-     "capHit": 5000000
+     "capHit": 972500
     },
     {
      "season": "2027-28",
-     "capHit": 5000000
+     "capHit": 972500
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "ukkopekkaluukkonen": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4750000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 4750000
     },
     {
      "season": "2028-29",
-     "capHit": 5000000
+     "capHit": 4750000
     }
    ],
    "endSeason": "2028-29",
    "expiryStatus": "UFA",
-   "source": "excel"
+   "source": "puckpedia"
   },
-  "franknazar": {
-   "name": "Frank Nazar",
+  "vasilypodkolzin": {
    "years": [
     {
      "season": "2026-27",
-     "capHit": 6599991
+     "capHit": 2950000
     },
     {
      "season": "2027-28",
-     "capHit": 6599991
+     "capHit": 2950000
     },
     {
      "season": "2028-29",
-     "capHit": 6599991
+     "capHit": 2950000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "victoreklund": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 974167
+    },
+    {
+     "season": "2027-28",
+     "capHit": 974167
+    },
+    {
+     "season": "2028-29",
+     "capHit": 974167
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "victorhedman": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 8000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 8000000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "victorolofsson": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1638330
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "viggobjorck": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 1075000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 1075000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 1075000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "villekoivunen": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 4000000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 4000000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 4000000
     },
     {
      "season": "2029-30",
-     "capHit": 6599991
+     "capHit": 4000000
     },
     {
      "season": "2030-31",
-     "capHit": 6599991
+     "capHit": 4000000
     },
     {
      "season": "2031-32",
-     "capHit": 6599991
+     "capHit": 4000000
     },
     {
      "season": "2032-33",
-     "capHit": 6599991
+     "capHit": 4000000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 4000000
     }
    ],
-   "endSeason": "2032-33",
+   "endSeason": "2033-34",
    "expiryStatus": "UFA",
-   "source": "excel"
+   "source": "puckpedia"
   },
-  "brockfaber": {
-   "name": "Brock Faber",
+  "vincedunn": {
    "years": [
     {
      "season": "2026-27",
-     "capHit": 8500000
-    },
-    {
-     "season": "2027-28",
-     "capHit": 8500000
-    },
-    {
-     "season": "2028-29",
-     "capHit": 8500000
-    },
-    {
-     "season": "2029-30",
-     "capHit": 8500000
-    },
-    {
-     "season": "2030-31",
-     "capHit": 8500000
-    },
-    {
-     "season": "2031-32",
-     "capHit": 8500000
-    },
-    {
-     "season": "2032-33",
-     "capHit": 8500000
+     "capHit": 7350000
     }
    ],
-   "endSeason": "2032-33",
+   "endSeason": "2026-27",
    "expiryStatus": "UFA",
-   "source": "excel"
+   "source": "puckpedia"
   },
-  "lukehughes": {
-   "name": "Luke Hughes",
+  "vincenttrocheck": {
    "years": [
     {
      "season": "2026-27",
-     "capHit": 9000000
+     "capHit": 5625000
     },
     {
      "season": "2027-28",
-     "capHit": 9000000
+     "capHit": 5625000
     },
     {
      "season": "2028-29",
-     "capHit": 9000000
+     "capHit": 5625000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "vladimirtarasenko": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 2688889
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "UFA",
+   "source": "puckpedia"
+  },
+  "vojtechcihar": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 974167
+    },
+    {
+     "season": "2027-28",
+     "capHit": 974167
+    },
+    {
+     "season": "2028-29",
+     "capHit": 974167
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "willcuylle": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 3900000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "williameklund": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 5600000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 5600000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 5600000
+    }
+   ],
+   "endSeason": "2028-29",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "williamnylander": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 11500000
+    },
+    {
+     "season": "2027-28",
+     "capHit": 11500000
+    },
+    {
+     "season": "2028-29",
+     "capHit": 11500000
     },
     {
      "season": "2029-30",
-     "capHit": 9000000
+     "capHit": 11500000
     },
     {
      "season": "2030-31",
-     "capHit": 9000000
+     "capHit": 11500000
     },
     {
      "season": "2031-32",
-     "capHit": 9000000
+     "capHit": 11500000
     }
    ],
    "endSeason": "2031-32",
    "expiryStatus": "UFA",
-   "source": "excel"
+   "source": "puckpedia"
   },
-  "devonlevi": {
-   "name": "Devon Levi",
+  "williamwallinder": {
    "years": [
     {
      "season": "2026-27",
-     "capHit": 812500
-    }
-   ],
-   "endSeason": "2026-27",
-   "expiryStatus": "RFA",
-   "source": "excel"
-  },
-  "josephwoll": {
-   "name": "Joseph Woll",
-   "years": [
-    {
-     "season": "2026-27",
-     "capHit": 3666667
+     "capHit": 875000
     },
     {
      "season": "2027-28",
-     "capHit": 3666667
+     "capHit": 875000
     }
    ],
    "endSeason": "2027-28",
-   "expiryStatus": "UFA",
-   "source": "excel"
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
   },
-  "paveldorofeyev": {
-   "name": "Pavel Dorofeyev",
+  "willsmith": {
    "years": [
     {
      "season": "2026-27",
-     "capHit": 11000000
+     "capHit": 950000
+    }
+   ],
+   "endSeason": "2026-27",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "wyattjohnston": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 8400000
     },
     {
      "season": "2027-28",
-     "capHit": 11000000
+     "capHit": 8400000
     },
     {
      "season": "2028-29",
-     "capHit": 11000000
+     "capHit": 8400000
     },
     {
      "season": "2029-30",
-     "capHit": 11000000
-    },
-    {
-     "season": "2030-31",
-     "capHit": 11000000
-    },
-    {
-     "season": "2031-32",
-     "capHit": 11000000
-    },
-    {
-     "season": "2032-33",
-     "capHit": 11000000
+     "capHit": 8400000
     }
    ],
-   "endSeason": "2032-33",
+   "endSeason": "2029-30",
    "expiryStatus": "UFA",
-   "source": "excel"
+   "source": "puckpedia"
   },
-  "alexnewhook": {
-   "name": "Alex Newhook",
+  "wyattkaiser": {
    "years": [
     {
      "season": "2026-27",
-     "capHit": 2900000
+     "capHit": 1700000
     }
    ],
    "endSeason": "2026-27",
    "expiryStatus": "RFA",
-   "source": "excel"
+   "source": "puckpedia"
   },
-  "gabeperreault": {
-   "name": "Gabe Perreault",
+  "yaroslavaskarov": {
    "years": [
     {
      "season": "2026-27",
-     "capHit": 941667
+     "capHit": 2000000
     }
    ],
    "endSeason": "2026-27",
    "expiryStatus": "RFA",
-   "source": "excel"
+   "source": "puckpedia"
   },
-  "mackiesamoskevich": {
-   "name": "Mackie Samoskevich",
+  "yegorborikov": {
    "years": [
     {
      "season": "2026-27",
-     "capHit": 3850000
+     "capHit": 995000
     },
     {
      "season": "2027-28",
-     "capHit": 3850000
+     "capHit": 995000
     },
     {
      "season": "2028-29",
-     "capHit": 3850000
+     "capHit": 995000
     }
    ],
    "endSeason": "2028-29",
    "expiryStatus": "RFA",
-   "source": "excel"
+   "source": "puckpedia"
   },
-  "jakobchychrun": {
-   "name": "Jakob Chychrun",
+  "zachbenson": {
    "years": [
     {
      "season": "2026-27",
-     "capHit": 9000000
+     "capHit": 7500000
     },
     {
      "season": "2027-28",
-     "capHit": 9000000
+     "capHit": 7500000
     },
     {
      "season": "2028-29",
-     "capHit": 9000000
+     "capHit": 7500000
     },
     {
      "season": "2029-30",
-     "capHit": 9000000
+     "capHit": 7500000
     },
     {
      "season": "2030-31",
-     "capHit": 9000000
+     "capHit": 7500000
     },
     {
      "season": "2031-32",
-     "capHit": 9000000
+     "capHit": 7500000
     },
     {
      "season": "2032-33",
-     "capHit": 9000000
+     "capHit": 7500000
     }
    ],
    "endSeason": "2032-33",
    "expiryStatus": "UFA",
-   "source": "excel"
+   "source": "puckpedia"
   },
-  "jakubdobes": {
-   "name": "Jakub Dobes",
+  "zachhyman": {
    "years": [
     {
      "season": "2026-27",
-     "capHit": 965000
+     "capHit": 5500000
     },
     {
      "season": "2027-28",
-     "capHit": 5357575
-    },
-    {
-     "season": "2028-29",
-     "capHit": 5357575
-    },
-    {
-     "season": "2029-30",
-     "capHit": 5357575
-    },
-    {
-     "season": "2030-31",
-     "capHit": 5357575
+     "capHit": 5500000
     }
    ],
-   "endSeason": "2030-31",
+   "endSeason": "2027-28",
    "expiryStatus": "UFA",
-   "source": "excel"
+   "source": "puckpedia"
   },
-  "connorbedard": {
-   "name": "Connor Bedard",
+  "zachwerenski": {
    "years": [
     {
      "season": "2026-27",
-     "capHit": 15000000
+     "capHit": 9583334
     },
     {
      "season": "2027-28",
-     "capHit": 15000000
-    },
-    {
-     "season": "2028-29",
-     "capHit": 15000000
-    },
-    {
-     "season": "2029-30",
-     "capHit": 15000000
-    },
-    {
-     "season": "2030-31",
-     "capHit": 15000000
+     "capHit": 9583334
     }
    ],
-   "endSeason": "2030-31",
+   "endSeason": "2027-28",
    "expiryStatus": "UFA",
-   "source": "excel"
+   "source": "puckpedia"
   },
-  "bowenbyram": {
-   "name": "Bowen Byram",
+  "zayneparekh": {
    "years": [
     {
      "season": "2026-27",
-     "capHit": 6250000
+     "capHit": 953750
     },
     {
      "season": "2027-28",
-     "capHit": 12500000
+     "capHit": 953750
+    }
+   ],
+   "endSeason": "2027-28",
+   "expiryStatus": "RFA",
+   "source": "puckpedia"
+  },
+  "zeevbuium": {
+   "years": [
+    {
+     "season": "2026-27",
+     "capHit": 966667
+    },
+    {
+     "season": "2027-28",
+     "capHit": 9380000
     },
     {
      "season": "2028-29",
-     "capHit": 12500000
+     "capHit": 9380000
     },
     {
      "season": "2029-30",
-     "capHit": 12500000
+     "capHit": 9380000
     },
     {
      "season": "2030-31",
-     "capHit": 12500000
+     "capHit": 9380000
     },
     {
      "season": "2031-32",
-     "capHit": 12500000
+     "capHit": 9380000
     },
     {
      "season": "2032-33",
-     "capHit": 12500000
+     "capHit": 9380000
+    },
+    {
+     "season": "2033-34",
+     "capHit": 9380000
+    },
+    {
+     "season": "2034-35",
+     "capHit": 9380000
     }
    ],
-   "endSeason": "2032-33",
+   "endSeason": "2034-35",
    "expiryStatus": "UFA",
-   "source": "excel"
+   "source": "puckpedia"
   }
  }
 }
