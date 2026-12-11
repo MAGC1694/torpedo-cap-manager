@@ -1,0 +1,32 @@
+{
+  "name": "Anti-Byfield 2.0",
+  "fantraxLeagueId": "1g2v4isomo2ukdb9",
+  "currentSeason": "2026-27",
+  "dataAsOf": "2026-12-11",
+  "tradeDeadline": "2027-02-02",
+  "seasons": [
+    { "id": "2026-27", "cap": 145000000, "floor": 116000000, "capSource": "fantrax" },
+    { "id": "2027-28", "cap": 157000000, "floor": null, "capSource": "prévision" },
+    { "id": "2028-29", "cap": 171300000, "floor": null, "capSource": "prévision" },
+    { "id": "2029-30", "cap": 191000000, "floor": null, "capSource": "prévision" },
+    { "id": "2030-31", "cap": 191000000, "floor": null, "capSource": "provisoire (= 29-30)" }
+  ],
+  "rules": {
+    "countedStatuses": ["ACTIVE", "RESERVE"],
+    "roster": {
+      "minTotal": 23,
+      "maxTotal": 27,
+      "maxActive": 20,
+      "maxReserve": 7,
+      "maxIR": 3,
+      "maxMinors": 15,
+      "maxActiveByPos": { "F": 12 }
+    },
+    "minors": { "skaterMaxGP": 165, "goalieMaxGP": 125 },
+    "floorRatio": 0.8,
+    "irAnyPlayer": true,
+    "buyouts": false,
+    "salaryRetention": false,
+    "draftPicksTradable": true
+  }
+}

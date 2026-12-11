@@ -1,0 +1,1312 @@
+{
+ "id": "bl4ksvf3mo2ukdbg",
+ "name": "Torpedo Nizhny Novgorod",
+ "fantraxCapUsed": 133130825,
+ "players": [
+  {
+   "id": "viggo-bjorck",
+   "name": "Viggo Bjorck",
+   "nhlTeam": "WPG",
+   "pos": "F",
+   "status": "ACTIVE",
+   "age": 18,
+   "minorsEligible": true,
+   "rookie": true,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 1075000,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "daniil-but",
+   "name": "Daniil But",
+   "nhlTeam": "UTA",
+   "pos": "F",
+   "status": "ACTIVE",
+   "age": 21,
+   "minorsEligible": true,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 972500,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "quinton-byfield",
+   "name": "Quinton Byfield",
+   "nhlTeam": "LAK",
+   "pos": "F",
+   "status": "ACTIVE",
+   "age": 24,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 6250000,
+      "source": "fantrax"
+     },
+     {
+      "season": "2027-28",
+      "capHit": 6250000,
+      "source": "excel"
+     },
+     {
+      "season": "2028-29",
+      "capHit": 6250000,
+      "source": "excel"
+     }
+    ],
+    "endSeason": "2028-29",
+    "expiryStatus": "UFA",
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "adam-fantilli",
+   "name": "Adam Fantilli",
+   "nhlTeam": "CBJ",
+   "pos": "F",
+   "status": "ACTIVE",
+   "age": 22,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 13750000,
+      "source": "fantrax"
+     },
+     {
+      "season": "2027-28",
+      "capHit": 13750000,
+      "source": "excel"
+     },
+     {
+      "season": "2028-29",
+      "capHit": 13750000,
+      "source": "excel"
+     },
+     {
+      "season": "2029-30",
+      "capHit": 13750000,
+      "source": "excel"
+     },
+     {
+      "season": "2030-31",
+      "capHit": 13750000,
+      "source": "excel"
+     },
+     {
+      "season": "2031-32",
+      "capHit": 13750000,
+      "source": "excel"
+     }
+    ],
+    "endSeason": "2031-32",
+    "expiryStatus": null,
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "tyson-foerster",
+   "name": "Tyson Foerster",
+   "nhlTeam": "PHI",
+   "pos": "F",
+   "status": "ACTIVE",
+   "age": 24,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 3750000,
+      "source": "fantrax"
+     },
+     {
+      "season": "2027-28",
+      "capHit": 7100000,
+      "source": "excel"
+     },
+     {
+      "season": "2028-29",
+      "capHit": 7100000,
+      "source": "excel"
+     },
+     {
+      "season": "2029-30",
+      "capHit": 7100000,
+      "source": "excel"
+     },
+     {
+      "season": "2030-31",
+      "capHit": 7100000,
+      "source": "excel"
+     },
+     {
+      "season": "2031-32",
+      "capHit": 7100000,
+      "source": "excel"
+     },
+     {
+      "season": "2032-33",
+      "capHit": 7100000,
+      "source": "excel"
+     },
+     {
+      "season": "2033-34",
+      "capHit": 7100000,
+      "source": "excel"
+     },
+     {
+      "season": "2034-35",
+      "capHit": 7100000,
+      "source": "excel"
+     }
+    ],
+    "endSeason": "2034-35",
+    "expiryStatus": null,
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "james-hagens",
+   "name": "James Hagens",
+   "nhlTeam": "BOS",
+   "pos": "F",
+   "status": "ACTIVE",
+   "age": 20,
+   "minorsEligible": true,
+   "rookie": true,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 986250,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "gabriel-landeskog",
+   "name": "Gabriel Landeskog",
+   "nhlTeam": "COL",
+   "pos": "F",
+   "status": "ACTIVE",
+   "age": 34,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 7000000,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "anton-lundell",
+   "name": "Anton Lundell",
+   "nhlTeam": "FLA",
+   "pos": "F",
+   "status": "ACTIVE",
+   "age": 25,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 5000000,
+      "source": "fantrax"
+     },
+     {
+      "season": "2027-28",
+      "capHit": 5000000,
+      "source": "excel"
+     },
+     {
+      "season": "2028-29",
+      "capHit": 5000000,
+      "source": "excel"
+     }
+    ],
+    "endSeason": "2028-29",
+    "expiryStatus": "UFA",
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "brad-marchand",
+   "name": "Brad Marchand",
+   "nhlTeam": "FLA",
+   "pos": "F",
+   "status": "ACTIVE",
+   "age": 38,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 5250000,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "michael-misa",
+   "name": "Michael Misa",
+   "nhlTeam": "SJS",
+   "pos": "F",
+   "status": "ACTIVE",
+   "age": 19,
+   "minorsEligible": true,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 986250,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "frank-nazar",
+   "name": "Frank Nazar",
+   "nhlTeam": "CHI",
+   "pos": "F",
+   "status": "ACTIVE",
+   "age": 22,
+   "minorsEligible": true,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 6599991,
+      "source": "fantrax"
+     },
+     {
+      "season": "2027-28",
+      "capHit": 6599991,
+      "source": "excel"
+     },
+     {
+      "season": "2028-29",
+      "capHit": 6599991,
+      "source": "excel"
+     },
+     {
+      "season": "2029-30",
+      "capHit": 6599991,
+      "source": "excel"
+     },
+     {
+      "season": "2030-31",
+      "capHit": 6599991,
+      "source": "excel"
+     },
+     {
+      "season": "2031-32",
+      "capHit": 6599991,
+      "source": "excel"
+     },
+     {
+      "season": "2032-33",
+      "capHit": 6599991,
+      "source": "excel"
+     }
+    ],
+    "endSeason": "2032-33",
+    "expiryStatus": "UFA",
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "marco-rossi",
+   "name": "Marco Rossi",
+   "nhlTeam": "VAN",
+   "pos": "F",
+   "status": "ACTIVE",
+   "age": 25,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 5000000,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "trevor-zegras",
+   "name": "Trevor Zegras",
+   "nhlTeam": "PHI",
+   "pos": "F",
+   "status": "ACTIVE",
+   "age": 25,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 9125000,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "brock-faber",
+   "name": "Brock Faber",
+   "nhlTeam": "MIN",
+   "pos": "D",
+   "status": "ACTIVE",
+   "age": 24,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 8500000,
+      "source": "fantrax"
+     },
+     {
+      "season": "2027-28",
+      "capHit": 8500000,
+      "source": "excel"
+     },
+     {
+      "season": "2028-29",
+      "capHit": 8500000,
+      "source": "excel"
+     },
+     {
+      "season": "2029-30",
+      "capHit": 8500000,
+      "source": "excel"
+     },
+     {
+      "season": "2030-31",
+      "capHit": 8500000,
+      "source": "excel"
+     },
+     {
+      "season": "2031-32",
+      "capHit": 8500000,
+      "source": "excel"
+     },
+     {
+      "season": "2032-33",
+      "capHit": 8500000,
+      "source": "excel"
+     }
+    ],
+    "endSeason": "2032-33",
+    "expiryStatus": "UFA",
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "luke-hughes",
+   "name": "Luke Hughes",
+   "nhlTeam": "NJD",
+   "pos": "D",
+   "status": "ACTIVE",
+   "age": 23,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 9000000,
+      "source": "fantrax"
+     },
+     {
+      "season": "2027-28",
+      "capHit": 9000000,
+      "source": "excel"
+     },
+     {
+      "season": "2028-29",
+      "capHit": 9000000,
+      "source": "excel"
+     },
+     {
+      "season": "2029-30",
+      "capHit": 9000000,
+      "source": "excel"
+     },
+     {
+      "season": "2030-31",
+      "capHit": 9000000,
+      "source": "excel"
+     },
+     {
+      "season": "2031-32",
+      "capHit": 9000000,
+      "source": "excel"
+     }
+    ],
+    "endSeason": "2031-32",
+    "expiryStatus": "UFA",
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "wyatt-kaiser",
+   "name": "Wyatt Kaiser",
+   "nhlTeam": "CHI",
+   "pos": "D",
+   "status": "ACTIVE",
+   "age": 24,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 1700000,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "kaedan-korczak",
+   "name": "Kaedan Korczak",
+   "nhlTeam": "PIT",
+   "pos": "D",
+   "status": "ACTIVE",
+   "age": 25,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 3250000,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "alexander-nikishin",
+   "name": "Alexander Nikishin",
+   "nhlTeam": "CAR",
+   "pos": "D",
+   "status": "ACTIVE",
+   "age": 25,
+   "minorsEligible": true,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 3000000,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "devon-levi",
+   "name": "Devon Levi",
+   "nhlTeam": "EDM",
+   "pos": "G",
+   "status": "ACTIVE",
+   "age": 24,
+   "minorsEligible": true,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 812500,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": "2026-27",
+    "expiryStatus": "RFA",
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "joseph-woll",
+   "name": "Joseph Woll",
+   "nhlTeam": "PHI",
+   "pos": "G",
+   "status": "ACTIVE",
+   "age": 28,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 3666667,
+      "source": "fantrax"
+     },
+     {
+      "season": "2027-28",
+      "capHit": 3666667,
+      "source": "excel"
+     }
+    ],
+    "endSeason": "2027-28",
+    "expiryStatus": "UFA",
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "pavel-dorofeyev",
+   "name": "Pavel Dorofeyev",
+   "nhlTeam": "NYR",
+   "pos": "F",
+   "status": "RESERVE",
+   "age": 26,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 11000000,
+      "source": "fantrax"
+     },
+     {
+      "season": "2027-28",
+      "capHit": 11000000,
+      "source": "excel"
+     },
+     {
+      "season": "2028-29",
+      "capHit": 11000000,
+      "source": "excel"
+     },
+     {
+      "season": "2029-30",
+      "capHit": 11000000,
+      "source": "excel"
+     },
+     {
+      "season": "2030-31",
+      "capHit": 11000000,
+      "source": "excel"
+     },
+     {
+      "season": "2031-32",
+      "capHit": 11000000,
+      "source": "excel"
+     },
+     {
+      "season": "2032-33",
+      "capHit": 11000000,
+      "source": "excel"
+     }
+    ],
+    "endSeason": "2032-33",
+    "expiryStatus": "UFA",
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "timo-meier",
+   "name": "Timo Meier",
+   "nhlTeam": "NJD",
+   "pos": "F",
+   "status": "RESERVE",
+   "age": 30,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 8800000,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "alex-newhook",
+   "name": "Alex Newhook",
+   "nhlTeam": "MTL",
+   "pos": "F",
+   "status": "RESERVE",
+   "age": 25,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 2900000,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": "2026-27",
+    "expiryStatus": "RFA",
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "gabe-perreault",
+   "name": "Gabe Perreault",
+   "nhlTeam": "NYR",
+   "pos": "F",
+   "status": "RESERVE",
+   "age": 21,
+   "minorsEligible": true,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 941667,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": "2026-27",
+    "expiryStatus": "RFA",
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "mackie-samoskevich",
+   "name": "Mackie Samoskevich",
+   "nhlTeam": "SEA",
+   "pos": "F",
+   "status": "RESERVE",
+   "age": 24,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 3850000,
+      "source": "fantrax"
+     },
+     {
+      "season": "2027-28",
+      "capHit": 3850000,
+      "source": "excel"
+     },
+     {
+      "season": "2028-29",
+      "capHit": 3850000,
+      "source": "excel"
+     }
+    ],
+    "endSeason": "2028-29",
+    "expiryStatus": "RFA",
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "jakob-chychrun",
+   "name": "Jakob Chychrun",
+   "nhlTeam": "WSH",
+   "pos": "D",
+   "status": "RESERVE",
+   "age": 28,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 9000000,
+      "source": "fantrax"
+     },
+     {
+      "season": "2027-28",
+      "capHit": 9000000,
+      "source": "excel"
+     },
+     {
+      "season": "2028-29",
+      "capHit": 9000000,
+      "source": "excel"
+     },
+     {
+      "season": "2029-30",
+      "capHit": 9000000,
+      "source": "excel"
+     },
+     {
+      "season": "2030-31",
+      "capHit": 9000000,
+      "source": "excel"
+     },
+     {
+      "season": "2031-32",
+      "capHit": 9000000,
+      "source": "excel"
+     },
+     {
+      "season": "2032-33",
+      "capHit": 9000000,
+      "source": "excel"
+     }
+    ],
+    "endSeason": "2032-33",
+    "expiryStatus": "UFA",
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "jakub-dobes",
+   "name": "Jakub Dobes",
+   "nhlTeam": "MTL",
+   "pos": "G",
+   "status": "RESERVE",
+   "age": 25,
+   "minorsEligible": true,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 965000,
+      "source": "fantrax"
+     },
+     {
+      "season": "2027-28",
+      "capHit": 5357575,
+      "source": "excel"
+     },
+     {
+      "season": "2028-29",
+      "capHit": 5357575,
+      "source": "excel"
+     },
+     {
+      "season": "2029-30",
+      "capHit": 5357575,
+      "source": "excel"
+     },
+     {
+      "season": "2030-31",
+      "capHit": 5357575,
+      "source": "excel"
+     }
+    ],
+    "endSeason": "2030-31",
+    "expiryStatus": "UFA",
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "connor-bedard",
+   "name": "Connor Bedard",
+   "nhlTeam": "CHI",
+   "pos": "F",
+   "status": "IR",
+   "age": 21,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 15000000,
+      "source": "fantrax"
+     },
+     {
+      "season": "2027-28",
+      "capHit": 15000000,
+      "source": "excel"
+     },
+     {
+      "season": "2028-29",
+      "capHit": 15000000,
+      "source": "excel"
+     },
+     {
+      "season": "2029-30",
+      "capHit": 15000000,
+      "source": "excel"
+     },
+     {
+      "season": "2030-31",
+      "capHit": 15000000,
+      "source": "excel"
+     }
+    ],
+    "endSeason": "2030-31",
+    "expiryStatus": "UFA",
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "conor-geekie",
+   "name": "Conor Geekie",
+   "nhlTeam": "TBL",
+   "pos": "F",
+   "status": "IR",
+   "age": 22,
+   "minorsEligible": true,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 886666,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "bowen-byram",
+   "name": "Bowen Byram",
+   "nhlTeam": "CHI",
+   "pos": "D",
+   "status": "IR",
+   "age": 25,
+   "minorsEligible": false,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 6250000,
+      "source": "fantrax"
+     },
+     {
+      "season": "2027-28",
+      "capHit": 12500000,
+      "source": "excel"
+     },
+     {
+      "season": "2028-29",
+      "capHit": 12500000,
+      "source": "excel"
+     },
+     {
+      "season": "2029-30",
+      "capHit": 12500000,
+      "source": "excel"
+     },
+     {
+      "season": "2030-31",
+      "capHit": 12500000,
+      "source": "excel"
+     },
+     {
+      "season": "2031-32",
+      "capHit": 12500000,
+      "source": "excel"
+     },
+     {
+      "season": "2032-33",
+      "capHit": 12500000,
+      "source": "excel"
+     }
+    ],
+    "endSeason": "2032-33",
+    "expiryStatus": "UFA",
+    "lengthKnown": true
+   }
+  },
+  {
+   "id": "carter-bear",
+   "name": "Carter Bear",
+   "nhlTeam": "DET",
+   "pos": "F",
+   "status": "MINORS",
+   "age": 20,
+   "minorsEligible": true,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 974167,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "justin-carbonneau",
+   "name": "Justin Carbonneau",
+   "nhlTeam": "STL",
+   "pos": "F",
+   "status": "MINORS",
+   "age": 20,
+   "minorsEligible": true,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 974167,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "jaxon-cover",
+   "name": "Jaxon Cover",
+   "nhlTeam": "OTT",
+   "pos": "F",
+   "status": "MINORS",
+   "age": 18,
+   "minorsEligible": true,
+   "rookie": true,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 0,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "elton-hermansson",
+   "name": "Elton Hermansson",
+   "nhlTeam": "LAK",
+   "pos": "F",
+   "status": "MINORS",
+   "age": 18,
+   "minorsEligible": true,
+   "rookie": true,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 1075000,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "nikita-klepov",
+   "name": "Nikita Klepov",
+   "nhlTeam": "ANA",
+   "pos": "F",
+   "status": "MINORS",
+   "age": 18,
+   "minorsEligible": true,
+   "rookie": true,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 1075000,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "tommy-lafreniere",
+   "name": "Tommy Lafreniere",
+   "nhlTeam": "EDM",
+   "pos": "F",
+   "status": "MINORS",
+   "age": 19,
+   "minorsEligible": true,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 0,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "jonas-lagerberg-hoen",
+   "name": "Jonas Lagerberg Hoen",
+   "nhlTeam": "OTT",
+   "pos": "F",
+   "status": "MINORS",
+   "age": 19,
+   "minorsEligible": true,
+   "rookie": true,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 0,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "ryker-lee",
+   "name": "Ryker Lee",
+   "nhlTeam": "NSH",
+   "pos": "F",
+   "status": "MINORS",
+   "age": 20,
+   "minorsEligible": true,
+   "rookie": true,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 0,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "caleb-malhotra",
+   "name": "Caleb Malhotra",
+   "nhlTeam": "VAN",
+   "pos": "F",
+   "status": "MINORS",
+   "age": 18,
+   "minorsEligible": true,
+   "rookie": true,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 0,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "ivan-miroshnichenko",
+   "name": "Ivan Miroshnichenko",
+   "nhlTeam": "WSH",
+   "pos": "F",
+   "status": "MINORS",
+   "age": 22,
+   "minorsEligible": true,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 925000,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "quentin-musty",
+   "name": "Quentin Musty",
+   "nhlTeam": "SJS",
+   "pos": "F",
+   "status": "MINORS",
+   "age": 21,
+   "minorsEligible": true,
+   "rookie": true,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 909166,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "cooper-simpson",
+   "name": "Cooper Simpson",
+   "nhlTeam": "BOS",
+   "pos": "F",
+   "status": "MINORS",
+   "age": 19,
+   "minorsEligible": true,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 0,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "alexander-bilecki",
+   "name": "Alexander Bilecki",
+   "nhlTeam": "TOR",
+   "pos": "D",
+   "status": "MINORS",
+   "age": 18,
+   "minorsEligible": true,
+   "rookie": true,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 0,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "axel-sandin-pellikka",
+   "name": "Axel Sandin Pellikka",
+   "nhlTeam": "DET",
+   "pos": "D",
+   "status": "MINORS",
+   "age": 21,
+   "minorsEligible": true,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 940833,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  },
+  {
+   "id": "mikhail-yegorov",
+   "name": "Mikhail Yegorov",
+   "nhlTeam": "NJD",
+   "pos": "G",
+   "status": "MINORS",
+   "age": 20,
+   "minorsEligible": true,
+   "rookie": false,
+   "contract": {
+    "years": [
+     {
+      "season": "2026-27",
+      "capHit": 0,
+      "source": "fantrax"
+     }
+    ],
+    "endSeason": null,
+    "expiryStatus": null,
+    "lengthKnown": false
+   }
+  }
+ ]
+}
