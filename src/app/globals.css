@@ -77,7 +77,8 @@ tfoot td { font-weight: 650; border-top: 2px solid var(--line); }
 .tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 0 5px; border-radius: 4px; margin-left: 6px; vertical-align: 1px; }
 .tag.m { background: #164d35; color: #7ff0bd; }
 .tag.h { background: #3b2f6b; color: #c8bcff; }
-.tag.ufa, .tag.rfa { background: #24314d; color: #b9c3d8; margin-left: 2px; }
+.tag.ufa { background: #5a1f28; color: #ffb3b3; margin-left: 2px; }
+.tag.rfa { background: #5a4515; color: #ffd98f; margin-left: 2px; }
 
 select.st { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px; }
 select.st.IR { border-color: var(--warn); }
@@ -109,9 +110,9 @@ tbody.sec-MIN tr.group td { color: #5fd3a0; }
 tbody.sec tr.group td { padding-top: 14px; }
 tr.subtotal td { font-weight: 650; color: #b9c3d8; border-bottom: 2px solid var(--line); }
 td.exp { font-family: inherit; font-weight: 700; text-align: center; font-size: 11.5px; }
-/* Échéances : neutres (le jaune et le rouge sont réservés aux prédictions du Planner) */
-td.exp { color: #b9c3d8; letter-spacing: .04em; }
-td.exp.ufa, td.exp.rfa { box-shadow: inset 0 0 0 1px #3a4763; }
+/* Échéances : jaune = RFA, rouge = UFA (les prédictions du Planner sont plus vives et en italique) */
+td.exp.ufa { background: rgba(244, 106, 106, .22); color: #ffb3b3; }
+td.exp.rfa { background: rgba(241, 180, 76, .2); color: #ffd98f; }
 
 
 /* Modes Réel / Planner */
@@ -165,3 +166,6 @@ tr.editor-row td { background: #191431; border-bottom: 1px solid #5b4b9a; paddin
 .ed-actions button.danger:hover { border-color: var(--bad); color: var(--bad); }
 .chip { display: inline-flex; gap: 4px; align-items: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; margin: 0 4px 4px 0; color: var(--text); }
 .w-name { width: 260px; }
+.exp-demo { padding: 0 5px; border-radius: 4px; font-weight: 700; font-size: 11.5px; }
+.exp-demo.rfa { background: rgba(241, 180, 76, .2); color: #ffd98f; }
+.exp-demo.ufa { background: rgba(244, 106, 106, .22); color: #ffb3b3; }

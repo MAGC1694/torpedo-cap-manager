@@ -403,8 +403,8 @@ export default function Dashboard() {
         <div className="legend small muted">
           <span className="not-counted-demo">gris</span> = ne compte pas (IR / minor spot) ·
           années futures : PuckPedia (<span className="from-excel-demo">souligné</span> = durée PuckPedia, montant Fantrax) ·
-          <span className="unknown"> ?</span> = inconnu · RFA / UFA = statut à l&apos;échéance
-          {planner && <> · <span className="pred-demo rfa">prédiction RFA</span> <span className="pred-demo ufa">prédiction UFA</span> · <span className="edited-demo">modifié</span></>}
+          <span className="unknown"> ?</span> = inconnu · <span className="exp-demo rfa">RFA</span> <span className="exp-demo ufa">UFA</span> = statut à l&apos;échéance
+          {planner && <> · <span className="pred-demo rfa">prédiction RFA</span> <span className="pred-demo ufa">prédiction UFA</span> (plus vif, en italique) · <span className="edited-demo">modifié</span></>}
         </div>
         {planner && sc.released.length > 0 && (
           <div className="small muted released">
