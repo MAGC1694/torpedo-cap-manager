@@ -12,7 +12,17 @@ const league = leagueJson as League;
 const BASE = teamJson.players as Player[];
 const STORAGE_KEY = "torpedo-scenario-v1";
 const STATUSES: Status[] = ["ACTIVE", "RESERVE", "IR", "MINORS"];
-const POS_LABEL: Record<Pos, string> = { F: "Attaquants", D: "Défenseurs", G: "Gardiens" };
+const money = (n: number) => `${n < 0 ? "−" : ""}${Math.round(Math.abs(n)).toLocaleString("fr-CA")} $`;
+
+interface Section { key: string; title: string; filter: (p: Player) => boolean; counted: boolean; note?: string; max?: (l: League) => number }
+const inLineup = (p: Player) => p.status === "ACTIVE" || p.status === "RESERVE";
+const SECTIONS: Section[] = [
+  { key: "F", title: "Attaquants", filter: (p) => p.pos === "F" && inLineup(p), counted: true },
+  { key: "D", title: "Défenseurs", filter: (p) => p.pos === "D" && inLineup(p), counted: true },
+  { key: "G", title: "Gardiens", filter: (p) => p.pos === "G" && inLineup(p), counted: true },
+  { key: "IR", title: "IR", filter: (p) => p.status === "IR", counted: false, note: "hors plafond tant qu'ils sont sur l'IR", max: (l) => l.rules.roster.maxIR },
+  { key: "MIN", title: "Minor spot", filter: (p) => p.status === "MINORS", counted: false, note: "hors plafond · ≤ 165 PJ (≤ 125 gardiens)", max: (l) => l.rules.roster.maxMinors },
+];
 const short = (n: number) => (n / 1e6).toLocaleString("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 interface Scenario {
@@ -142,82 +152,112 @@ export default function Dashboard() {
         <h2>Alignement et simulateur</h2>
         <p className="muted small">Change le statut d'un joueur, libère-le ou ajoute une signature : tout se recalcule en direct. Le scénario est gardé dans ce navigateur.</p>
         <div className="table-wrap">
-          <table>
+          <table className="roster">
             <thead>
               <tr>
-                <th className="left">Joueur</th><th>LNH</th><th>Âge</th><th>Statut</th>
-                {league.seasons.map((s) => <th key={s.id}>{s.id}</th>)}
-                <th>Fin</th><th />
+                <th>#</th><th className="left">Nom</th><th className="left">Prénom</th><th>Pos</th><th>LNH</th><th>Âge</th><th>Statut</th>
+                {league.seasons.map((s) => <th key={s.id}>{s.id.slice(2)}</th>)}
+                <th />
               </tr>
             </thead>
-            {(["F", "D", "G"] as Pos[]).map((pos) => {
-              const rows = players.filter((p) => p.pos === pos)
+            {SECTIONS.map((sec) => {
+              const rows = players.filter(sec.filter)
                 .sort((a, b) => STATUSES.indexOf(a.status) - STATUSES.indexOf(b.status)
                   || (b.contract.years[0]?.capHit ?? 0) - (a.contract.years[0]?.capHit ?? 0));
+              const max = sec.max?.(league);
               return (
-                <tbody key={pos}>
-                  <tr className="group"><td colSpan={7 + league.seasons.length}>{POS_LABEL[pos]} · {rows.length}</td></tr>
-                  {rows.map((p) => {
+                <tbody key={sec.key} className={`sec sec-${sec.key}`}>
+                  <tr className="group">
+                    <td colSpan={8 + league.seasons.length}>
+                      {sec.title} <span className="count">{rows.length}{max ? ` / ${max}` : ""}</span>
+                      {sec.note && <span className="sec-note">{sec.note}</span>}
+                    </td>
+                  </tr>
+                  {rows.length === 0 && <tr><td colSpan={8 + league.seasons.length} className="muted small">Aucun joueur</td></tr>}
+                  {rows.map((p, i) => {
                     const changed = !!sc.statuses[p.id] || p.hypothetical;
+                    const [first, ...rest] = p.name.split(" ");
                     return (
                       <tr key={p.id} className={changed ? "changed" : ""}>
+                        <td className="idx">{i + 1}</td>
                         <td className="left name">
-                          {p.name}
-                          {p.minorsEligible && <span className="tag m" title="Admissible aux mineures">M</span>}
+                          {rest.join(" ").toUpperCase() || first.toUpperCase()}
+                          {p.minorsEligible && <span className="tag m" title="Admissible au minor spot">M</span>}
                           {p.hypothetical && <span className="tag h">simulé</span>}
                         </td>
+                        <td className="left first">{rest.length ? first.toUpperCase() : ""}</td>
+                        <td>{p.pos}</td>
                         <td>{p.nhlTeam}</td>
-                        <td>{p.age}</td>
+                        <td>{p.age || ""}</td>
                         <td>
                           <select value={p.status} onChange={(e) => setStatus(p.id, e.target.value as Status)}
                             className={`st ${p.status}`}>
-                            {STATUSES.map((s) => (
-                              <option key={s} value={s} disabled={s === "MINORS" && !p.minorsEligible}>{STATUS_LABEL[s]}</option>
+                            {STATUSES.map((st) => (
+                              <option key={st} value={st} disabled={st === "MINORS" && !p.minorsEligible}>{STATUS_LABEL[st]}</option>
                             ))}
                           </select>
                         </td>
-                        {league.seasons.map((s) => {
+                        {league.seasons.map((s, si) => {
                           const hit = capHitFor(p, s.id, league.seasons);
                           const st = projectedStatus(p, s.id, league.currentSeason);
                           const counted = counts(st, league);
                           const src = p.contract.years.find((y) => y.season === s.id)?.source;
+                          const prev = league.seasons[si - 1]?.id;
                           if (hit === undefined) return <td key={s.id} className="num unknown" title="Contrat inconnu — à compléter avec PuckPedia">?</td>;
-                          if (hit === 0) return <td key={s.id} className="num empty">—</td>;
+                          if (hit === 0) {
+                            const expiresHere = prev && p.contract.endSeason === prev && p.contract.expiryStatus;
+                            return expiresHere
+                              ? <td key={s.id} className={`num exp ${p.contract.expiryStatus!.toLowerCase()}`}>{p.contract.expiryStatus}</td>
+                              : <td key={s.id} className="num empty" />;
+                          }
                           return (
                             <td key={s.id} className={`num ${counted ? "" : "not-counted"} ${src === "excel" ? "from-excel" : ""}`}
                               title={`${counted ? "Compte" : "Ne compte pas"} dans le plafond · source : ${src}`}>
-                              {short(hit)}
+                              {money(hit)}
                             </td>
                           );
                         })}
-                        <td className="end">
-                          {p.contract.endSeason ? <>{p.contract.endSeason.slice(2)}{" "}
-                            {p.contract.expiryStatus && <span className={`tag ${p.contract.expiryStatus.toLowerCase()}`}>{p.contract.expiryStatus}</span>}</>
-                            : <span className="unknown">?</span>}
-                        </td>
                         <td><button className="x" title="Libérer (scénario)" onClick={() => release(p.id)}>×</button></td>
                       </tr>
                     );
                   })}
+                  {rows.length > 0 && (
+                    <tr className="subtotal">
+                      <td colSpan={7} className="left">{sec.counted ? `Sous-total ${sec.title.toLowerCase()}` : sec.key === "IR" ? "Hors plafond cette saison · recomptent à leur retour" : "Ne compte pas dans le plafond"}</td>
+                      {league.seasons.map((s) => {
+                        const sum = rows.reduce((acc, p) => {
+                          const h = capHitFor(p, s.id, league.seasons);
+                          return acc + (h ?? 0);
+                        }, 0);
+                        return <td key={s.id} className={`num ${sec.counted ? "" : "not-counted"}`}>{sum ? money(sum) : ""}</td>;
+                      })}
+                      <td />
+                    </tr>
+                  )}
                 </tbody>
               );
             })}
             <tfoot>
               <tr>
-                <td className="left" colSpan={4}>Total compté au plafond</td>
-                {proj.map((s) => <td key={s.season.id} className="num">{short(s.total)}</td>)}
-                <td colSpan={2} />
+                <td className="left" colSpan={7}>CAP</td>
+                {proj.map((s) => <td key={s.season.id} className="num">{money(s.season.cap)}</td>)}
+                <td />
               </tr>
               <tr>
-                <td className="left" colSpan={4}>Espace</td>
-                {proj.map((s) => <td key={s.season.id} className={`num ${s.space < 0 ? "neg" : "pos"}`}>{short(s.space)}</td>)}
-                <td colSpan={2} />
+                <td className="left" colSpan={7}>CAP HIT (actifs + réserve)</td>
+                {proj.map((s) => <td key={s.season.id} className="num">{money(s.total)}</td>)}
+                <td />
+              </tr>
+              <tr>
+                <td className="left" colSpan={7}>CAP SPACE</td>
+                {proj.map((s) => <td key={s.season.id} className={`num ${s.space < 0 ? "neg" : "pos"}`}>{money(s.space)}</td>)}
+                <td />
               </tr>
             </tfoot>
           </table>
         </div>
         <div className="legend small muted">
-          Montants en M$. <span className="not-counted-demo">gris</span> = ne compte pas (IR / mineures) ·
+          <span className="not-counted-demo">gris</span> = ne compte pas (IR / minor spot) ·
           <span className="from-excel-demo"> souligné</span> = années futures tirées de l'ancien Excel, à confirmer avec PuckPedia ·
           <span className="unknown"> ?</span> = inconnu
         </div>

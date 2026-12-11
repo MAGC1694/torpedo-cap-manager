@@ -98,3 +98,17 @@ select.st.ACTIVE { border-color: var(--accent); }
 footer { margin-top: 8px; }
 
 @media (max-width: 760px) { .proj { grid-template-columns: repeat(2, 1fr); } }
+
+/* Alignement façon Excel */
+table.roster td.num { font-size: 12.5px; min-width: 104px; }
+table.roster td.idx { color: var(--muted); width: 28px; }
+table.roster td.first { color: #b9c3d8; }
+tr.group td .count { color: var(--text); margin-left: 6px; font-weight: 700; }
+tr.group td .sec-note { color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: 10px; }
+tbody.sec-IR tr.group td { color: var(--warn); }
+tbody.sec-MIN tr.group td { color: #5fd3a0; }
+tbody.sec tr.group td { padding-top: 14px; }
+tr.subtotal td { font-weight: 650; color: #b9c3d8; border-bottom: 2px solid var(--line); }
+td.exp { font-family: inherit; font-weight: 700; text-align: center; font-size: 11.5px; }
+td.exp.ufa { background: rgba(244, 106, 106, .22); color: #ffb3b3; }
+td.exp.rfa { background: rgba(241, 180, 76, .2); color: #ffd98f; }
