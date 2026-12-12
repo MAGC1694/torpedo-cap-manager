@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import leagueJson from "@/data/league.json";
 import fantraxJson from "@/data/fantrax.json";
 import contractsJson from "@/data/contracts.json";
-import { buildPlayers, ContractEntry, FantraxData } from "@/lib/data";
+import { buildPlayers, ContractEntry, FantraxData, freeAgents } from "@/lib/data";
 import {
   alerts, capHitFor, counts, fmtM, League, Player, Pos, projectedStatus, projection,
   presentIn, rosterChecks, Status, STATUS_LABEL,
@@ -32,7 +32,10 @@ const SECTIONS: Section[] = [
   { key: "MIN", title: "Minor spot", filter: (p) => p.status === "MINORS", counted: false, note: "hors plafond · ≤ 165 PJ (≤ 125 gardiens)", max: (l) => l.rules.roster.maxMinors },
 ];
 const SEASONS = league.seasons.map((x) => x.id);
-const ALL_LEAGUE = TEAMS.flatMap((t) => PLAYERS_BY_TEAM[t.id].map((p) => ({ ...p, fromTeam: t.name, fromTeamId: t.id })));
+const ALL_LEAGUE = [
+  ...TEAMS.flatMap((t) => PLAYERS_BY_TEAM[t.id].map((p) => ({ ...p, fromTeam: t.name, fromTeamId: t.id }))),
+  ...freeAgents(FX, CONTRACTS, league).map((p) => ({ ...p, fromTeam: `Agent libre (${p.nhlTeam})`, fromTeamId: "FA" })),
+];
 const short = (n: number) => (n / 1e6).toLocaleString("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 interface PlannerState { mode: "real" | "planner"; teamId: string; scenarios: Scenario[]; activeId: string }
@@ -595,13 +598,13 @@ function SigningForm({ teamId, existing, onAdd }: { teamId: string; existing: st
   return (
     <form className="signing" onSubmit={submit}>
       <strong>+ Ajouter un joueur</strong>
-      <input list="league-players" placeholder="Nom (joueur de la ligue ou nouveau)" value={name} onChange={(e) => setName(e.target.value)} className="w-name" />
+      <input list="league-players" placeholder="Nom (joueur de la ligue, agent libre ou nouveau)" value={name} onChange={(e) => setName(e.target.value)} className="w-name" />
       <datalist id="league-players">
         {others.map((p) => <option key={p.id} value={p.name}>{p.fromTeam}</option>)}
       </datalist>
       {match ? (
         <span className="small muted">
-          Acquisition de <b>{match.fromTeam}</b> — contrat repris : {fmtM(match.contract.years[0]?.capHit ?? 0)}
+          {match.fromTeamId === "FA" ? <>Signature d&apos;un <b>{match.fromTeam.toLowerCase()}</b></> : <>Acquisition de <b>{match.fromTeam}</b></>} — contrat repris : {fmtM(match.contract.years[0]?.capHit ?? 0)}
           {match.contract.endSeason ? ` jusqu'en ${match.contract.endSeason}` : ""}{match.contract.expiryStatus ? ` (${match.contract.expiryStatus})` : ""}
         </span>
       ) : (

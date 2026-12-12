@@ -40,6 +40,7 @@ jobs:
             git config user.email "fantrax-sync@users.noreply.github.com"
             git add src/data/fantrax.json
             git commit -m "Synchro Fantrax $(date -u +%Y-%m-%d)"
+            git pull --rebase
             git push
           fi
 
