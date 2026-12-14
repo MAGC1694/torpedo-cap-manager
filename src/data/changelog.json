@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.2.2",
+    "date": "2026-12-14",
+    "nouveautes": [
+      "La bannière d'installation s'affiche maintenant partout, y compris dans le navigateur de Messenger.",
+      "Marche à suivre adaptée à l'appareil : Messenger, Chrome sur Android, Safari sur iPhone, ordinateur."
+    ]
+  },
+  {
     "version": "1.2.1",
     "date": "2026-12-14",
     "nouveautes": [
