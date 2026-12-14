@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.1.0",
+    "date": "2026-12-14",
+    "nouveautes": [
+      "Nouvelle page d'accueil : choix parmi les 12 équipes de la ligue, avec leur logo et leur espace sous le plafond.",
+      "Changement d'équipe mis en évidence (« Toutes les équipes » et « Changer d'équipe »), sans accent sur une équipe en particulier.",
+      "Nouvel onglet « Agents libres » : tous les joueurs disponibles dans Fantrax, avec filtres, contrat PuckPedia et bouton « + Planner ».",
+      "Nouvelles couleurs ; RFA en jaune et UFA en rouge conservés."
+    ]
+  },
+  {
     "version": "1.0.0",
     "date": "2026-12-14",
     "nouveautes": [
@@ -11,12 +21,16 @@
   {
     "version": "0.7.2",
     "date": "2026-12-12",
-    "nouveautes": ["Mise à jour de sécurité de Next.js."]
+    "nouveautes": [
+      "Mise à jour de sécurité de Next.js."
+    ]
   },
   {
     "version": "0.7.1",
     "date": "2026-12-11",
-    "nouveautes": ["Couleurs des échéances rétablies : RFA en jaune, UFA en rouge ; prédictions plus vives et en italique."]
+    "nouveautes": [
+      "Couleurs des échéances rétablies : RFA en jaune, UFA en rouge ; prédictions plus vives et en italique."
+    ]
   },
   {
     "version": "0.7.0",
@@ -30,31 +44,44 @@
   {
     "version": "0.6.0",
     "date": "2026-12-11",
-    "nouveautes": ["Contrats pluriannuels PuckPedia pour les 445 joueurs de la ligue."]
+    "nouveautes": [
+      "Contrats pluriannuels PuckPedia pour les 445 joueurs de la ligue."
+    ]
   },
   {
     "version": "0.5.0",
     "date": "2026-12-11",
-    "nouveautes": ["Synchro Fantrax automatique chaque nuit pour les 12 équipes.", "Choix de l'équipe affichée ; ouverture toujours sur Torpédo."]
+    "nouveautes": [
+      "Synchro Fantrax automatique chaque nuit pour les 12 équipes.",
+      "Choix de l'équipe affichée ; ouverture toujours sur Torpédo."
+    ]
   },
   {
     "version": "0.4.0",
     "date": "2026-12-11",
-    "nouveautes": ["Modes Réel (Fantrax, lecture seule) et Planner (scénarios nommés)."]
+    "nouveautes": [
+      "Modes Réel (Fantrax, lecture seule) et Planner (scénarios nommés)."
+    ]
   },
   {
     "version": "0.3.0",
     "date": "2026-12-11",
-    "nouveautes": ["Actif et réserve fusionnés en « Effectif » ; seules les limites de joueurs sont vérifiées."]
+    "nouveautes": [
+      "Actif et réserve fusionnés en « Effectif » ; seules les limites de joueurs sont vérifiées."
+    ]
   },
   {
     "version": "0.2.0",
     "date": "2026-12-11",
-    "nouveautes": ["Alignement présenté comme l'Excel : attaquants, défenseurs, gardiens, IR, minor spot."]
+    "nouveautes": [
+      "Alignement présenté comme l'Excel : attaquants, défenseurs, gardiens, IR, minor spot."
+    ]
   },
   {
     "version": "0.1.0",
     "date": "2026-12-11",
-    "nouveautes": ["MVP : masse salariale au dollar près comme Fantrax, projection sur 5 ans, alertes."]
+    "nouveautes": [
+      "MVP : masse salariale au dollar près comme Fantrax, projection sur 5 ans, alertes."
+    ]
   }
 ]

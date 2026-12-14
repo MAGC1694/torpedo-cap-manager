@@ -8,6 +8,7 @@ pour ma ligue de hockey fantasy dynasty « Anti-Byfield 2.0 » (Fantrax), équip
 - Données : alignements Fantrax synchronisés chaque nuit (src/data/fantrax.json, GitHub Actions) ;
   contrats PuckPedia relevés à la demande depuis le navigateur (src/data/contracts.json) — PuckPedia bloque les serveurs de GitHub.
 - C'est un outil de planification moyen/long terme, pas de gestion d'alignement : actif et réserve sont confondus.
+- Le site s'ouvre sur une page de choix parmi les 12 équipes (aucune équipe mise de l'avant) ; agents libres : public/data/free-agents.json (synchro de chaque nuit).
 - Date limite des échanges de la ligue : 2 février 2027.
 Réponds toujours en français.
 

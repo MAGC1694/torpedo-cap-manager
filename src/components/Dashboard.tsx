@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import leagueJson from "@/data/league.json";
-import fantraxJson from "@/data/fantrax.json";
-import contractsJson from "@/data/contracts.json";
 import changelogJson from "@/data/changelog.json";
-import { buildPlayers, ContractEntry, FantraxData, freeAgents } from "@/lib/data";
+import { freeAgents } from "@/lib/data";
+import {
+  CONTRACTS, CONTRACTS_DATE, FX, league, parseRoute, PLAYERS_BY_TEAM, Route, routeHash, syncedLabel, TEAMS,
+} from "@/lib/store";
+import Home from "./Home";
+import FreeAgents from "./FreeAgents";
+import TeamLogo from "./TeamLogo";
 import {
   alerts, capHitFor, counts, fmtM, League, Player, Pos, projectedStatus, projection,
   presentIn, rosterChecks, Status, STATUS_LABEL,
@@ -14,12 +17,6 @@ import {
   applyScenario, changeCount, emptyScenario, migrateScenario, parseMoney, predictAllExpiring, Scenario,
 } from "@/lib/scenario";
 
-const league = leagueJson as unknown as League & { myTeamId: string; fantraxLeagueId: string };
-const FX = fantraxJson as unknown as FantraxData;
-const CONTRACTS = contractsJson.players as Record<string, ContractEntry>;
-const TEAMS = [...FX.teams].sort((a, b) => (a.id === league.myTeamId ? -1 : b.id === league.myTeamId ? 1 : a.name.localeCompare(b.name)));
-const PLAYERS_BY_TEAM = Object.fromEntries(TEAMS.map((t) => [t.id, buildPlayers(t, CONTRACTS, league)]));
-const syncedLabel = new Date(FX.syncedAt).toLocaleString("fr-CA", { dateStyle: "long", timeStyle: "short", timeZone: "America/Toronto" });
 const STATUSES: Status[] = ["ACTIVE", "IR", "MINORS"];
 const money = (n: number) => `${n < 0 ? "−" : ""}${Math.round(Math.abs(n)).toLocaleString("fr-CA")} $`;
 
@@ -43,10 +40,7 @@ interface PlannerState { mode: "real" | "planner"; teamId: string; scenarios: Sc
 const STORAGE_KEY = "torpedo-planner-v5";
 const OLD_KEYS = ["torpedo-planner-v4"];
 const newScenario = (teamId: string, n: number) => emptyScenario(teamId, `Scénario ${n}`);
-const INITIAL = (): PlannerState => {
-  const s = newScenario(league.myTeamId, 1);
-  return { mode: "real", teamId: league.myTeamId, scenarios: [s], activeId: s.id };
-};
+const INITIAL = (): PlannerState => ({ mode: "real", teamId: "", scenarios: [], activeId: "" });
 
 function loadState(): PlannerState {
   try {
@@ -56,14 +50,27 @@ function loadState(): PlannerState {
     const st = JSON.parse(raw) as PlannerState;
     if (!st.scenarios?.length) return INITIAL();
     const scenarios = st.scenarios.map((x) => migrateScenario(x as unknown as Record<string, unknown>, league.currentSeason));
-    // on ouvre toujours sur le réel de Torpédo
-    return { mode: "real", teamId: league.myTeamId, scenarios, activeId: scenarios.find((x) => x.teamId === league.myTeamId)?.id ?? "" };
+    return { mode: st.mode === "planner" ? "planner" : "real", teamId: "", scenarios, activeId: st.activeId ?? "" };
   } catch {
     return INITIAL();
   }
 }
 
-export default function Dashboard() {
+/** Application : page de choix d'équipe, puis l'équipe (onglets Effectif / Agents libres). L'adresse (#/…) suit la navigation. */
+export default function App() {
+  const [route, setRoute] = useState<Route>({ view: "home" });
+  useEffect(() => {
+    const sync = () => { setRoute(parseRoute(window.location.hash)); window.scrollTo(0, 0); };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  const go = (r: Route) => { window.location.hash = routeHash(r); };
+  if (route.view === "home") return <Home onPick={(id) => go({ view: "team", teamId: id, tab: "roster" })} />;
+  return <TeamView teamId={route.teamId} tab={route.tab} go={go} />;
+}
+
+function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; go: (r: Route) => void }) {
   const [state, setState] = useState<PlannerState>(INITIAL);
   const [loaded, setLoaded] = useState(false);
 
@@ -74,7 +81,6 @@ export default function Dashboard() {
   }, [state, loaded]);
 
   const planner = state.mode === "planner";
-  const teamId = state.teamId;
   const team = TEAMS.find((t) => t.id === teamId)!;
   const BASE = PLAYERS_BY_TEAM[teamId];
   const teamScenarios = state.scenarios.filter((x) => x.teamId === teamId);
@@ -110,7 +116,7 @@ export default function Dashboard() {
     const mine = rest.filter((x) => x.teamId === teamId);
     return { ...st, scenarios: rest, activeId: mine[0]?.id ?? "" };
   });
-  const setTeam = (id: string) => setState((st) => ({ ...st, teamId: id, activeId: st.scenarios.find((x) => x.teamId === id)?.id ?? "" }));
+  const setTeam = (id: string) => go({ view: "team", teamId: id, tab });
 
   const isSigning = (id: string) => sc.signings.some((p) => p.id === id);
   const setMove = (id: string, status: Status, from: string) =>
@@ -154,20 +160,27 @@ export default function Dashboard() {
 
   return (
     <main className="wrap">
+      <div className="nav-row">
+        <button className="back" onClick={() => go({ view: "home" })}>← Toutes les équipes</button>
+        <label className="switch">
+          <span className="muted small">Changer d&apos;équipe</span>
+          <select value={teamId} onChange={(e) => setTeam(e.target.value)}>
+            {TEAMS.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+          </select>
+        </label>
+      </div>
       <header className="top">
-        <div>
-          <div className="eyebrow">{league.name} · Fantrax</div>
-          <h1>
-            <select className="team-pick" value={teamId} onChange={(e) => setTeam(e.target.value)}>
-              {TEAMS.map((t) => <option key={t.id} value={t.id}>{t.name}{t.id === league.myTeamId ? " ★" : ""}</option>)}
-            </select>
-            {planner && <span className="h1-tag">{sc.name}</span>}
-          </h1>
-          <div className="muted">
-            Alignements : Fantrax, {syncedLabel} · Contrats : PuckPedia, {(contractsJson as { updatedAt?: string }).updatedAt} · saison {league.currentSeason}
-            {team.capUsed != null && team.capUsed !== baseProj[0].total && (
-              <span className="neg"> · écart avec Fantrax : {fmtM(team.capUsed - baseProj[0].total)}</span>
-            )}
+        <div className="th-main">
+          <TeamLogo name={team.name} logo={team.logo} size={72} />
+          <div>
+            <div className="eyebrow">{league.name} · Fantrax</div>
+            <h1>{team.name}{planner && <span className="h1-tag">{sc.name}</span>}</h1>
+            <div className="muted small">
+              Alignements : Fantrax, {syncedLabel} · Contrats : PuckPedia, {CONTRACTS_DATE} · saison {league.currentSeason}
+              {team.capUsed != null && team.capUsed !== baseProj[0].total && (
+                <span className="neg"> · écart avec Fantrax : {fmtM(team.capUsed - baseProj[0].total)}</span>
+              )}
+            </div>
           </div>
         </div>
         <div className="modes" role="tablist">
@@ -175,6 +188,10 @@ export default function Dashboard() {
           <button className={planner ? "on planner" : ""} onClick={() => setMode("planner")}>Planner</button>
         </div>
       </header>
+      <nav className="tabs">
+        <button className={tab === "roster" ? "on" : ""} onClick={() => go({ view: "team", teamId, tab: "roster" })}>Effectif et contrats</button>
+        <button className={tab === "fa" ? "on" : ""} onClick={() => go({ view: "team", teamId, tab: "fa" })}>Agents libres</button>
+      </nav>
 
       {planner && (
         <div className="planner-bar">
@@ -196,6 +213,11 @@ export default function Dashboard() {
         </div>
       )}
 
+      {tab === "fa" ? (
+        <FreeAgents existing={players.map((p) => p.id)}
+          onAdd={(p) => { setMode("planner"); setSc((x) => ({ ...x, signings: [...x.signings.filter((y) => y.id !== p.id), p] })); }} />
+      ) : (
+      <>
       <section className="kpis">
         <Kpi label="Masse salariale" value={fmtM(cur.total)} sub={`plafond ${fmtM(cur.season.cap)}`}
           delta={planner ? cur.total - baseProj[0].total : undefined} />
@@ -426,10 +448,13 @@ export default function Dashboard() {
           onAdd={(p) => setSc((s) => ({ ...s, signings: [...s.signings, p] }))} />}
       </section>
 
+      </>
+      )}
+
       <footer className="muted small">
         Règles : plafond {fmtM(league.seasons[0].cap)}, plancher {fmtM(league.seasons[0].floor ?? 0)} · comptent : effectif (IR et minor spot exclus) ·
         effectif {league.rules.roster.minTotal} à {league.rules.roster.maxTotal} joueurs, {league.rules.roster.maxIR} IR, {league.rules.roster.maxMinors} minor spot ·
-        mineures : ≤ 165 PJ (patineurs), ≤ 125 PJ (gardiens) · date limite des échanges : {(leagueJson as { tradeDeadline: string }).tradeDeadline}
+        mineures : ≤ 165 PJ (patineurs), ≤ 125 PJ (gardiens) · date limite des échanges : {league.tradeDeadline}
               <div className="version-line">
           <button className="version" onClick={() => setShowLog(true)} title="Voir les nouveautés">v{changelogJson[0].version}</button>
         </div>

@@ -6,7 +6,7 @@ export interface FantraxPlayer {
   fantraxId: string; name: string; nhlTeam: string; pos: string; status: Status;
   age: number; salary: number; gp: number | null; minorsEligible: boolean; rookie: boolean;
 }
-export interface FantraxTeam { id: string; name: string; capUsed: number | null; cap: number | null; floor: number | null; players: FantraxPlayer[] }
+export interface FantraxTeam { id: string; name: string; shortName?: string; logo?: string; capUsed: number | null; cap: number | null; floor: number | null; players: FantraxPlayer[] }
 export interface FantraxData { syncedAt: string; leagueId: string; teams: FantraxTeam[] }
 export interface ContractEntry {
   name?: string;

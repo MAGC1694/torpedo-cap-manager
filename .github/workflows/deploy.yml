@@ -35,10 +35,10 @@ jobs:
       - name: Enregistrer les nouvelles données
         if: steps.sync.outcome == 'success'
         run: |
-          if ! git diff --quiet -- src/data/fantrax.json; then
+          if [ -n "$(git status --porcelain -- src/data/fantrax.json public/data/free-agents.json)" ]; then
             git config user.name "fantrax-sync[bot]"
             git config user.email "fantrax-sync@users.noreply.github.com"
-            git add src/data/fantrax.json
+            git add src/data/fantrax.json public/data/free-agents.json
             git commit -m "Synchro Fantrax $(date -u +%Y-%m-%d)"
             git pull --rebase
             git push

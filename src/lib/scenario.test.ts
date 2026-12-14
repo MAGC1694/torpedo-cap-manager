@@ -78,3 +78,15 @@ describe("Planner", () => {
     expect(parseMoney("abc")).toBeNull();
   });
 });
+
+import { parseRoute, routeHash, TEAMS } from "./store";
+describe("navigation", () => {
+  it("lit et écrit l'adresse des écrans", () => {
+    const id = TEAMS[0].id;
+    expect(parseRoute("")).toEqual({ view: "home" });
+    expect(parseRoute(`#/equipe/${id}`)).toEqual({ view: "team", teamId: id, tab: "roster" });
+    expect(parseRoute(`#/equipe/${id}/agents-libres`)).toEqual({ view: "team", teamId: id, tab: "fa" });
+    expect(parseRoute("#/equipe/inconnue")).toEqual({ view: "home" });
+    expect(routeHash({ view: "team", teamId: id, tab: "fa" })).toBe(`#/equipe/${id}/agents-libres`);
+  });
+});
