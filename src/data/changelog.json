@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.2.1",
+    "date": "2026-12-14",
+    "nouveautes": [
+      "Grande bannière « Installe Cap Manager » en haut de l'accueil, avec un bouton bien visible.",
+      "Bouton « Installer l'app » aussi sur la page de chaque équipe.",
+      "« Plus tard » masque la bannière pendant 14 jours."
+    ]
+  },
+  {
     "version": "1.2.0",
     "date": "2026-12-14",
     "nouveautes": [

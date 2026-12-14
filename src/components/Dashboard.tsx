@@ -9,6 +9,7 @@ import {
 import Home from "./Home";
 import FreeAgents from "./FreeAgents";
 import TeamLogo from "./TeamLogo";
+import InstallButton from "./InstallButton";
 import {
   alerts, capHitFor, counts, fmtM, League, Player, Pos, projectedStatus, projection,
   presentIn, rosterChecks, Status, STATUS_LABEL,
@@ -164,6 +165,7 @@ function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; g
     <main className="wrap">
       <div className="nav-row">
         <button className="back" onClick={() => go({ view: "home" })}>← Toutes les équipes</button>
+        <InstallButton variant="compact" />
         <label className="switch">
           <span className="muted small">Changer d&apos;équipe</span>
           <select value={teamId} onChange={(e) => setTeam(e.target.value)}>

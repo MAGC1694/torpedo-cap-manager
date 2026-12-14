@@ -9,13 +9,11 @@ export default function Home({ onPick }: { onPick: (teamId: string) => void }) {
   return (
     <main className="wrap">
       <header className="home-head">
-        <div className="home-top">
-          <div className="eyebrow">{league.name} · Fantrax</div>
-          <InstallButton />
-        </div>
+        <div className="eyebrow">{league.name} · Fantrax</div>
         <h1>Choisis une équipe</h1>
         <div className="muted">Plafond {fmtM(league.seasons[0].cap)} · saison {league.currentSeason} · alignements synchronisés le {syncedLabel}</div>
       </header>
+      <InstallButton variant="banner" />
       <section className="team-grid">
         {TEAMS.map((t) => {
           const proj = PROJ_BY_TEAM[t.id];
