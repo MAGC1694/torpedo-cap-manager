@@ -3,12 +3,16 @@
 import { fmtM } from "@/lib/cap";
 import { league, PLAYERS_BY_TEAM, PROJ_BY_TEAM, syncedLabel, TEAMS } from "@/lib/store";
 import TeamLogo from "./TeamLogo";
+import InstallButton from "./InstallButton";
 
 export default function Home({ onPick }: { onPick: (teamId: string) => void }) {
   return (
     <main className="wrap">
       <header className="home-head">
-        <div className="eyebrow">{league.name} · Fantrax</div>
+        <div className="home-top">
+          <div className="eyebrow">{league.name} · Fantrax</div>
+          <InstallButton />
+        </div>
         <h1>Choisis une équipe</h1>
         <div className="muted">Plafond {fmtM(league.seasons[0].cap)} · saison {league.currentSeason} · alignements synchronisés le {syncedLabel}</div>
       </header>

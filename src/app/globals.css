@@ -307,3 +307,11 @@ tr.group td { position: static; }
 }
 tr.changed td.sticky-col { background: #1f2333; }
 tr.open td.sticky-col { background: #1f1c33; }
+
+/* Application installable */
+.home-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.install { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.install-btn { background: var(--panel); border: 1px solid var(--accent); color: var(--accent); font-weight: 700; border-radius: 9px; padding: 6px 12px; cursor: pointer; }
+.install-btn:hover { background: var(--accent); color: #062323; }
+.install-help { background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; font-size: 12.5px; max-width: 280px; text-align: right; }
+body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }

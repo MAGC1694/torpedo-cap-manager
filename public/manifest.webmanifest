@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Cap Manager — Anti-Byfield 2.0",
+  "short_name": "Cap Manager",
+  "description": "Plafond salarial, projections, Planner et agents libres de la ligue Anti-Byfield 2.0",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e1116",
+  "theme_color": "#0e1116",
+  "icons": [
+    { "src": "app/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "app/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "app/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
