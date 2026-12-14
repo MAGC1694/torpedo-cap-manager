@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.2.3",
+    "date": "2026-12-14",
+    "nouveautes": [
+      "Les nouvelles versions du site s'affichent dès leur publication, sans attendre que l'ancienne copie expire."
+    ]
+  },
+  {
     "version": "1.2.2",
     "date": "2026-12-14",
     "nouveautes": [

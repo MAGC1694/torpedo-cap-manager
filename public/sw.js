@@ -1,7 +1,7 @@
 // Service worker de l'application installable.
 // Réseau d'abord : les alignements et contrats doivent toujours être les plus récents.
 // La copie en cache ne sert que hors ligne (dernière version vue), jamais à la place d'une réponse fraîche.
-const CACHE = "cap-manager-v1";
+const CACHE = "cap-manager-v2";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (ev) => {
@@ -12,8 +12,11 @@ self.addEventListener("activate", (ev) => {
 self.addEventListener("fetch", (ev) => {
   const req = ev.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  // Pages et données : on revalide auprès du serveur à chaque fois (GitHub Pages garde sinon une copie 10 minutes),
+  // pour qu'une nouvelle version soit visible dès qu'elle est publiée.
+  const frais = req.mode === "navigate" || /\.(html|json)$/.test(new URL(req.url).pathname) || new URL(req.url).pathname.endsWith("/");
   ev.respondWith(
-    fetch(req).then((rep) => {
+    fetch(frais ? new Request(req, { cache: "no-cache" }) : req).then((rep) => {
       if (rep.ok) { const copie = rep.clone(); caches.open(CACHE).then((c) => c.put(req, copie)); }
       return rep;
     }).catch(() => caches.match(req, { ignoreSearch: true }))
