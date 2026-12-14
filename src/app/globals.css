@@ -218,3 +218,92 @@ button.version:hover { color: var(--text); border-color: var(--accent); }
 .pager { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 10px; }
 .pager button { background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px; padding: 5px 11px; cursor: pointer; }
 .pager button:disabled { opacity: .4; cursor: default; }
+
+/* ===== Mobile (≤ 640 px) ===== */
+.m-short, .m-only { display: none; }
+td.sticky-col, th.sticky-col { position: sticky; left: 0; z-index: 1; background: var(--panel); }
+tr.group td { position: static; }
+@media (max-width: 640px) {
+  html, body { font-size: 13.5px; }
+  .wrap { padding: 12px 10px 32px; }
+  .m-full, .hm, .hm-inline { display: none !important; }
+  .m-short { display: inline; }
+  .m-only { display: inline; }
+  .m-first { color: var(--muted); font-weight: 400; }
+
+  /* Accueil : 2 équipes par ligne */
+  .home-head h1 { font-size: 22px; }
+  .home-head .muted { font-size: 12px; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .team-card { padding: 12px 8px 10px; gap: 6px; border-radius: 12px; }
+  .team-card .team-logo { width: 44px; height: 44px; }
+  .tc-name { font-size: 12.5px; min-height: 32px; }
+  .tc-stats { font-size: 11px; }
+
+  /* En-tête de l'équipe */
+  .nav-row { flex-wrap: nowrap; gap: 8px; margin-bottom: 10px; }
+  .back { padding: 7px 10px; font-size: 13px; white-space: nowrap; }
+  .switch { flex: 1; min-width: 0; }
+  .switch > span { display: none; }
+  .switch select { width: 100%; padding: 6px 8px; font-size: 13px; }
+  .top { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 10px; }
+  .th-main { gap: 10px; }
+  .th-main .team-logo { width: 48px; height: 48px; }
+  h1 { font-size: 19px; }
+  .h1-tag { font-size: 11px; margin-left: 6px; vertical-align: 2px; }
+  .th-main .muted.small { font-size: 11px; }
+  .modes { width: 100%; }
+  .modes button { flex: 1; padding: 7px; }
+  .tabs { margin: 0 0 10px; }
+  .tabs button { flex: 1; padding: 8px 4px; }
+
+  /* Bandeau Planner */
+  .planner-bar { padding: 8px 10px; gap: 6px; margin-bottom: 10px; font-size: 12.5px; }
+  .planner-actions { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; }
+  .planner-actions > * { flex: none; font-size: 12.5px; padding: 4px 8px; }
+
+  /* Indicateurs : 3 par ligne */
+  .kpis { grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .kpi { padding: 7px 8px; border-radius: 10px; }
+  .kpi-label { font-size: 10.5px; line-height: 1.2; }
+  .kpi-value, .small-kpi .kpi-value { font-size: 15px; }
+  .kpi-sub { display: none; }
+  .kpi-delta { font-size: 10.5px; }
+
+  .card { padding: 10px; border-radius: 12px; margin-bottom: 10px; }
+  h2 { font-size: 15px; }
+  .alert { padding: 6px 9px; }
+  .alert strong { font-size: 13px; }
+
+  /* Projection : bande défilante */
+  .proj { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; padding-bottom: 4px; }
+  .proj-col { flex: 0 0 31%; scroll-snap-align: start; padding: 8px 4px; }
+  .bar { height: 56px; width: 30px; }
+  .proj-space { font-size: 14px; }
+
+  /* Tableaux : colonne des noms figée, montants en M$ */
+  th, td { padding: 5px 5px; }
+  table.roster td.num { min-width: 48px; font-size: 12px; }
+  td.name { max-width: 128px; overflow: hidden; text-overflow: ellipsis; }
+  .tag { font-size: 9.5px; padding: 0 3px; margin-left: 3px; }
+  tr.group td { font-size: 11px; }
+  .legend { font-size: 11px; }
+  td.editing input { min-width: 58px; }
+  tr.editor-row td { padding: 8px; }
+  .ed-actions { margin-left: 0; flex-wrap: wrap; }
+
+  /* Formulaires */
+  .signing { gap: 6px; }
+  .signing strong { width: 100%; }
+  .w-name { width: 100%; }
+  .fa-filters input.w-name { width: 100%; }
+  .add-btn { padding: 3px 7px; }
+  footer { font-size: 11px; }
+}
+.h1-tag { white-space: nowrap; }
+@media (max-width: 640px) {
+  .proj-col .muted.small, .proj-col .tiny, .proj-col .unknown { font-size: 10.5px; }
+  .fa-table td.num { white-space: nowrap; }
+}
+tr.changed td.sticky-col { background: #1f2333; }
+tr.open td.sticky-col { background: #1f1c33; }

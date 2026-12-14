@@ -107,8 +107,8 @@ export default function FreeAgents({ existing, onAdd }: { existing: string[]; on
         <table className="fa-table">
           <thead>
             <tr>
-              <th className="left">Joueur</th><th>Pos</th><th>LNH</th><th>Âge</th><th>PJ</th><th>FPts</th><th>FP/G</th>
-              <th>% possédé</th><th>Salaire</th><th>Contrat</th><th />
+              <th className="left sticky-col">Joueur</th><th>Pos</th><th className="hm">LNH</th><th>Âge</th><th className="hm">PJ</th><th className="hm">FPts</th><th>FP/G</th>
+              <th className="hm">% possédé</th><th>Salaire</th><th>Contrat</th><th />
             </tr>
           </thead>
           <tbody>
@@ -117,12 +117,12 @@ export default function FreeAgents({ existing, onAdd }: { existing: string[]; on
               const isIn = existing.includes(pid) || added.includes(pid);
               return (
                 <tr key={f.id}>
-                  <td className="left name">{f.name}
+                  <td className="left name sticky-col">{f.name}
                     {f.minorsEligible && <span className="tag m" title="Admissible au minor spot">M</span>}
                     {f.rookie && <span className="tag rk" title="Recrue">R</span>}
                   </td>
-                  <td>{f.pos}</td><td>{f.nhlTeam || "—"}</td><td>{f.age || ""}</td><td>{f.gp}</td>
-                  <td className="num">{f.fpts}</td><td className="num">{f.fpg.toFixed(2)}</td><td>{f.rostered}%</td>
+                  <td>{f.pos}</td><td className="hm">{f.nhlTeam || "—"}</td><td>{f.age || ""}</td><td className="hm">{f.gp}</td>
+                  <td className="num hm">{f.fpts}</td><td className="num">{f.fpg.toFixed(2)}</td><td className="hm">{f.rostered}%</td>
                   <td className="num">{f.salary ? fmtM(f.salary) : "—"}</td>
                   <td>{f.contract
                     ? <>{f.contract.end.slice(2)} {f.contract.status && <span className={`tag ${f.contract.status.toLowerCase()}`}>{f.contract.status}</span>}</>
@@ -130,7 +130,7 @@ export default function FreeAgents({ existing, onAdd }: { existing: string[]; on
                   <td>
                     <button className="add-btn" disabled={isIn} title="Ajouter dans le Planner de l'équipe"
                       onClick={() => { onAdd(faToPlayer(f)); setAdded((a) => [...a, pid]); }}>
-                      {isIn ? "Ajouté ✓" : "+ Planner"}
+                      {isIn ? "✓" : "+"}<span className="hm-inline">{isIn ? " Ajouté" : " Planner"}</span>
                     </button>
                   </td>
                 </tr>

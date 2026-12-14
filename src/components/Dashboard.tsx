@@ -34,6 +34,8 @@ const ALL_LEAGUE = [
   ...TEAMS.flatMap((t) => PLAYERS_BY_TEAM[t.id].map((p) => ({ ...p, fromTeam: t.name, fromTeamId: t.id }))),
   ...freeAgents(FX, CONTRACTS, league).map((p) => ({ ...p, fromTeam: `Agent libre (${p.nhlTeam})`, fromTeamId: "FA" })),
 ];
+/** Montant : complet sur ordinateur, en M$ sur téléphone. */
+const Money = ({ v }: { v: number }) => <><span className="m-full">{money(v)}</span><span className="m-short">{short(v)}</span></>;
 const short = (n: number) => (n / 1e6).toLocaleString("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 interface PlannerState { mode: "real" | "planner"; teamId: string; scenarios: Scenario[]; activeId: string }
@@ -197,7 +199,8 @@ function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; g
         <div className="planner-bar">
           <div>
             <strong>Mode Planner</strong>
-            <span className="muted"> — les changements restent dans le scénario et ne touchent jamais l'alignement réel.</span>
+            <span className="muted hm-inline"> — les changements restent dans le scénario et ne touchent jamais l'alignement réel.</span>
+            <span className="muted m-only"> — sans effet sur le réel</span>
           </div>
           <div className="planner-actions">
             <select value={sc.id} onChange={(e) => setState((st) => ({ ...st, activeId: e.target.value }))}>
@@ -291,7 +294,7 @@ function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; g
           <table className="roster">
             <thead>
               <tr>
-                <th>#</th><th className="left">Nom</th><th className="left">Prénom</th><th>Pos</th><th>LNH</th><th>Âge</th>
+                <th className="hm">#</th><th className="left sticky-col">Nom</th><th className="left hm">Prénom</th><th className="hm">Pos</th><th className="hm">LNH</th><th className="hm">Âge</th>
                 {league.seasons.map((s) => <th key={s.id}>{s.id.slice(2)}</th>)}
                 <th />
               </tr>
@@ -316,19 +319,20 @@ function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; g
                     return (
                       <FragmentRow key={p.id}>
                         <tr className={`${changed ? "changed" : ""} ${openRow === p.id ? "open" : ""}`}>
-                          <td className="idx">{i + 1}</td>
-                          <td className="left name">
+                          <td className="idx hm">{i + 1}</td>
+                          <td className="left name sticky-col">
                             {rest.join(" ").toUpperCase() || first.toUpperCase()}
+                            {rest.length > 0 && <span className="m-only m-first"> {first[0]}.</span>}
                             {p.minorsEligible && <span className="tag m" title="Admissible au minor spot">M</span>}
                             {p.hypothetical && <span className="tag h">{p.joinsFrom ? `arrive en ${p.joinsFrom.slice(2)}` : "ajouté"}</span>}
                             {mv && mv.from !== league.currentSeason && (
                               <span className="tag mv" title="Mouvement prévu">→ {STATUS_LABEL[mv.status]} dès {mv.from.slice(2)}</span>
                             )}
                           </td>
-                          <td className="left first">{rest.length ? first.toUpperCase() : ""}</td>
-                          <td>{p.pos}</td>
-                          <td>{p.nhlTeam}</td>
-                          <td>{p.age || ""}</td>
+                          <td className="left first hm">{rest.length ? first.toUpperCase() : ""}</td>
+                          <td className="hm">{p.pos}</td>
+                          <td className="hm">{p.nhlTeam}</td>
+                          <td className="hm">{p.age || ""}</td>
                           {league.seasons.map((s, si) => {
                             const hit = capHitFor(p, s.id, league.seasons);
                             const st = projectedStatus(p, s.id, league.currentSeason);
@@ -358,7 +362,7 @@ function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; g
                               y?.predicted ? `pred ${y.predicted.toLowerCase()}` : "",
                               y?.edited ? "edited" : "",
                             ].join(" ");
-                            return <MoneyCell key={s.id} planner={planner} value={hit} cls={cls} label={money(hit)} onSave={edit}
+                            return <MoneyCell key={s.id} planner={planner} value={hit} cls={cls} label={<Money v={hit} />} onSave={edit}
                               title={`${counted ? "Compte" : "Ne compte pas"} dans le plafond · ${y?.source ?? ""}`} />;
                           })}
                           <td>
@@ -394,13 +398,13 @@ function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; g
                   })}
                   {rows.length > 0 && (
                     <tr className="subtotal">
-                      <td colSpan={6} className="left">{sec.counted ? `Sous-total ${sec.title.toLowerCase()}` : sec.key === "IR" ? "Hors plafond cette saison · recomptent à leur retour" : "Ne compte pas dans le plafond"}</td>
+                      <td colSpan={6} className="left sticky-col">{sec.counted ? `Sous-total ${sec.title.toLowerCase()}` : sec.key === "IR" ? "Hors plafond cette saison · recomptent à leur retour" : "Ne compte pas dans le plafond"}</td>
                       {league.seasons.map((s) => {
                         const sum = rows.reduce((acc, p) => {
                           const h = capHitFor(p, s.id, league.seasons);
                           return acc + (h ?? 0);
                         }, 0);
-                        return <td key={s.id} className={`num ${sec.counted ? "" : "not-counted"}`}>{sum ? money(sum) : ""}</td>;
+                        return <td key={s.id} className={`num ${sec.counted ? "" : "not-counted"}`}>{sum ? <Money v={sum} /> : ""}</td>;
                       })}
                       <td />
                     </tr>
@@ -410,18 +414,18 @@ function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; g
             })}
             <tfoot>
               <tr>
-                <td className="left" colSpan={6}>CAP</td>
-                {proj.map((s) => <td key={s.season.id} className="num">{money(s.season.cap)}</td>)}
+                <td className="left sticky-col" colSpan={6}>CAP</td>
+                {proj.map((s) => <td key={s.season.id} className="num"><Money v={s.season.cap} /></td>)}
                 <td />
               </tr>
               <tr>
-                <td className="left" colSpan={6}>CAP HIT</td>
-                {proj.map((s) => <td key={s.season.id} className="num">{money(s.total)}</td>)}
+                <td className="left sticky-col" colSpan={6}>CAP HIT</td>
+                {proj.map((s) => <td key={s.season.id} className="num"><Money v={s.total} /></td>)}
                 <td />
               </tr>
               <tr>
-                <td className="left" colSpan={6}>CAP SPACE</td>
-                {proj.map((s) => <td key={s.season.id} className={`num ${s.space < 0 ? "neg" : "pos"}`}>{money(s.space)}</td>)}
+                <td className="left sticky-col" colSpan={6}>CAP SPACE</td>
+                {proj.map((s) => <td key={s.season.id} className={`num ${s.space < 0 ? "neg" : "pos"}`}><Money v={s.space} /></td>)}
                 <td />
               </tr>
             </tfoot>
@@ -500,7 +504,7 @@ function FragmentRow({ children }: { children: React.ReactNode }) {
 
 /** Cellule de salaire : en mode Planner, un clic permet de la modifier. */
 function MoneyCell({ planner, value, cls, label, title, onSave }: {
-  planner: boolean; value: number | undefined; cls: string; label: string; title?: string; onSave: (v: number | null) => void;
+  planner: boolean; value: number | undefined; cls: string; label: React.ReactNode; title?: string; onSave: (v: number | null) => void;
 }) {
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState("");

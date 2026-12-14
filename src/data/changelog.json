@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.1.3",
+    "date": "2026-12-14",
+    "nouveautes": [
+      "Affichage adapté au téléphone : 2 équipes par ligne à l'accueil, indicateurs compacts, projection défilante.",
+      "Tableaux sur téléphone : colonne des noms figée, montants en M$, colonnes secondaires masquées.",
+      "Bandeau du Planner et filtres des agents libres réorganisés pour petit écran."
+    ]
+  },
+  {
     "version": "1.1.2",
     "date": "2026-12-14",
     "nouveautes": [
