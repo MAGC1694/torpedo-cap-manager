@@ -169,3 +169,14 @@ tr.editor-row td { background: #191431; border-bottom: 1px solid #5b4b9a; paddin
 .exp-demo { padding: 0 5px; border-radius: 4px; font-weight: 700; font-size: 11.5px; }
 .exp-demo.rfa { background: rgba(241, 180, 76, .2); color: #ffd98f; }
 .exp-demo.ufa { background: rgba(244, 106, 106, .22); color: #ffb3b3; }
+
+/* Version et nouveautés */
+.version-line { margin-top: 6px; }
+button.version { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 6px; padding: 1px 8px; cursor: pointer; font-size: 12px; }
+button.version:hover { color: var(--text); border-color: var(--accent); }
+.modal-bg { position: fixed; inset: 0; background: rgba(5, 9, 18, .7); display: grid; place-items: center; z-index: 50; padding: 20px; }
+.modal { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; width: min(560px, 100%); max-height: 80vh; overflow: auto; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; }
+.log-entry { border-top: 1px solid var(--line); padding: 8px 0; }
+.log-entry ul { margin: 4px 0 0; padding-left: 18px; }
+.log-entry li { margin: 2px 0; }

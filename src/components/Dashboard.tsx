@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import leagueJson from "@/data/league.json";
 import fantraxJson from "@/data/fantrax.json";
 import contractsJson from "@/data/contracts.json";
+import changelogJson from "@/data/changelog.json";
 import { buildPlayers, ContractEntry, FantraxData, freeAgents } from "@/lib/data";
 import {
   alerts, capHitFor, counts, fmtM, League, Player, Pos, projectedStatus, projection,
@@ -87,6 +88,7 @@ export default function Dashboard() {
 
   const players = useMemo<Player[]>(() => (planner ? applyScenario(BASE, sc, league) : BASE), [planner, sc, BASE]);
   const [openRow, setOpenRow] = useState<string | null>(null);
+  const [showLog, setShowLog] = useState(false);
 
   const proj = useMemo(() => projection(players, league), [players]);
   const baseProj = useMemo(() => projection(BASE, league), [BASE]);
@@ -428,7 +430,26 @@ export default function Dashboard() {
         Règles : plafond {fmtM(league.seasons[0].cap)}, plancher {fmtM(league.seasons[0].floor ?? 0)} · comptent : effectif (IR et minor spot exclus) ·
         effectif {league.rules.roster.minTotal} à {league.rules.roster.maxTotal} joueurs, {league.rules.roster.maxIR} IR, {league.rules.roster.maxMinors} minor spot ·
         mineures : ≤ 165 PJ (patineurs), ≤ 125 PJ (gardiens) · date limite des échanges : {(leagueJson as { tradeDeadline: string }).tradeDeadline}
+              <div className="version-line">
+          <button className="version" onClick={() => setShowLog(true)} title="Voir les nouveautés">v{changelogJson[0].version}</button>
+        </div>
       </footer>
+      {showLog && (
+        <div className="modal-bg" onClick={() => setShowLog(false)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <h2>Nouveautés</h2>
+              <button className="x" onClick={() => setShowLog(false)} title="Fermer">×</button>
+            </div>
+            {changelogJson.map((v) => (
+              <div key={v.version} className="log-entry">
+                <div className="log-v"><strong>v{v.version}</strong> <span className="muted small">{v.date}</span></div>
+                <ul>{v.nouveautes.map((n, i) => <li key={i}>{n}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </main>
   );
 }

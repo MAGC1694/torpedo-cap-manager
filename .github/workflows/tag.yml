@@ -1,0 +1,23 @@
+name: Tag de version
+
+on:
+  push:
+    branches: [main]
+    paths: ["VERSION"]
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Créer le tag vX.Y.Z
+        run: |
+          V="v$(tr -d '[:space:]' < VERSION)"
+          if git ls-remote --exit-code --tags origin "refs/tags/$V" >/dev/null; then
+            echo "$V existe déjà"
+          else
+            git tag "$V" && git push origin "$V"
+          fi

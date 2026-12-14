@@ -43,7 +43,12 @@ npm run dev
 
 Le déploiement sur GitHub Pages se fait automatiquement à chaque push sur `main`.
 
-## Feuille de route
+## Versions
+
+Version courante : voir `VERSION` (1.0.0 au 14 déc. 2026). Historique : [Changelog](https://claude.ai/artifact/RfU5B63s2cU6KbMof4pDFM) ·
+idées et priorités : [Roadmap](https://claude.ai/artifact/CEwBmmC79AArWQv9H1sWRL). Règles de travail : `CLAUDE.md`.
+
+## Feuille de route (résumé)
 
 1. Compléter les contrats via PuckPedia · ajouter les 11 autres équipes · suivi des PJ pour l'admissibilité aux mineures
 2. Module 2 — Analyseur d'échanges

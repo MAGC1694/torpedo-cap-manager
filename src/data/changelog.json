@@ -1,0 +1,60 @@
+[
+  {
+    "version": "1.0.0",
+    "date": "2026-12-14",
+    "nouveautes": [
+      "Première version officielle, avec numéro de version et historique des changements.",
+      "Planner : environ 1 060 agents libres proposés dans « Ajouter un joueur », contrat PuckPedia repris.",
+      "Contrats PuckPedia étendus à 1 505 joueurs (ligue et agents libres)."
+    ]
+  },
+  {
+    "version": "0.7.2",
+    "date": "2026-12-12",
+    "nouveautes": ["Mise à jour de sécurité de Next.js."]
+  },
+  {
+    "version": "0.7.1",
+    "date": "2026-12-11",
+    "nouveautes": ["Couleurs des échéances rétablies : RFA en jaune, UFA en rouge ; prédictions plus vives et en italique."]
+  },
+  {
+    "version": "0.7.0",
+    "date": "2026-12-11",
+    "nouveautes": [
+      "Planner : salaires modifiables case par case.",
+      "Prédictions de contrats RFA / UFA, une à une ou toutes les échéances d'un coup.",
+      "Mouvements effectif / IR / minor spot à partir d'une saison, ajout de joueurs de la ligue ou de nouveaux joueurs."
+    ]
+  },
+  {
+    "version": "0.6.0",
+    "date": "2026-12-11",
+    "nouveautes": ["Contrats pluriannuels PuckPedia pour les 445 joueurs de la ligue."]
+  },
+  {
+    "version": "0.5.0",
+    "date": "2026-12-11",
+    "nouveautes": ["Synchro Fantrax automatique chaque nuit pour les 12 équipes.", "Choix de l'équipe affichée ; ouverture toujours sur Torpédo."]
+  },
+  {
+    "version": "0.4.0",
+    "date": "2026-12-11",
+    "nouveautes": ["Modes Réel (Fantrax, lecture seule) et Planner (scénarios nommés)."]
+  },
+  {
+    "version": "0.3.0",
+    "date": "2026-12-11",
+    "nouveautes": ["Actif et réserve fusionnés en « Effectif » ; seules les limites de joueurs sont vérifiées."]
+  },
+  {
+    "version": "0.2.0",
+    "date": "2026-12-11",
+    "nouveautes": ["Alignement présenté comme l'Excel : attaquants, défenseurs, gardiens, IR, minor spot."]
+  },
+  {
+    "version": "0.1.0",
+    "date": "2026-12-11",
+    "nouveautes": ["MVP : masse salariale au dollar près comme Fantrax, projection sur 5 ans, alertes."]
+  }
+]

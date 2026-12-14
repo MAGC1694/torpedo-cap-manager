@@ -91,3 +91,11 @@ describe("limites de joueurs et alertes", () => {
     expect(rosterChecks(ps, league).find((c) => c.label === "IR")!.ok).toBe(false);
   });
 });
+
+import { readFileSync } from "node:fs";
+import changelog from "@/data/changelog.json";
+describe("version", () => {
+  it("le fichier VERSION correspond à la dernière entrée du changelog du site", () => {
+    expect(readFileSync("VERSION", "utf8").trim()).toBe(changelog[0].version);
+  });
+});
