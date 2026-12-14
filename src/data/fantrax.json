@@ -1,10 +1,12 @@
 {
- "syncedAt": "2026-12-14T17:39:43.535Z",
+ "syncedAt": "2026-12-14T20:03:18.103Z",
  "leagueId": "1g2v4isomo2ukdb9",
  "teams": [
   {
    "id": "dnowsyk8mo2ukdbg",
    "name": "Boston College Eagles",
+   "shortName": "BC",
+   "logo": "https://fantraximg.com/logos/zyr/tmLogo_zyrc9jcwmaadjz4i_256.webp",
    "players": [
     {
      "fantraxId": "05tv0",
@@ -314,7 +316,7 @@
      "fantraxStatusId": "9",
      "age": 24,
      "salary": 1075000,
-     "gp": 35,
+     "gp": 36,
      "minorsEligible": true,
      "rookie": false
     },
@@ -534,6 +536,8 @@
   {
    "id": "oydsnkenmo2ukdbg",
    "name": "Bulldogs de Liège",
+   "shortName": "LIE",
+   "logo": "https://fantraximg.com/logos/m2t/tmLogo_m2tuyhr1mo9d1l6h_256.webp",
    "players": [
     {
      "fantraxId": "05ylt",
@@ -544,7 +548,7 @@
      "fantraxStatusId": "1",
      "age": 21,
      "salary": 7500000,
-     "gp": 30,
+     "gp": 31,
      "minorsEligible": false,
      "rookie": false
     },
@@ -1063,6 +1067,8 @@
   {
    "id": "kjrjhw2bmo2ukdbh",
    "name": "Florida Everblades",
+   "shortName": "FLO",
+   "logo": "https://fantraximg.com/logos/9z9/tmLogo_9z9ni7mymwz5wtx5_256.webp",
    "players": [
     {
      "fantraxId": "05y3a",
@@ -1618,7 +1624,22 @@
   {
    "id": "jj05zkmumo2ukdbg",
    "name": "Frölunda Indians",
+   "shortName": "IND",
+   "logo": "https://fantraximg.com/logos/vgc/tmLogo_vgc8rztnmohhohbe_256.webp",
    "players": [
+    {
+     "fantraxId": "03ebr",
+     "name": "Michael Amadio",
+     "nhlTeam": "OTT",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 30,
+     "salary": 2600000,
+     "gp": 36,
+     "minorsEligible": false,
+     "rookie": false
+    },
     {
      "fantraxId": "039cg",
      "name": "Sam Bennett",
@@ -1629,19 +1650,6 @@
      "age": 30,
      "salary": 8000000,
      "gp": 33,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "04zp9",
-     "name": "Mavrik Bourque",
-     "nhlTeam": "NSH",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 24,
-     "salary": 5500000,
-     "gp": 28,
      "minorsEligible": false,
      "rookie": false
     },
@@ -1669,6 +1677,19 @@
      "salary": 12000000,
      "gp": 35,
      "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "064r2",
+     "name": "Ivan Demidov",
+     "nhlTeam": "MTL",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 21,
+     "salary": 940833,
+     "gp": 5,
+     "minorsEligible": true,
      "rookie": false
     },
     {
@@ -1732,7 +1753,7 @@
      "fantraxStatusId": "1",
      "age": 25,
      "salary": 3375000,
-     "gp": 32,
+     "gp": 33,
      "minorsEligible": false,
      "rookie": false
     },
@@ -1761,19 +1782,6 @@
      "gp": 36,
      "minorsEligible": true,
      "rookie": true
-    },
-    {
-     "fantraxId": "03uzr",
-     "name": "Matthew Tkachuk",
-     "nhlTeam": "FLA",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 29,
-     "salary": 9500000,
-     "gp": 33,
-     "minorsEligible": false,
-     "rookie": false
     },
     {
      "fantraxId": "05ubx",
@@ -1810,7 +1818,7 @@
      "fantraxStatusId": "1",
      "age": 24,
      "salary": 8350000,
-     "gp": 32,
+     "gp": 33,
      "minorsEligible": false,
      "rookie": false
     },
@@ -1837,6 +1845,19 @@
      "age": 37,
      "salary": 7575000,
      "gp": 26,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "04zp9",
+     "name": "Mavrik Bourque",
+     "nhlTeam": "NSH",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "2",
+     "age": 24,
+     "salary": 5500000,
+     "gp": 28,
      "minorsEligible": false,
      "rookie": false
     },
@@ -1906,19 +1927,6 @@
      "rookie": false
     },
     {
-     "fantraxId": "064r2",
-     "name": "Ivan Demidov",
-     "nhlTeam": "MTL",
-     "pos": "F",
-     "status": "IR",
-     "fantraxStatusId": "3",
-     "age": 21,
-     "salary": 940833,
-     "gp": 5,
-     "minorsEligible": true,
-     "rookie": false
-    },
-    {
      "fantraxId": "03d12",
      "name": "David Pastrnak",
      "nhlTeam": "BOS",
@@ -1928,6 +1936,19 @@
      "age": 30,
      "salary": 11250000,
      "gp": 27,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "03uzr",
+     "name": "Matthew Tkachuk",
+     "nhlTeam": "FLA",
+     "pos": "F",
+     "status": "IR",
+     "fantraxStatusId": "3",
+     "age": 29,
+     "salary": 9500000,
+     "gp": 33,
      "minorsEligible": false,
      "rookie": false
     },
@@ -2140,6 +2161,19 @@
      "rookie": false
     },
     {
+     "fantraxId": "03ar6",
+     "name": "Ville Husso",
+     "nhlTeam": "ANA",
+     "pos": "G",
+     "status": "ACTIVE",
+     "fantraxStatusId": "2",
+     "age": 31,
+     "salary": 2200000,
+     "gp": 13,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
      "fantraxId": "04f24",
      "name": "Jeremy Swayman",
      "nhlTeam": "BOS",
@@ -2153,13 +2187,15 @@
      "rookie": false
     }
    ],
-   "capUsed": 139075667,
+   "capUsed": 135316500,
    "cap": 145000000,
    "floor": 116000000
   },
   {
    "id": "r0sdf0npmo2ukdbh",
    "name": "Helsinki Jokerit",
+   "shortName": "HEL",
+   "logo": "https://fantraximg.com/logos/jsw/tmLogo_jswuq5q3mw9uulqe_256.webp",
    "players": [
     {
      "fantraxId": "03rmx",
@@ -2209,7 +2245,7 @@
      "fantraxStatusId": "1",
      "age": 24,
      "salary": 6950000,
-     "gp": 32,
+     "gp": 33,
      "minorsEligible": false,
      "rookie": false
     },
@@ -2391,7 +2427,7 @@
      "fantraxStatusId": "1",
      "age": 23,
      "salary": 3100000,
-     "gp": 31,
+     "gp": 32,
      "minorsEligible": false,
      "rookie": false
     },
@@ -2728,6 +2764,8 @@
   {
    "id": "3b31w9h1mo2ukdbh",
    "name": "Hershey Bears",
+   "shortName": "Hershey",
+   "logo": "https://fantraximg.com/logos/ess/tmLogo_esshmk62m758zm8o_256.webp",
    "players": [
     {
      "fantraxId": "06bao",
@@ -3283,6 +3321,8 @@
   {
    "id": "4ql3wvvumo2ukdbg",
    "name": "Mannheim Eagles",
+   "shortName": "MAN",
+   "logo": "https://fantraximg.com/logos/zxn/tmLogo_zxnj35rlmujtsvjk_256.webp",
    "players": [
     {
      "fantraxId": "02yjl",
@@ -3306,7 +3346,7 @@
      "fantraxStatusId": "1",
      "age": 38,
      "salary": 2000000,
-     "gp": 35,
+     "gp": 36,
      "minorsEligible": false,
      "rookie": false
     },
@@ -3423,7 +3463,7 @@
      "fantraxStatusId": "1",
      "age": 24,
      "salary": 8350000,
-     "gp": 35,
+     "gp": 36,
      "minorsEligible": false,
      "rookie": false
     },
@@ -3436,7 +3476,7 @@
      "fantraxStatusId": "1",
      "age": 29,
      "salary": 7142857,
-     "gp": 32,
+     "gp": 33,
      "minorsEligible": false,
      "rookie": false
     },
@@ -3838,6 +3878,8 @@
   {
    "id": "tnc9yk60mo2ukdbh",
    "name": "Olympiques de Gatineau",
+   "shortName": "RRLM",
+   "logo": "https://fantraximg.com/logos/ecv/tmLogo_ecve78ckmsxl2bu1_256.webp",
    "players": [
     {
      "fantraxId": "06h8h",
@@ -3861,7 +3903,7 @@
      "fantraxStatusId": "1",
      "age": 25,
      "salary": 7100000,
-     "gp": 35,
+     "gp": 36,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4004,7 +4046,7 @@
      "fantraxStatusId": "1",
      "age": 26,
      "salary": 11000000,
-     "gp": 29,
+     "gp": 30,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4419,6 +4461,8 @@
   {
    "id": "icq39t52mo2ukdbh",
    "name": "Saginaw Spirit",
+   "shortName": "Saginaw",
+   "logo": "https://fantraximg.com/logos/ap2/tmLogo_ap27wmomm756fcqv_256.webp",
    "players": [
     {
      "fantraxId": "02un7",
@@ -4520,7 +4564,7 @@
      "fantraxStatusId": "1",
      "age": 26,
      "salary": 7500000,
-     "gp": 35,
+     "gp": 36,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4611,7 +4655,7 @@
      "fantraxStatusId": "1",
      "age": 24,
      "salary": 8050000,
-     "gp": 27,
+     "gp": 28,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4935,6 +4979,8 @@
   {
    "id": "793u01jbmo2ukdbh",
    "name": "Shattuck St-Mary's",
+   "shortName": "SSM",
+   "logo": "https://fantraximg.com/logos/s1o/tmLogo_s1odg4rymxhemao6_256.webp",
    "players": [
     {
      "fantraxId": "04f2d",
@@ -4945,7 +4991,7 @@
      "fantraxStatusId": "1",
      "age": 28,
      "salary": 4975000,
-     "gp": 35,
+     "gp": 36,
      "minorsEligible": false,
      "rookie": false
     },
@@ -5023,7 +5069,7 @@
      "fantraxStatusId": "1",
      "age": 22,
      "salary": 886667,
-     "gp": 24,
+     "gp": 25,
      "minorsEligible": true,
      "rookie": false
     },
@@ -5529,6 +5575,8 @@
   {
    "id": "y0cd5t69mo2ukdbh",
    "name": "The Auckland Mako",
+   "shortName": "AUK",
+   "logo": "https://fantraximg.com/logos/93p/tmLogo_93pgwenymwzj04xr_256.webp",
    "players": [
     {
      "fantraxId": "04xec",
@@ -5617,7 +5665,7 @@
      "fantraxStatusId": "1",
      "age": 20,
      "salary": 942500,
-     "gp": 17,
+     "gp": 18,
      "minorsEligible": true,
      "rookie": true
     },
@@ -6097,6 +6145,8 @@
   {
    "id": "bl4ksvf3mo2ukdbg",
    "name": "Torpedo Nizhny Novgorod",
+   "shortName": "TNZ",
+   "logo": "https://fantraximg.com/logos/yrs/tmLogo_yrsw6jn4mxdq4eln_256.webp",
    "players": [
     {
      "fantraxId": "04lo0",
