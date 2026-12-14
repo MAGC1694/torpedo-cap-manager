@@ -16,7 +16,7 @@ self.addEventListener("fetch", (ev) => {
   // pour qu'une nouvelle version soit visible dès qu'elle est publiée.
   const frais = req.mode === "navigate" || /\.(html|json)$/.test(new URL(req.url).pathname) || new URL(req.url).pathname.endsWith("/");
   ev.respondWith(
-    fetch(frais ? new Request(req, { cache: "no-cache" }) : req).then((rep) => {
+    (frais ? fetch(req.url, { cache: "no-cache", credentials: "same-origin" }) : fetch(req)).then((rep) => {
       if (rep.ok) { const copie = rep.clone(); caches.open(CACHE).then((c) => c.put(req, copie)); }
       return rep;
     }).catch(() => caches.match(req, { ignoreSearch: true }))
