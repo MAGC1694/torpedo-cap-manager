@@ -15,20 +15,22 @@ import {
   presentIn, rosterChecks, Status, STATUS_LABEL,
 } from "@/lib/cap";
 import {
-  applyScenario, changeCount, emptyScenario, migrateScenario, parseMoney, predictAllExpiring, Scenario,
+  applyScenario, changeCount, decodePlan, withMove, emptyScenario, encodePlan, migrateScenario, parseMoney, predictAllExpiring, Scenario,
 } from "@/lib/scenario";
 
 const STATUSES: Status[] = ["ACTIVE", "IR", "MINORS"];
 const money = (n: number) => `${n < 0 ? "−" : ""}${Math.round(Math.abs(n)).toLocaleString("fr-CA")} $`;
 
-interface Section { key: string; title: string; filter: (p: Player) => boolean; counted: boolean; note?: string; max?: (l: League) => number }
-const inLineup = (p: Player) => p.status === "ACTIVE";
+interface Section {
+  key: string; title: string; target: Status; filter: (p: Player, st: Status) => boolean;
+  counted: boolean; note?: string; max?: (l: League) => number;
+}
 const SECTIONS: Section[] = [
-  { key: "F", title: "Attaquants", filter: (p) => p.pos === "F" && inLineup(p), counted: true },
-  { key: "D", title: "Défenseurs", filter: (p) => p.pos === "D" && inLineup(p), counted: true },
-  { key: "G", title: "Gardiens", filter: (p) => p.pos === "G" && inLineup(p), counted: true },
-  { key: "IR", title: "IR", filter: (p) => p.status === "IR", counted: false, note: "hors plafond tant qu'ils sont sur l'IR", max: (l) => l.rules.roster.maxIR },
-  { key: "MIN", title: "Minor spot", filter: (p) => p.status === "MINORS", counted: false, note: "hors plafond · ≤ 165 PJ (≤ 125 gardiens)", max: (l) => l.rules.roster.maxMinors },
+  { key: "F", title: "Attaquants", target: "ACTIVE", filter: (p, st) => p.pos === "F" && st === "ACTIVE", counted: true },
+  { key: "D", title: "Défenseurs", target: "ACTIVE", filter: (p, st) => p.pos === "D" && st === "ACTIVE", counted: true },
+  { key: "G", title: "Gardiens", target: "ACTIVE", filter: (p, st) => p.pos === "G" && st === "ACTIVE", counted: true },
+  { key: "IR", title: "IR", target: "IR", filter: (_p, st) => st === "IR", counted: false, note: "hors plafond tant qu'ils sont sur l'IR", max: (l) => l.rules.roster.maxIR },
+  { key: "MIN", title: "Minor spot", target: "MINORS", filter: (_p, st) => st === "MINORS", counted: false, note: "hors plafond · ≤ 165 PJ (≤ 125 gardiens)", max: (l) => l.rules.roster.maxMinors },
 ];
 const SEASONS = league.seasons.map((x) => x.id);
 const ALL_LEAGUE = [
@@ -76,8 +78,26 @@ export default function App() {
 function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; go: (r: Route) => void }) {
   const [state, setState] = useState<PlannerState>(INITIAL);
   const [loaded, setLoaded] = useState(false);
+  const [viewSeason, setViewSeason] = useState(league.currentSeason); // saison planifiée (Planner)
+  const [dragId, setDragId] = useState<string | null>(null);         // joueur saisi (glisser ou toucher)
+  const [dropKey, setDropKey] = useState<string | null>(null);
+  const [share, setShare] = useState<{ url: string; copied: boolean } | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
-  useEffect(() => { setState(loadState()); setLoaded(true); }, []);
+  useEffect(() => {
+    const st = loadState();
+    // Scénario reçu par lien (#/equipe/<id>?plan=…) : on l'ajoute (ou le met à jour) puis on nettoie l'adresse
+    const m = window.location.hash.match(/[?&]plan=([A-Za-z0-9_-]+)/);
+    if (!m) { setState(st); setLoaded(true); return; }
+    decodePlan(m[1], league.currentSeason).then((imp) => {
+      history.replaceState(null, "", window.location.pathname + window.location.search + window.location.hash.replace(/\?.*$/, ""));
+      if (!imp || imp.teamId !== teamId) { setState(st); setNotice("Ce lien de scénario est invalide."); setLoaded(true); return; }
+      const exists = st.scenarios.some((x) => x.id === imp.id);
+      setState({ ...st, mode: "planner", scenarios: exists ? st.scenarios.map((x) => (x.id === imp.id ? imp : x)) : [...st.scenarios, imp], activeId: imp.id });
+      setNotice(`Scénario « ${imp.name} » ${exists ? "mis à jour" : "ajouté"} depuis le lien.`);
+      setLoaded(true);
+    });
+  }, [teamId]);
   useEffect(() => {
     if (!loaded) return;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { /* stockage indisponible */ }
@@ -124,12 +144,67 @@ function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; g
   const isSigning = (id: string) => sc.signings.some((p) => p.id === id);
   const setMove = (id: string, status: Status, from: string) =>
     setSc((s) => {
-      const moves = { ...s.moves };
-      const orig = BASE.find((p) => p.id === id)?.status;
-      if (from === league.currentSeason && orig === status) delete moves[id]; else moves[id] = { status, from };
-      return { ...s, moves };
+      const orig = BASE.find((p) => p.id === id) ?? s.signings.find((p) => p.id === id);
+      return orig ? withMove(s, orig, status, from, league) : s;
     });
-  const clearMove = (id: string) => setSc((s) => { const moves = { ...s.moves }; delete moves[id]; return { ...s, moves }; });
+  const dropOn = (sec: Section) => {
+    if (!dragId) return;
+    const p = players.find((x) => x.id === dragId);
+    if (p && projectedStatus(p, viewSeason, league.currentSeason) !== sec.target) setMove(dragId, sec.target, viewSeason);
+    setDragId(null); setDropKey(null);
+  };
+  const [ghost, setGhost] = useState<{ x: number; y: number; name: string } | null>(null);
+  const startDrag = (e: React.PointerEvent, p: Player) => {
+    e.preventDefault();
+    const x0 = e.clientX, y0 = e.clientY;
+    let moved = false;
+    let lastY = y0;
+    // Défilement automatique quand on approche du haut ou du bas de l'écran
+    const timer = window.setInterval(() => {
+      if (!moved) return;
+      const edge = 70;
+      if (lastY < edge) window.scrollBy(0, -18);
+      else if (lastY > window.innerHeight - edge) window.scrollBy(0, 18);
+    }, 16);
+    const secAt = (x: number, y: number) =>
+      (document.elementFromPoint(x, y)?.closest("tbody[data-sec]") as HTMLElement | null)?.dataset.sec ?? null;
+    const onMove = (ev: PointerEvent) => {
+      lastY = ev.clientY;
+      if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 6) return;
+      if (!moved) { moved = true; setDragId(p.id); }
+      setGhost({ x: ev.clientX, y: ev.clientY, name: p.name });
+      setDropKey(secAt(ev.clientX, ev.clientY));
+    };
+    const onUp = (ev: PointerEvent) => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.clearInterval(timer);
+      setGhost(null);
+      if (!moved) { setDragId((d) => (d === p.id ? null : p.id)); return; } // simple toucher : mode « choisir la section »
+      const key = secAt(ev.clientX, ev.clientY);
+      const sec = SECTIONS.find((x) => x.key === key);
+      if (sec && projectedStatus(players.find((x) => x.id === p.id) ?? p, viewSeason, league.currentSeason) !== sec.target) {
+        setMove(p.id, sec.target, viewSeason);
+      }
+      setDragId(null); setDropKey(null);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+  };
+  const saveScenario = async () => {
+    const code = await encodePlan(sc);
+    setSc((x) => x); // s'assure que le scénario existe dans la liste
+    const url = `${window.location.origin}${window.location.pathname}#/equipe/${teamId}?plan=${code}`;
+    let copied = false;
+    try { await navigator.clipboard.writeText(url); copied = true; } catch { /* copie refusée : le lien reste affiché */ }
+    setShare({ url, copied });
+  };
+  const clearMove = (id: string, from?: string) => setSc((s) => {
+    const moves = { ...s.moves };
+    const left = from ? (moves[id] ?? []).filter((m) => m.from !== from) : [];
+    if (left.length) moves[id] = left; else delete moves[id];
+    return { ...s, moves };
+  });
   const setSalary = (id: string, season: string, v: number | null) =>
     setSc((s) => {
       const e = { ...(s.salaryEdits[id] ?? {}) };
@@ -158,7 +233,7 @@ function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; g
       : { ...s, released: [...s.released, id] });
   };
   const predictAll = () => setSc((s) => ({ ...s, extensions: predictAllExpiring(applyScenario(BASE, { ...s, extensions: {} }, league), s, league) }));
-  const playerChanged = (id: string) => !!(sc.moves[id] || sc.salaryEdits[id] || sc.extensions[id]) || isSigning(id);
+  const playerChanged = (id: string) => !!(sc.moves[id]?.length || sc.salaryEdits[id] || sc.extensions[id]) || isSigning(id);
   const cols = 7 + league.seasons.length;
 
   return (
@@ -209,6 +284,7 @@ function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; g
               {(teamScenarios.length ? teamScenarios : [sc]).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
             </select>
             <span className="muted small">{modified} changement{modified > 1 ? "s" : ""}</span>
+            <button className="save-btn" onClick={saveScenario} title="Lien pour retrouver ce scénario sur un autre appareil ou le partager">💾 Enregistrer</button>
             <button onClick={addScenario}>+ Nouveau</button>
             <button onClick={renameScenario}>Renommer</button>
             <button onClick={predictAll} title="Renouvelle chaque contrat à échéance au même salaire, jusqu'en 2030-31">Prédire les échéances</button>
@@ -217,6 +293,23 @@ function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; g
           </div>
         </div>
       )}
+
+      {planner && tab === "roster" && (
+        <div className="plan-season">
+          <span>Saison planifiée</span>
+          <div className="seg">
+            {league.seasons.map((x) => (
+              <button key={x.id} className={viewSeason === x.id ? "on" : ""} onClick={() => setViewSeason(x.id)}>{x.id.slice(2)}</button>
+            ))}
+          </div>
+          <span className="muted small">
+            {dragId
+              ? <>Touche la section où placer <b>{players.find((p) => p.id === dragId)?.name}</b> · <button className="link" onClick={() => setDragId(null)}>annuler</button></>
+              : <>Glisse un joueur (ou touche ⠿) vers Effectif, IR ou Minor spot : le mouvement s&apos;applique dès {viewSeason}.</>}
+          </span>
+        </div>
+      )}
+      {notice && <div className="notice" onClick={() => setNotice(null)}>{notice} <span className="muted">✕</span></div>}
 
       {tab === "fa" ? (
         <FreeAgents existing={players.map((p) => p.id)}
@@ -297,39 +390,48 @@ function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; g
             <thead>
               <tr>
                 <th className="hm">#</th><th className="left sticky-col">Nom</th><th className="left hm">Prénom</th><th className="hm">Pos</th><th className="hm">LNH</th><th className="hm">Âge</th>
-                {league.seasons.map((s) => <th key={s.id}>{s.id.slice(2)}</th>)}
+                {league.seasons.map((s) => <th key={s.id} className={planner && s.id === viewSeason ? "planned" : ""}>{s.id.slice(2)}</th>)}
                 <th />
               </tr>
             </thead>
             {SECTIONS.map((sec) => {
-              const rows = players.filter(sec.filter)
+              const stOf = (p: Player) => (planner ? projectedStatus(p, viewSeason, league.currentSeason) : p.status);
+              const rows = players.filter((p) => sec.filter(p, stOf(p)))
                 .sort((a, b) => (b.contract.years[0]?.capHit ?? 0) - (a.contract.years[0]?.capHit ?? 0));
               const max = sec.max?.(league);
               return (
-                <tbody key={sec.key} className={`sec sec-${sec.key}`}>
+                <tbody key={sec.key} data-sec={sec.key} className={`sec sec-${sec.key} ${dragId ? "dropzone" : ""} ${dropKey === sec.key ? "drop-over" : ""}`}>
                   <tr className="group">
                     <td colSpan={7 + league.seasons.length}>
                       {sec.title} <span className="count">{rows.length}{max ? ` / ${max}` : ""}</span>
                       {sec.note && <span className="sec-note">{sec.note}</span>}
+                      {planner && dragId && (
+                        <button className="drop-here" onClick={() => dropOn(sec)}>⤵ Placer ici{planner && viewSeason !== league.currentSeason ? ` dès ${viewSeason.slice(2)}` : ""}</button>
+                      )}
                     </td>
                   </tr>
                   {rows.length === 0 && <tr><td colSpan={7 + league.seasons.length} className="muted small">Aucun joueur</td></tr>}
                   {rows.map((p, i) => {
                     const changed = planner && playerChanged(p.id);
                     const [first, ...rest] = p.name.split(" ");
-                    const mv = planner ? sc.moves[p.id] : undefined;
+                    const mvs = planner ? (sc.moves[p.id] ?? []) : [];
                     return (
                       <FragmentRow key={p.id}>
-                        <tr className={`${changed ? "changed" : ""} ${openRow === p.id ? "open" : ""}`}>
+                        <tr className={`${changed ? "changed" : ""} ${openRow === p.id ? "open" : ""} ${dragId === p.id ? "picked" : ""}`}
+                          >
                           <td className="idx hm">{i + 1}</td>
                           <td className="left name sticky-col">
+                            {planner && (
+                              <button className={`grip ${dragId === p.id ? "on" : ""}`} title="Déplacer (glisser, ou toucher puis choisir la section)"
+                                onPointerDown={(e) => startDrag(e, p)}>⠿</button>
+                            )}
                             {rest.join(" ").toUpperCase() || first.toUpperCase()}
                             {rest.length > 0 && <span className="m-only m-first"> {first[0]}.</span>}
                             {p.minorsEligible && <span className="tag m" title="Admissible au minor spot">M</span>}
                             {p.hypothetical && <span className="tag h">{p.joinsFrom ? `arrive en ${p.joinsFrom.slice(2)}` : "ajouté"}</span>}
-                            {mv && mv.from !== league.currentSeason && (
-                              <span className="tag mv" title="Mouvement prévu">→ {STATUS_LABEL[mv.status]} dès {mv.from.slice(2)}</span>
-                            )}
+                            {mvs.filter((m) => m.from !== viewSeason && m.from > league.currentSeason).map((m) => (
+                              <span key={m.from} className="tag mv" title="Mouvement prévu">→ {STATUS_LABEL[m.status]} dès {m.from.slice(2)}</span>
+                            ))}
                           </td>
                           <td className="left first hm">{rest.length ? first.toUpperCase() : ""}</td>
                           <td className="hm">{p.pos}</td>
@@ -380,12 +482,13 @@ function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; g
                               <PlayerEditor
                                 player={p}
                                 base={BASE.find((b) => b.id === p.id) ?? p}
-                                move={sc.moves[p.id]}
+                                moves={sc.moves[p.id] ?? []}
+                                defaultFrom={viewSeason}
                                 extension={sc.extensions[p.id]}
                                 hasEdits={!!sc.salaryEdits[p.id]}
                                 isSigning={isSigning(p.id)}
                                 onMove={(st, from) => setMove(p.id, st, from)}
-                                onClearMove={() => clearMove(p.id)}
+                                onClearMove={(from) => clearMove(p.id, from)}
                                 onExtension={(e) => setExtension(p.id, e)}
                                 onClearEdits={() => setSc((s) => { const e = { ...s.salaryEdits }; delete e[p.id]; return { ...s, salaryEdits: e }; })}
                                 onRelease={() => release(p.id)}
@@ -465,6 +568,30 @@ function TeamView({ teamId, tab, go }: { teamId: string; tab: "roster" | "fa"; g
           <button className="version" onClick={() => setShowLog(true)} title="Voir les nouveautés">v{changelogJson[0].version}</button>
         </div>
       </footer>
+      {ghost && <div className="drag-ghost" style={{ left: ghost.x + 12, top: ghost.y + 12 }}>⠿ {ghost.name}</div>}
+      {share && (
+        <div className="modal-bg" onClick={() => setShare(null)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <h2>Scénario « {sc.name} » enregistré</h2>
+              <button className="x" onClick={() => setShare(null)} title="Fermer">×</button>
+            </div>
+            <p className="small">
+              {share.copied ? "Le lien est copié. " : ""}Ouvre ce lien sur ton téléphone ou ton ordinateur pour y retrouver le scénario,
+              ou envoie-le à un autre DG. Il contient le scénario tel qu&apos;il est maintenant : après d&apos;autres changements, enregistre de nouveau.
+            </p>
+            <input className="share-url" readOnly value={share.url} onFocus={(e) => e.target.select()} />
+            <div className="share-actions">
+              <button onClick={async () => { try { await navigator.clipboard.writeText(share.url); setShare({ ...share, copied: true }); } catch { /* refusé */ } }}>
+                {share.copied ? "Copié ✓" : "Copier le lien"}
+              </button>
+              {typeof navigator !== "undefined" && "share" in navigator && (
+                <button onClick={() => navigator.share({ title: `Scénario ${sc.name}`, url: share.url }).catch(() => {})}>Partager…</button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
       {showLog && (
         <div className="modal-bg" onClick={() => setShowLog(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
@@ -536,15 +663,15 @@ function MoneyCell({ planner, value, cls, label, title, onSave }: {
   );
 }
 
-function PlayerEditor({ player, base, move, extension, hasEdits, isSigning, onMove, onClearMove, onExtension, onClearEdits, onRelease, onReset, onClose }: {
-  player: Player; base: Player; move?: { status: Status; from: string }; extension?: { capHit: number; years: number };
+function PlayerEditor({ player, base, moves, defaultFrom, extension, hasEdits, isSigning, onMove, onClearMove, onExtension, onClearEdits, onRelease, onReset, onClose }: {
+  player: Player; base: Player; moves: { status: Status; from: string }[]; defaultFrom: string; extension?: { capHit: number; years: number };
   hasEdits: boolean; isSigning: boolean;
-  onMove: (s: Status, from: string) => void; onClearMove: () => void;
+  onMove: (s: Status, from: string) => void; onClearMove: (from: string) => void;
   onExtension: (e: { capHit: number; years: number } | null) => void; onClearEdits: () => void;
   onRelease: () => void; onReset: () => void; onClose: () => void;
 }) {
-  const [st, setSt] = useState<Status>(move?.status ?? (player.status === "ACTIVE" ? "MINORS" : "ACTIVE"));
-  const [from, setFrom] = useState(move?.from ?? league.currentSeason);
+  const [st, setSt] = useState<Status>(player.status === "ACTIVE" ? "MINORS" : "ACTIVE");
+  const [from, setFrom] = useState(defaultFrom);
   const lastHit = base.contract.years.find((y) => y.season === base.contract.endSeason)?.capHit ?? base.contract.years[0]?.capHit ?? 0;
   const [extSal, setExtSal] = useState(extension ? String(extension.capHit / 1e6).replace(".", ",") : lastHit ? String(lastHit / 1e6).replace(".", ",") : "");
   const [extYears, setExtYears] = useState(String(extension?.years ?? 3));
@@ -567,11 +694,11 @@ function PlayerEditor({ player, base, move, extension, hasEdits, isSigning, onMo
           </select>
           <button onClick={() => onMove(st, from)}>Appliquer</button>
         </div>
-        {move && (
-          <div className="ed-note">
-            Prévu : {STATUS_LABEL[move.status]} dès {move.from} <button className="link" onClick={onClearMove}>retirer</button>
+        {moves.map((m) => (
+          <div key={m.from} className="ed-note">
+            Prévu : {STATUS_LABEL[m.status]} dès {m.from} <button className="link" onClick={() => onClearMove(m.from)}>retirer</button>
           </div>
-        )}
+        ))}
       </div>
 
       {endsInWindow && (

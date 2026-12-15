@@ -26,7 +26,7 @@ export const initials = (name: string) => name.split(/\s+/).filter((w) => /^[A-Z
 // Navigation par l'adresse : #/ (accueil) · #/equipe/<id> · #/equipe/<id>/agents-libres
 export type Route = { view: "home" } | { view: "team"; teamId: string; tab: "roster" | "fa" };
 export function parseRoute(hash: string): Route {
-  const m = hash.match(/^#\/equipe\/([^/]+)(\/agents-libres)?/);
+  const m = hash.match(/^#\/equipe\/([^/?]+)(\/agents-libres)?/);
   if (m && TEAMS.some((t) => t.id === m[1])) return { view: "team", teamId: m[1], tab: m[2] ? "fa" : "roster" };
   return { view: "home" };
 }

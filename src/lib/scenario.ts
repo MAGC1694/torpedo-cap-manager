@@ -1,5 +1,6 @@
 // Scénarios du Planner : une liste de modifications appliquées par-dessus l'alignement réel.
 // L'alignement réel (Fantrax + PuckPedia) n'est jamais modifié.
+import { projectedStatus } from "./cap";
 import type { ContractYear, League, Player, Status } from "./cap";
 
 export interface Move { status: Status; from: string }          // nouveau statut à partir d'une saison
@@ -9,7 +10,7 @@ export interface Scenario {
   id: string;
   teamId: string;
   name: string;
-  moves: Record<string, Move>;
+  moves: Record<string, Move[]>;                                  // mouvements par joueur, triés par saison
   released: string[];
   salaryEdits: Record<string, Record<string, number>>;           // joueur → saison → cap hit
   extensions: Record<string, Extension>;
@@ -24,8 +25,9 @@ export const emptyScenario = (teamId: string, name: string): Scenario => ({
 /** Met à niveau un scénario enregistré par une version précédente de l'outil. */
 export function migrateScenario(raw: Record<string, unknown>, current: string): Scenario {
   const s = raw as Partial<Scenario> & { statuses?: Record<string, Status> };
-  const moves: Record<string, Move> = { ...(s.moves ?? {}) };
-  for (const [id, st] of Object.entries(s.statuses ?? {})) moves[id] = { status: st, from: current };
+  const moves: Record<string, Move[]> = {};
+  for (const [id, m] of Object.entries((s.moves ?? {}) as Record<string, Move | Move[]>)) moves[id] = Array.isArray(m) ? m : [m];
+  for (const [id, st] of Object.entries(s.statuses ?? {})) moves[id] = [{ status: st, from: current }];
   return {
     id: s.id ?? `s${Date.now()}`, teamId: s.teamId ?? "", name: s.name ?? "Scénario",
     moves, released: s.released ?? [], salaryEdits: s.salaryEdits ?? {},
@@ -34,7 +36,7 @@ export function migrateScenario(raw: Record<string, unknown>, current: string): 
 }
 
 export const changeCount = (s: Scenario) =>
-  Object.keys(s.moves).length + s.released.length + s.signings.length
+  Object.values(s.moves).reduce((a, m) => a + m.length, 0) + s.released.length + s.signings.length
   + Object.values(s.salaryEdits).reduce((a, e) => a + Object.keys(e).length, 0)
   + Object.keys(s.extensions).length;
 
@@ -75,12 +77,14 @@ export function applyToPlayer(base: Player, sc: Scenario, league: League): Playe
   p.contract.years.sort((a, b) => a.season.localeCompare(b.season));
 
   // 3. Mouvement (effectif / IR / minor spot) à partir d'une saison
-  const mv = sc.moves[p.id];
-  if (mv) {
+  const mvs = [...(sc.moves[p.id] ?? [])].sort((a, b) => a.from.localeCompare(b.from));
+  if (mvs.length) {
     const by: Partial<Record<string, Status>> = { ...(p.statusBySeason ?? {}) };
-    for (const s of league.seasons) if (s.id >= mv.from) by[s.id] = mv.status;
+    for (const mv of mvs) {
+      for (const s of league.seasons) if (s.id >= mv.from) by[s.id] = mv.status;
+      if (mv.from <= cur) p.status = mv.status;
+    }
     p.statusBySeason = by;
-    if (mv.from <= cur) p.status = mv.status;
   }
   return p;
 }
@@ -113,4 +117,44 @@ export function parseMoney(input: string): number | null {
   const v = Number(t);
   if (!Number.isFinite(v) || v < 0) return null;
   return Math.round(v < 1000 ? v * 1e6 : v);
+}
+
+// ----- Enregistrement / partage par lien -----
+// Le scénario est compressé et mis dans l'adresse (#/equipe/<id>?plan=…) : aucun serveur, rien n'est stocké ailleurs.
+const b64url = (bytes: Uint8Array) => {
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+};
+const fromB64url = (s: string) => {
+  const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+};
+
+export async function encodePlan(sc: Scenario): Promise<string> {
+  const json = new TextEncoder().encode(JSON.stringify({ v: 1, sc }));
+  const stream = new Blob([json]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+  return b64url(new Uint8Array(await new Response(stream).arrayBuffer()));
+}
+
+export async function decodePlan(data: string, current: string): Promise<Scenario | null> {
+  try {
+    const stream = new Blob([fromB64url(data)]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    const obj = JSON.parse(await new Response(stream).text()) as { v: number; sc: Record<string, unknown> };
+    if (obj?.v !== 1 || !obj.sc) return null;
+    return migrateScenario(obj.sc, current);
+  } catch {
+    return null;
+  }
+}
+
+/** Ajoute un mouvement « statut X à partir de la saison S ». Le retire s'il ne change rien par rapport aux mouvements précédents. */
+export function withMove(sc: Scenario, base: Player, status: Status, from: string, league: League): Scenario {
+  const others = (sc.moves[base.id] ?? []).filter((m) => m.from !== from);
+  const before = applyToPlayer(base, { ...sc, moves: { ...sc.moves, [base.id]: others.filter((m) => m.from < from) } }, league);
+  const prevStatus = projectedStatus(before, from, league.currentSeason);
+  const list = prevStatus === status ? others : [...others, { status, from }].sort((a, b) => a.from.localeCompare(b.from));
+  const moves = { ...sc.moves };
+  if (list.length) moves[base.id] = list; else delete moves[base.id];
+  return { ...sc, moves };
 }

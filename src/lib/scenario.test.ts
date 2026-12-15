@@ -42,7 +42,7 @@ describe("Planner", () => {
 
   it("monter un espoir du minor spot à partir de 27-28 seulement", () => {
     const s = sc();
-    s.moves[id("Carter Bear")] = { status: "ACTIVE", from: "2027-28" };
+    s.moves[id("Carter Bear")] = [{ status: "ACTIVE", from: "2027-28" }];
     const ps = applyScenario(base, s, league);
     const bear = ps.find((p) => p.name === "Carter Bear")!;
     expect(bear.status).toBe("MINORS");
@@ -52,7 +52,7 @@ describe("Planner", () => {
 
   it("sortir Bedard de l'IR maintenant : +15 M$ et effectif 28", () => {
     const s = sc();
-    s.moves[id("Connor Bedard")] = { status: "ACTIVE", from: "2026-27" };
+    s.moves[id("Connor Bedard")] = [{ status: "ACTIVE", from: "2026-27" }];
     const ps = applyScenario(base, s, league);
     expect(seasonSummary(ps, league, "2026-27").total - seasonSummary(base, league, "2026-27").total).toBe(15_000_000);
     expect(rosterChecks(ps, league).find((c) => c.label === "Effectif")!.ok).toBe(false);
@@ -68,7 +68,7 @@ describe("Planner", () => {
 
   it("migre les anciens scénarios", () => {
     const m = migrateScenario({ id: "x", teamId: "t", name: "Ancien", statuses: { a: "IR" }, released: [], signings: [] }, "2026-27");
-    expect(m.moves.a).toEqual({ status: "IR", from: "2026-27" });
+    expect(m.moves.a).toEqual([{ status: "IR", from: "2026-27" }]);
   });
 
   it("lit les salaires saisis", () => {
@@ -88,5 +88,52 @@ describe("navigation", () => {
     expect(parseRoute(`#/equipe/${id}/agents-libres`)).toEqual({ view: "team", teamId: id, tab: "fa" });
     expect(parseRoute("#/equipe/inconnue")).toEqual({ view: "home" });
     expect(routeHash({ view: "team", teamId: id, tab: "fa" })).toBe(`#/equipe/${id}/agents-libres`);
+  });
+});
+
+import { decodePlan, encodePlan } from "./scenario";
+describe("lien de partage", () => {
+  it("encode puis décode un scénario sans perte", async () => {
+    const s = sc();
+    s.name = "Échange Meier";
+    s.moves[id("Bowen Byram")] = [{ status: "ACTIVE", from: "2027-28" }];
+    s.extensions[id("Devon Levi")] = { capHit: 2_500_000, years: 2 };
+    s.salaryEdits[id("Timo Meier")] = { "2027-28": 7_000_000 };
+    const code = await encodePlan(s);
+    expect(code).toMatch(/^[A-Za-z0-9_-]+$/);
+    const back = await decodePlan(code, league.currentSeason);
+    expect(back).toEqual(s);
+  });
+  it("refuse un lien abîmé", async () => {
+    expect(await decodePlan("pas-un-plan", league.currentSeason)).toBeNull();
+  });
+  it("l'adresse avec ?plan= garde la bonne équipe", () => {
+    const team = TEAMS[0].id;
+    expect(parseRoute(`#/equipe/${team}?plan=abc`)).toEqual({ view: "team", teamId: team, tab: "roster" });
+  });
+});
+
+import { withMove } from "./scenario";
+describe("glisser-déposer", () => {
+  const meier = () => base.find((p) => p.name === "Timo Meier")!;
+  it("IR maintenant puis retour en 27-28 : deux mouvements conservés", () => {
+    let s = sc();
+    s = withMove(s, meier(), "IR", "2026-27", league);
+    s = withMove(s, meier(), "ACTIVE", "2027-28", league);
+    const m = applyScenario(base, s, league).find((p) => p.name === "Timo Meier")!;
+    expect(projectedStatus(m, "2026-27", league.currentSeason)).toBe("IR");
+    expect(projectedStatus(m, "2027-28", league.currentSeason)).toBe("ACTIVE");
+    expect(s.moves[meier().id]).toHaveLength(2);
+  });
+  it("remettre un joueur là où il était annule le mouvement", () => {
+    let s = sc();
+    s = withMove(s, meier(), "IR", "2026-27", league);
+    s = withMove(s, meier(), "ACTIVE", "2026-27", league);
+    expect(s.moves[meier().id]).toBeUndefined();
+  });
+  it("Byram (IR) placé dans l'effectif dès maintenant", () => {
+    const byram = base.find((p) => p.name === "Bowen Byram")!;
+    const s = withMove(sc(), byram, "ACTIVE", "2026-27", league);
+    expect(applyScenario(base, s, league).find((p) => p.id === byram.id)!.status).toBe("ACTIVE");
   });
 });

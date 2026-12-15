@@ -13,7 +13,8 @@ Site : https://magc1694.github.io/torpedo-cap-manager/
 - Mode Planner (scénarios nommés, gardés dans le navigateur, sans effet sur le réel) :
   - modifier n'importe quel salaire, saison par saison (clic sur le montant)
   - prédire le prochain contrat des RFA / UFA (affiché en jaune / rouge), ou toutes les échéances d'un coup
-  - monter / descendre du minor spot, sortir de l'IR ou y placer un joueur, à partir de la saison voulue
+  - glisser-déposer les joueurs entre Effectif, IR et Minor spot (poignée ⠿), pour la « saison planifiée » choisie
+  - enregistrer un scénario sous forme de lien (autre appareil, partage) : rien n'est stocké sur un serveur
   - libérer un joueur, ajouter un joueur de la ligue (contrat repris) ou un nouveau joueur (salaire, durée, saison d'arrivée)
 
 ## Règles de la ligue (`src/data/league.json`)

@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.3.0",
+    "date": "2026-12-15",
+    "nouveautes": [
+      "Planner : glisse un joueur (poignée ⠿) vers Effectif, IR ou Minor spot ; sur téléphone, touche ⠿ puis « Placer ici ».",
+      "« Saison planifiée » : choisis 26-27 à 30-31, l'alignement de cette saison s'affiche et les mouvements s'appliquent à partir d'elle.",
+      "Plusieurs mouvements par joueur (ex. IR maintenant, retour en 27-28).",
+      "Bouton « Enregistrer » : lien du scénario à ouvrir sur un autre appareil ou à partager."
+    ]
+  },
+  {
     "version": "1.2.3",
     "date": "2026-12-14",
     "nouveautes": [
