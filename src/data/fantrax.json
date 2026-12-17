@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-16T09:10:03.884Z",
+ "syncedAt": "2026-12-17T09:02:33.620Z",
  "leagueId": "1g2v4isomo2ukdb9",
  "teams": [
   {
@@ -87,29 +87,16 @@
      "rookie": false
     },
     {
-     "fantraxId": "02b70",
-     "name": "Nikita Kucherov",
-     "nhlTeam": "TBL",
+     "fantraxId": "05xcm",
+     "name": "Jonathan Lekkerimaki",
+     "nhlTeam": "VAN",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "1",
-     "age": 33,
-     "salary": 9500000,
-     "gp": 26,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "03rfx",
-     "name": "Tommy Novak",
-     "nhlTeam": "PIT",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 29,
-     "salary": 3500000,
-     "gp": 34,
-     "minorsEligible": false,
+     "age": 22,
+     "salary": 918333,
+     "gp": 37,
+     "minorsEligible": true,
      "rookie": false
     },
     {
@@ -122,6 +109,19 @@
      "age": 30,
      "salary": 11500000,
      "gp": 35,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "03ee4",
+     "name": "Victor Olofsson",
+     "nhlTeam": "VGK",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 31,
+     "salary": 1638330,
+     "gp": 21,
      "minorsEligible": false,
      "rookie": false
     },
@@ -147,7 +147,7 @@
      "fantraxStatusId": "1",
      "age": 34,
      "salary": 9500000,
-     "gp": 30,
+     "gp": 31,
      "minorsEligible": false,
      "rookie": false
     },
@@ -199,7 +199,7 @@
      "fantraxStatusId": "1",
      "age": 29,
      "salary": 7250000,
-     "gp": 36,
+     "gp": 37,
      "minorsEligible": false,
      "rookie": false
     },
@@ -212,7 +212,7 @@
      "fantraxStatusId": "1",
      "age": 22,
      "salary": 865000,
-     "gp": 35,
+     "gp": 36,
      "minorsEligible": true,
      "rookie": false
     },
@@ -225,7 +225,7 @@
      "fantraxStatusId": "1",
      "age": 35,
      "salary": 6500000,
-     "gp": 37,
+     "gp": 38,
      "minorsEligible": false,
      "rookie": false
     },
@@ -238,33 +238,33 @@
      "fantraxStatusId": "1",
      "age": 31,
      "salary": 7425000,
-     "gp": 34,
+     "gp": 35,
      "minorsEligible": false,
      "rookie": false
     },
     {
-     "fantraxId": "05xcm",
-     "name": "Jonathan Lekkerimaki",
-     "nhlTeam": "VAN",
+     "fantraxId": "02b70",
+     "name": "Nikita Kucherov",
+     "nhlTeam": "TBL",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 22,
-     "salary": 918333,
-     "gp": 36,
-     "minorsEligible": true,
+     "age": 33,
+     "salary": 9500000,
+     "gp": 26,
+     "minorsEligible": false,
      "rookie": false
     },
     {
-     "fantraxId": "03ee4",
-     "name": "Victor Olofsson",
-     "nhlTeam": "VGK",
+     "fantraxId": "03rfx",
+     "name": "Tommy Novak",
+     "nhlTeam": "PIT",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 31,
-     "salary": 1638330,
-     "gp": 21,
+     "age": 29,
+     "salary": 3500000,
+     "gp": 34,
      "minorsEligible": false,
      "rookie": false
     },
@@ -438,6 +438,19 @@
      "rookie": true
     },
     {
+     "fantraxId": "02npn",
+     "name": "Joonas Korpisalo",
+     "nhlTeam": "NYR",
+     "pos": "G",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 32,
+     "salary": 4000000,
+     "gp": 10,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
      "fantraxId": "03yxp",
      "name": "Stuart Skinner",
      "nhlTeam": "WPG",
@@ -456,23 +469,10 @@
      "nhlTeam": "TOR",
      "pos": "G",
      "status": "ACTIVE",
-     "fantraxStatusId": "1",
+     "fantraxStatusId": "2",
      "age": 32,
      "salary": 3750000,
      "gp": 17,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "02npn",
-     "name": "Joonas Korpisalo",
-     "nhlTeam": "NYR",
-     "pos": "G",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 32,
-     "salary": 4000000,
-     "gp": 10,
      "minorsEligible": false,
      "rookie": false
     },
@@ -548,7 +548,7 @@
      "fantraxStatusId": "1",
      "age": 29,
      "salary": 9150000,
-     "gp": 15,
+     "gp": 16,
      "minorsEligible": false,
      "rookie": false
     },
@@ -561,7 +561,7 @@
      "fantraxStatusId": "1",
      "age": 20,
      "salary": 975000,
-     "gp": 35,
+     "gp": 36,
      "minorsEligible": false,
      "rookie": false
     },
@@ -574,7 +574,20 @@
      "fantraxStatusId": "1",
      "age": 30,
      "salary": 13500000,
-     "gp": 34,
+     "gp": 35,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "05gdo",
+     "name": "Luke Evangelista",
+     "nhlTeam": "NJD",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 24,
+     "salary": 3000000,
+     "gp": 31,
      "minorsEligible": false,
      "rookie": false
     },
@@ -587,19 +600,6 @@
      "fantraxStatusId": "1",
      "age": 27,
      "salary": 7250000,
-     "gp": 34,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "04amg",
-     "name": "Alexis Lafreniere",
-     "nhlTeam": "NYR",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 25,
-     "salary": 7450000,
      "gp": 34,
      "minorsEligible": false,
      "rookie": false
@@ -626,7 +626,7 @@
      "fantraxStatusId": "1",
      "age": 22,
      "salary": 950000,
-     "gp": 33,
+     "gp": 34,
      "minorsEligible": false,
      "rookie": false
     },
@@ -639,7 +639,7 @@
      "fantraxStatusId": "1",
      "age": 33,
      "salary": 8000000,
-     "gp": 34,
+     "gp": 35,
      "minorsEligible": false,
      "rookie": false
     },
@@ -704,7 +704,7 @@
      "fantraxStatusId": "1",
      "age": 21,
      "salary": 920000,
-     "gp": 19,
+     "gp": 20,
      "minorsEligible": true,
      "rookie": true
     },
@@ -730,7 +730,7 @@
      "fantraxStatusId": "1",
      "age": 25,
      "salary": 9000000,
-     "gp": 35,
+     "gp": 36,
      "minorsEligible": false,
      "rookie": false
     },
@@ -787,19 +787,6 @@
      "rookie": false
     },
     {
-     "fantraxId": "05gdo",
-     "name": "Luke Evangelista",
-     "nhlTeam": "NJD",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 24,
-     "salary": 3000000,
-     "gp": 31,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
      "fantraxId": "06jhd",
      "name": "Anton Frondell",
      "nhlTeam": "CHI",
@@ -811,6 +798,19 @@
      "gp": 33,
      "minorsEligible": true,
      "rookie": true
+    },
+    {
+     "fantraxId": "04amg",
+     "name": "Alexis Lafreniere",
+     "nhlTeam": "NYR",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "2",
+     "age": 25,
+     "salary": 7450000,
+     "gp": 35,
+     "minorsEligible": false,
+     "rookie": false
     },
     {
      "fantraxId": "03duf",
@@ -951,7 +951,7 @@
      "fantraxStatusId": "9",
      "age": 20,
      "salary": 953750,
-     "gp": 33,
+     "gp": 34,
      "minorsEligible": true,
      "rookie": false
     },
@@ -995,25 +995,12 @@
      "rookie": false
     },
     {
-     "fantraxId": "0322w",
-     "name": "Ilya Sorokin",
-     "nhlTeam": "NYI",
-     "pos": "G",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 31,
-     "salary": 8250000,
-     "gp": 23,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
      "fantraxId": "04yi4",
      "name": "Pyotr Kochetkov",
      "nhlTeam": "CAR",
      "pos": "G",
      "status": "ACTIVE",
-     "fantraxStatusId": "2",
+     "fantraxStatusId": "1",
      "age": 27,
      "salary": 2000000,
      "gp": 20,
@@ -1030,6 +1017,19 @@
      "age": 31,
      "salary": 7740000,
      "gp": 26,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "0322w",
+     "name": "Ilya Sorokin",
+     "nhlTeam": "NYI",
+     "pos": "G",
+     "status": "ACTIVE",
+     "fantraxStatusId": "2",
+     "age": 31,
+     "salary": 8250000,
+     "gp": 24,
      "minorsEligible": false,
      "rookie": false
     },
@@ -1071,6 +1071,19 @@
    "logo": "https://fantraximg.com/logos/9z9/tmLogo_9z9ni7mymwz5wtx5_256.webp",
    "players": [
     {
+     "fantraxId": "00qs7",
+     "name": "Jamie Benn",
+     "nhlTeam": "DAL",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 37,
+     "salary": 850000,
+     "gp": 32,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
      "fantraxId": "05y3a",
      "name": "Leo Carlsson",
      "nhlTeam": "ANA",
@@ -1079,7 +1092,7 @@
      "fantraxStatusId": "1",
      "age": 21,
      "salary": 18000000,
-     "gp": 30,
+     "gp": 31,
      "minorsEligible": false,
      "rookie": false
     },
@@ -1110,19 +1123,6 @@
      "rookie": false
     },
     {
-     "fantraxId": "051u2",
-     "name": "Matias Maccelli",
-     "nhlTeam": "NYI",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 26,
-     "salary": 2250000,
-     "gp": 24,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
      "fantraxId": "03jvu",
      "name": "Mitch Marner",
      "nhlTeam": "VGK",
@@ -1131,7 +1131,7 @@
      "fantraxStatusId": "1",
      "age": 29,
      "salary": 12000000,
-     "gp": 32,
+     "gp": 33,
      "minorsEligible": false,
      "rookie": false
     },
@@ -1196,7 +1196,7 @@
      "fantraxStatusId": "1",
      "age": 20,
      "salary": 953750,
-     "gp": 31,
+     "gp": 32,
      "minorsEligible": true,
      "rookie": false
     },
@@ -1248,7 +1248,7 @@
      "fantraxStatusId": "1",
      "age": 28,
      "salary": 9500000,
-     "gp": 33,
+     "gp": 34,
      "minorsEligible": false,
      "rookie": false
     },
@@ -1305,15 +1305,15 @@
      "rookie": false
     },
     {
-     "fantraxId": "00qs7",
-     "name": "Jamie Benn",
-     "nhlTeam": "DAL",
+     "fantraxId": "051u2",
+     "name": "Matias Maccelli",
+     "nhlTeam": "NYI",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 37,
-     "salary": 850000,
-     "gp": 32,
+     "age": 26,
+     "salary": 2250000,
+     "gp": 25,
      "minorsEligible": false,
      "rookie": false
     },
@@ -1539,17 +1539,17 @@
      "rookie": false
     },
     {
-     "fantraxId": "068yz",
-     "name": "Jacob Fowler",
-     "nhlTeam": "MTL",
+     "fantraxId": "02o7s",
+     "name": "Connor Hellebuyck",
+     "nhlTeam": "NJD",
      "pos": "G",
      "status": "ACTIVE",
      "fantraxStatusId": "1",
-     "age": 22,
-     "salary": 945833,
-     "gp": 21,
-     "minorsEligible": true,
-     "rookie": true
+     "age": 33,
+     "salary": 8500000,
+     "gp": 18,
+     "minorsEligible": false,
+     "rookie": false
     },
     {
      "fantraxId": "03rih",
@@ -1578,17 +1578,17 @@
      "rookie": false
     },
     {
-     "fantraxId": "02o7s",
-     "name": "Connor Hellebuyck",
-     "nhlTeam": "NJD",
+     "fantraxId": "068yz",
+     "name": "Jacob Fowler",
+     "nhlTeam": "MTL",
      "pos": "G",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 33,
-     "salary": 8500000,
-     "gp": 18,
-     "minorsEligible": false,
-     "rookie": false
+     "age": 22,
+     "salary": 945833,
+     "gp": 21,
+     "minorsEligible": true,
+     "rookie": true
     },
     {
      "fantraxId": "0457i",
@@ -1667,6 +1667,19 @@
      "rookie": false
     },
     {
+     "fantraxId": "03rfl",
+     "name": "Anthony Cirelli",
+     "nhlTeam": "TBL",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 29,
+     "salary": 6250000,
+     "gp": 25,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
      "fantraxId": "03kra",
      "name": "Kyle Connor",
      "nhlTeam": "WPG",
@@ -1706,19 +1719,6 @@
      "rookie": false
     },
     {
-     "fantraxId": "05x9t",
-     "name": "Tye Kartye",
-     "nhlTeam": "NYR",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 25,
-     "salary": 1250000,
-     "gp": 34,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
      "fantraxId": "05gd8",
      "name": "Mason McTavish",
      "nhlTeam": "STL",
@@ -1753,7 +1753,7 @@
      "fantraxStatusId": "1",
      "age": 28,
      "salary": 11600000,
-     "gp": 26,
+     "gp": 27,
      "minorsEligible": false,
      "rookie": false
     },
@@ -1779,9 +1779,22 @@
      "fantraxStatusId": "1",
      "age": 19,
      "salary": 1075000,
-     "gp": 37,
+     "gp": 38,
      "minorsEligible": true,
      "rookie": true
+    },
+    {
+     "fantraxId": "05ubx",
+     "name": "Ryker Evans",
+     "nhlTeam": "SEA",
+     "pos": "D",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 25,
+     "salary": 2050000,
+     "gp": 32,
+     "minorsEligible": false,
+     "rookie": false
     },
     {
      "fantraxId": "01fx3",
@@ -1831,7 +1844,7 @@
      "fantraxStatusId": "1",
      "age": 20,
      "salary": 941667,
-     "gp": 13,
+     "gp": 14,
      "minorsEligible": true,
      "rookie": true
     },
@@ -1862,15 +1875,15 @@
      "rookie": false
     },
     {
-     "fantraxId": "03rfl",
-     "name": "Anthony Cirelli",
-     "nhlTeam": "TBL",
+     "fantraxId": "05x9t",
+     "name": "Tye Kartye",
+     "nhlTeam": "NYR",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 29,
-     "salary": 6250000,
-     "gp": 25,
+     "age": 25,
+     "salary": 1250000,
+     "gp": 35,
      "minorsEligible": false,
      "rookie": false
     },
@@ -1884,19 +1897,6 @@
      "age": 25,
      "salary": 3375000,
      "gp": 34,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "05ubx",
-     "name": "Ryker Evans",
-     "nhlTeam": "SEA",
-     "pos": "D",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 25,
-     "salary": 2050000,
-     "gp": 32,
      "minorsEligible": false,
      "rookie": false
     },
@@ -2135,19 +2135,6 @@
      "rookie": true
     },
     {
-     "fantraxId": "03ar6",
-     "name": "Ville Husso",
-     "nhlTeam": "ANA",
-     "pos": "G",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 31,
-     "salary": 2200000,
-     "gp": 13,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
      "fantraxId": "04f24",
      "name": "Jeremy Swayman",
      "nhlTeam": "BOS",
@@ -2157,6 +2144,19 @@
      "age": 28,
      "salary": 8250000,
      "gp": 24,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "02nom",
+     "name": "Andrei Vasilevskiy",
+     "nhlTeam": "TBL",
+     "pos": "G",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 32,
+     "salary": 9500000,
+     "gp": 25,
      "minorsEligible": false,
      "rookie": false
     },
@@ -2174,15 +2174,15 @@
      "rookie": false
     },
     {
-     "fantraxId": "02nom",
-     "name": "Andrei Vasilevskiy",
-     "nhlTeam": "TBL",
+     "fantraxId": "03ar6",
+     "name": "Ville Husso",
+     "nhlTeam": "ANA",
      "pos": "G",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 32,
-     "salary": 9500000,
-     "gp": 25,
+     "age": 31,
+     "salary": 2200000,
+     "gp": 14,
      "minorsEligible": false,
      "rookie": false
     }
@@ -2219,7 +2219,7 @@
      "fantraxStatusId": "1",
      "age": 31,
      "salary": 5000000,
-     "gp": 34,
+     "gp": 35,
      "minorsEligible": false,
      "rookie": false
     },
@@ -2276,6 +2276,19 @@
      "rookie": false
     },
     {
+     "fantraxId": "067y1",
+     "name": "Justin Hryckowian",
+     "nhlTeam": "DAL",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 25,
+     "salary": 950000,
+     "gp": 32,
+     "minorsEligible": true,
+     "rookie": false
+    },
+    {
      "fantraxId": "02un4",
      "name": "Connor McDavid",
      "nhlTeam": "EDM",
@@ -2285,19 +2298,6 @@
      "age": 29,
      "salary": 12500000,
      "gp": 36,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "049k7",
-     "name": "Martin Necas",
-     "nhlTeam": "COL",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 27,
-     "salary": 11500000,
-     "gp": 29,
      "minorsEligible": false,
      "rookie": false
     },
@@ -2323,7 +2323,20 @@
      "fantraxStatusId": "1",
      "age": 35,
      "salary": 6500000,
-     "gp": 33,
+     "gp": 34,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "02b76",
+     "name": "Vincent Trocheck",
+     "nhlTeam": "UTA",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 33,
+     "salary": 5625000,
+     "gp": 36,
      "minorsEligible": false,
      "rookie": false
     },
@@ -2375,7 +2388,7 @@
      "fantraxStatusId": "1",
      "age": 28,
      "salary": 4750000,
-     "gp": 32,
+     "gp": 33,
      "minorsEligible": false,
      "rookie": false
     },
@@ -2393,6 +2406,19 @@
      "rookie": false
     },
     {
+     "fantraxId": "06hco",
+     "name": "Zayne Parekh",
+     "nhlTeam": "CGY",
+     "pos": "D",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 20,
+     "salary": 953750,
+     "gp": 35,
+     "minorsEligible": true,
+     "rookie": false
+    },
+    {
      "fantraxId": "05af9",
      "name": "William Wallinder",
      "nhlTeam": "DET",
@@ -2406,42 +2432,16 @@
      "rookie": true
     },
     {
-     "fantraxId": "067y1",
-     "name": "Justin Hryckowian",
-     "nhlTeam": "DAL",
+     "fantraxId": "049k7",
+     "name": "Martin Necas",
+     "nhlTeam": "COL",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 25,
-     "salary": 950000,
-     "gp": 32,
-     "minorsEligible": true,
-     "rookie": false
-    },
-    {
-     "fantraxId": "02b76",
-     "name": "Vincent Trocheck",
-     "nhlTeam": "UTA",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 33,
-     "salary": 5625000,
-     "gp": 36,
+     "age": 27,
+     "salary": 11500000,
+     "gp": 30,
      "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "06hco",
-     "name": "Zayne Parekh",
-     "nhlTeam": "CGY",
-     "pos": "D",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 20,
-     "salary": 953750,
-     "gp": 35,
-     "minorsEligible": true,
      "rookie": false
     },
     {
@@ -2479,7 +2479,7 @@
      "fantraxStatusId": "3",
      "age": 20,
      "salary": 977917,
-     "gp": 32,
+     "gp": 33,
      "minorsEligible": true,
      "rookie": true
     },
@@ -2546,19 +2546,6 @@
      "salary": 909166,
      "gp": 27,
      "minorsEligible": true,
-     "rookie": false
-    },
-    {
-     "fantraxId": "05lwt",
-     "name": "Gage Goncalves",
-     "nhlTeam": "TBL",
-     "pos": "F",
-     "status": "MINORS",
-     "fantraxStatusId": "9",
-     "age": 25,
-     "salary": 1200000,
-     "gp": 30,
-     "minorsEligible": false,
      "rookie": false
     },
     {
@@ -2768,6 +2755,19 @@
    "logo": "https://fantraximg.com/logos/ess/tmLogo_esshmk62m758zm8o_256.webp",
    "players": [
     {
+     "fantraxId": "06bao",
+     "name": "Denver Barkey",
+     "nhlTeam": "PHI",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 21,
+     "salary": 925833,
+     "gp": 32,
+     "minorsEligible": true,
+     "rookie": false
+    },
+    {
      "fantraxId": "05r1i",
      "name": "Matty Beniers",
      "nhlTeam": "SEA",
@@ -2789,7 +2789,7 @@
      "fantraxStatusId": "1",
      "age": 24,
      "salary": 3900000,
-     "gp": 34,
+     "gp": 35,
      "minorsEligible": false,
      "rookie": false
     },
@@ -2803,19 +2803,6 @@
      "age": 28,
      "salary": 8500000,
      "gp": 26,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "04ezy",
-     "name": "Morgan Frost",
-     "nhlTeam": "CGY",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 27,
-     "salary": 4375000,
-     "gp": 34,
      "minorsEligible": false,
      "rookie": false
     },
@@ -2971,7 +2958,7 @@
      "fantraxStatusId": "1",
      "age": 24,
      "salary": 1150000,
-     "gp": 15,
+     "gp": 16,
      "minorsEligible": true,
      "rookie": false
     },
@@ -2989,16 +2976,16 @@
      "rookie": false
     },
     {
-     "fantraxId": "06bao",
-     "name": "Denver Barkey",
-     "nhlTeam": "PHI",
+     "fantraxId": "04ezy",
+     "name": "Morgan Frost",
+     "nhlTeam": "CGY",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 21,
-     "salary": 925833,
-     "gp": 31,
-     "minorsEligible": true,
+     "age": 27,
+     "salary": 4375000,
+     "gp": 34,
+     "minorsEligible": false,
      "rookie": false
     },
     {
@@ -3338,32 +3325,6 @@
    "logo": "https://fantraximg.com/logos/zxn/tmLogo_zxnj35rlmujtsvjk_256.webp",
    "players": [
     {
-     "fantraxId": "06c72",
-     "name": "Braeden Bowman",
-     "nhlTeam": "VGK",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 23,
-     "salary": 912500,
-     "gp": 33,
-     "minorsEligible": true,
-     "rookie": false
-    },
-    {
-     "fantraxId": "051uw",
-     "name": "Judd Caulfield",
-     "nhlTeam": "ANA",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 25,
-     "salary": 875000,
-     "gp": 33,
-     "minorsEligible": true,
-     "rookie": true
-    },
-    {
      "fantraxId": "02yjl",
      "name": "Leon Draisaitl",
      "nhlTeam": "EDM",
@@ -3403,14 +3364,53 @@
      "rookie": false
     },
     {
-     "fantraxId": "02ybk",
-     "name": "Artturi Lehkonen",
-     "nhlTeam": "COL",
+     "fantraxId": "05tpa",
+     "name": "Ville Koivunen",
+     "nhlTeam": "PIT",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "1",
-     "age": 31,
-     "salary": 4500000,
+     "age": 23,
+     "salary": 4000000,
+     "gp": 30,
+     "minorsEligible": true,
+     "rookie": false
+    },
+    {
+     "fantraxId": "05r1b",
+     "name": "Rutger McGroarty",
+     "nhlTeam": "PIT",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 22,
+     "salary": 950000,
+     "gp": 18,
+     "minorsEligible": true,
+     "rookie": false
+    },
+    {
+     "fantraxId": "02422",
+     "name": "Ryan Nugent-Hopkins",
+     "nhlTeam": "EDM",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 33,
+     "salary": 5125000,
+     "gp": 22,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "04zj5",
+     "name": "JJ Peterka",
+     "nhlTeam": "BOS",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 24,
+     "salary": 7700000,
      "gp": 33,
      "minorsEligible": false,
      "rookie": false
@@ -3468,28 +3468,15 @@
      "rookie": false
     },
     {
-     "fantraxId": "01xfq",
-     "name": "Vladimir Tarasenko",
-     "nhlTeam": "NYR",
+     "fantraxId": "01sio",
+     "name": "Mats Zuccarello",
+     "nhlTeam": "LAK",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "1",
-     "age": 35,
-     "salary": 2688889,
-     "gp": 5,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "042t5",
-     "name": "Tage Thompson",
-     "nhlTeam": "BUF",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 29,
-     "salary": 7142857,
-     "gp": 34,
+     "age": 39,
+     "salary": 1000000,
+     "gp": 22,
      "minorsEligible": false,
      "rookie": false
     },
@@ -3502,7 +3489,7 @@
      "fantraxStatusId": "1",
      "age": 41,
      "salary": 850000,
-     "gp": 33,
+     "gp": 34,
      "minorsEligible": false,
      "rookie": false
     },
@@ -3541,7 +3528,7 @@
      "fantraxStatusId": "1",
      "age": 28,
      "salary": 9000000,
-     "gp": 29,
+     "gp": 30,
      "minorsEligible": false,
      "rookie": false
     },
@@ -3559,6 +3546,32 @@
      "rookie": false
     },
     {
+     "fantraxId": "06c72",
+     "name": "Braeden Bowman",
+     "nhlTeam": "VGK",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "2",
+     "age": 23,
+     "salary": 912500,
+     "gp": 34,
+     "minorsEligible": true,
+     "rookie": false
+    },
+    {
+     "fantraxId": "051uw",
+     "name": "Judd Caulfield",
+     "nhlTeam": "ANA",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "2",
+     "age": 25,
+     "salary": 875000,
+     "gp": 34,
+     "minorsEligible": true,
+     "rookie": true
+    },
+    {
      "fantraxId": "0042t",
      "name": "Claude Giroux",
      "nhlTeam": "OTT",
@@ -3572,67 +3585,41 @@
      "rookie": false
     },
     {
-     "fantraxId": "05tpa",
-     "name": "Ville Koivunen",
-     "nhlTeam": "PIT",
+     "fantraxId": "02ybk",
+     "name": "Artturi Lehkonen",
+     "nhlTeam": "COL",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 23,
-     "salary": 4000000,
-     "gp": 30,
-     "minorsEligible": true,
-     "rookie": false
-    },
-    {
-     "fantraxId": "05r1b",
-     "name": "Rutger McGroarty",
-     "nhlTeam": "PIT",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 22,
-     "salary": 950000,
-     "gp": 18,
-     "minorsEligible": true,
-     "rookie": false
-    },
-    {
-     "fantraxId": "02422",
-     "name": "Ryan Nugent-Hopkins",
-     "nhlTeam": "EDM",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 33,
-     "salary": 5125000,
-     "gp": 22,
+     "age": 31,
+     "salary": 4500000,
+     "gp": 34,
      "minorsEligible": false,
      "rookie": false
     },
     {
-     "fantraxId": "04zj5",
-     "name": "JJ Peterka",
-     "nhlTeam": "BOS",
+     "fantraxId": "01xfq",
+     "name": "Vladimir Tarasenko",
+     "nhlTeam": "NYR",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 24,
-     "salary": 7700000,
-     "gp": 33,
+     "age": 35,
+     "salary": 2688889,
+     "gp": 6,
      "minorsEligible": false,
      "rookie": false
     },
     {
-     "fantraxId": "01sio",
-     "name": "Mats Zuccarello",
-     "nhlTeam": "LAK",
+     "fantraxId": "042t5",
+     "name": "Tage Thompson",
+     "nhlTeam": "BUF",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 39,
-     "salary": 1000000,
-     "gp": 22,
+     "age": 29,
+     "salary": 7142857,
+     "gp": 34,
      "minorsEligible": false,
      "rookie": false
     },
@@ -3749,7 +3736,7 @@
      "fantraxStatusId": "9",
      "age": 23,
      "salary": 1250000,
-     "gp": 29,
+     "gp": 30,
      "minorsEligible": true,
      "rookie": false
     },
@@ -3845,29 +3832,29 @@
      "rookie": false
     },
     {
-     "fantraxId": "01zs1",
-     "name": "Scott Wedgewood",
-     "nhlTeam": "COL",
-     "pos": "G",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 34,
-     "salary": 2500000,
-     "gp": 11,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
      "fantraxId": "04yg5",
      "name": "Jesper Wallstedt",
      "nhlTeam": "MIN",
      "pos": "G",
      "status": "ACTIVE",
-     "fantraxStatusId": "2",
+     "fantraxStatusId": "1",
      "age": 24,
      "salary": 2200000,
      "gp": 30,
      "minorsEligible": true,
+     "rookie": false
+    },
+    {
+     "fantraxId": "01zs1",
+     "name": "Scott Wedgewood",
+     "nhlTeam": "COL",
+     "pos": "G",
+     "status": "ACTIVE",
+     "fantraxStatusId": "2",
+     "age": 34,
+     "salary": 2500000,
+     "gp": 11,
+     "minorsEligible": false,
      "rookie": false
     },
     {
@@ -3907,19 +3894,6 @@
    "shortName": "RRLM",
    "logo": "https://fantraximg.com/logos/ecv/tmLogo_ecve78ckmsxl2bu1_256.webp",
    "players": [
-    {
-     "fantraxId": "06h8h",
-     "name": "Trevor Connelly",
-     "nhlTeam": "VGK",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 20,
-     "salary": 975000,
-     "gp": 34,
-     "minorsEligible": true,
-     "rookie": true
-    },
     {
      "fantraxId": "03as8",
      "name": "Nikolaj Ehlers",
@@ -3968,7 +3942,33 @@
      "fantraxStatusId": "1",
      "age": 31,
      "salary": 8500000,
-     "gp": 33,
+     "gp": 34,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "05tqt",
+     "name": "Wyatt Johnston",
+     "nhlTeam": "DAL",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 23,
+     "salary": 8400000,
+     "gp": 30,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "05xrx",
+     "name": "Marco Kasper",
+     "nhlTeam": "DET",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 22,
+     "salary": 886667,
+     "gp": 16,
      "minorsEligible": false,
      "rookie": false
     },
@@ -3986,15 +3986,28 @@
      "rookie": false
     },
     {
-     "fantraxId": "0644b",
-     "name": "Will Smith",
-     "nhlTeam": "SJS",
+     "fantraxId": "048vf",
+     "name": "Andrei Svechnikov",
+     "nhlTeam": "CAR",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "1",
-     "age": 21,
-     "salary": 950000,
-     "gp": 37,
+     "age": 26,
+     "salary": 7750000,
+     "gp": 31,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "01c12",
+     "name": "John Tavares",
+     "nhlTeam": "TOR",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 36,
+     "salary": 4389280,
+     "gp": 25,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4033,7 +4046,20 @@
      "fantraxStatusId": "1",
      "age": 33,
      "salary": 8500000,
-     "gp": 33,
+     "gp": 34,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "051z1",
+     "name": "Justin Barron",
+     "nhlTeam": "STL",
+     "pos": "D",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 25,
+     "salary": 1575000,
+     "gp": 32,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4064,19 +4090,6 @@
      "rookie": false
     },
     {
-     "fantraxId": "02noq",
-     "name": "Mike Matheson",
-     "nhlTeam": "MTL",
-     "pos": "D",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 32,
-     "salary": 6000000,
-     "gp": 12,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
      "fantraxId": "05yli",
      "name": "Pavel Mintyukov",
      "nhlTeam": "ANA",
@@ -4085,7 +4098,7 @@
      "fantraxStatusId": "1",
      "age": 23,
      "salary": 7200000,
-     "gp": 31,
+     "gp": 32,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4116,6 +4129,19 @@
      "rookie": false
     },
     {
+     "fantraxId": "06h8h",
+     "name": "Trevor Connelly",
+     "nhlTeam": "VGK",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "2",
+     "age": 20,
+     "salary": 975000,
+     "gp": 35,
+     "minorsEligible": true,
+     "rookie": true
+    },
+    {
      "fantraxId": "04mtp",
      "name": "Dylan Cozens",
      "nhlTeam": "OTT",
@@ -4129,32 +4155,6 @@
      "rookie": false
     },
     {
-     "fantraxId": "05tqt",
-     "name": "Wyatt Johnston",
-     "nhlTeam": "DAL",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 23,
-     "salary": 8400000,
-     "gp": 30,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "05xrx",
-     "name": "Marco Kasper",
-     "nhlTeam": "DET",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 22,
-     "salary": 886667,
-     "gp": 16,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
      "fantraxId": "038vb",
      "name": "Travis Konecny",
      "nhlTeam": "PHI",
@@ -4163,7 +4163,7 @@
      "fantraxStatusId": "2",
      "age": 29,
      "salary": 8750000,
-     "gp": 25,
+     "gp": 26,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4181,41 +4181,28 @@
      "rookie": false
     },
     {
-     "fantraxId": "048vf",
-     "name": "Andrei Svechnikov",
-     "nhlTeam": "CAR",
+     "fantraxId": "0644b",
+     "name": "Will Smith",
+     "nhlTeam": "SJS",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 26,
-     "salary": 7750000,
-     "gp": 31,
+     "age": 21,
+     "salary": 950000,
+     "gp": 38,
      "minorsEligible": false,
      "rookie": false
     },
     {
-     "fantraxId": "01c12",
-     "name": "John Tavares",
-     "nhlTeam": "TOR",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 36,
-     "salary": 4389280,
-     "gp": 25,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "051z1",
-     "name": "Justin Barron",
-     "nhlTeam": "STL",
+     "fantraxId": "02noq",
+     "name": "Mike Matheson",
+     "nhlTeam": "MTL",
      "pos": "D",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 25,
-     "salary": 1575000,
-     "gp": 32,
+     "age": 32,
+     "salary": 6000000,
+     "gp": 12,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4402,25 +4389,12 @@
      "rookie": true
     },
     {
-     "fantraxId": "0529k",
-     "name": "Yaroslav Askarov",
-     "nhlTeam": "SJS",
-     "pos": "G",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 24,
-     "salary": 2000000,
-     "gp": 25,
-     "minorsEligible": true,
-     "rookie": false
-    },
-    {
      "fantraxId": "01t68",
      "name": "Cam Talbot",
      "nhlTeam": "CBJ",
      "pos": "G",
      "status": "ACTIVE",
-     "fantraxStatusId": "2",
+     "fantraxStatusId": "1",
      "age": 39,
      "salary": 950000,
      "gp": 18,
@@ -4433,11 +4407,24 @@
      "nhlTeam": "CGY",
      "pos": "G",
      "status": "ACTIVE",
-     "fantraxStatusId": "2",
+     "fantraxStatusId": "1",
      "age": 25,
      "salary": 7500000,
      "gp": 20,
      "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "0529k",
+     "name": "Yaroslav Askarov",
+     "nhlTeam": "SJS",
+     "pos": "G",
+     "status": "ACTIVE",
+     "fantraxStatusId": "2",
+     "age": 24,
+     "salary": 2000000,
+     "gp": 26,
+     "minorsEligible": true,
      "rookie": false
     },
     {
@@ -4491,19 +4478,6 @@
    "logo": "https://fantraximg.com/logos/ap2/tmLogo_ap27wmomm756fcqv_256.webp",
    "players": [
     {
-     "fantraxId": "02un7",
-     "name": "Aleksander Barkov",
-     "nhlTeam": "FLA",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 31,
-     "salary": 10000000,
-     "gp": 13,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
      "fantraxId": "03raf",
      "name": "Brock Boeser",
      "nhlTeam": "VAN",
@@ -4512,7 +4486,7 @@
      "fantraxStatusId": "1",
      "age": 29,
      "salary": 7250000,
-     "gp": 36,
+     "gp": 37,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4530,19 +4504,6 @@
      "rookie": false
     },
     {
-     "fantraxId": "05rjd",
-     "name": "Cutter Gauthier",
-     "nhlTeam": "ANA",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 22,
-     "salary": 13500000,
-     "gp": 34,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
      "fantraxId": "01skr",
      "name": "Mikael Granlund",
      "nhlTeam": "ANA",
@@ -4551,7 +4512,7 @@
      "fantraxStatusId": "1",
      "age": 34,
      "salary": 7000000,
-     "gp": 34,
+     "gp": 35,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4564,7 +4525,7 @@
      "fantraxStatusId": "1",
      "age": 33,
      "salary": 8137500,
-     "gp": 34,
+     "gp": 35,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4577,7 +4538,33 @@
      "fantraxStatusId": "1",
      "age": 25,
      "salary": 3625000,
-     "gp": 33,
+     "gp": 34,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "04bdb",
+     "name": "Jack Hughes",
+     "nhlTeam": "NJD",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 25,
+     "salary": 8000000,
+     "gp": 34,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "02noo",
+     "name": "Mark Jankowski",
+     "nhlTeam": "CAR",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 32,
+     "salary": 1850000,
+     "gp": 29,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4590,7 +4577,7 @@
      "fantraxStatusId": "1",
      "age": 36,
      "salary": 7000000,
-     "gp": 33,
+     "gp": 34,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4642,7 +4629,7 @@
      "fantraxStatusId": "1",
      "age": 27,
      "salary": 6200000,
-     "gp": 27,
+     "gp": 28,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4707,7 +4694,7 @@
      "fantraxStatusId": "1",
      "age": 19,
      "salary": 986250,
-     "gp": 33,
+     "gp": 34,
      "minorsEligible": true,
      "rookie": false
     },
@@ -4720,33 +4707,33 @@
      "fantraxStatusId": "1",
      "age": 32,
      "salary": 7250000,
-     "gp": 33,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "04bdb",
-     "name": "Jack Hughes",
-     "nhlTeam": "NJD",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 25,
-     "salary": 8000000,
      "gp": 34,
      "minorsEligible": false,
      "rookie": false
     },
     {
-     "fantraxId": "02noo",
-     "name": "Mark Jankowski",
-     "nhlTeam": "CAR",
+     "fantraxId": "02un7",
+     "name": "Aleksander Barkov",
+     "nhlTeam": "FLA",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 32,
-     "salary": 1850000,
-     "gp": 29,
+     "age": 31,
+     "salary": 10000000,
+     "gp": 13,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "05rjd",
+     "name": "Cutter Gauthier",
+     "nhlTeam": "ANA",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "2",
+     "age": 22,
+     "salary": 13500000,
+     "gp": 35,
      "minorsEligible": false,
      "rookie": false
     },
@@ -4928,7 +4915,7 @@
      "fantraxStatusId": "1",
      "age": 24,
      "salary": 875000,
-     "gp": 21,
+     "gp": 22,
      "minorsEligible": true,
      "rookie": true
     },
@@ -5048,19 +5035,6 @@
      "rookie": false
     },
     {
-     "fantraxId": "067xd",
-     "name": "T.J. Hughes",
-     "nhlTeam": "COL",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 25,
-     "salary": 952500,
-     "gp": 33,
-     "minorsEligible": true,
-     "rookie": true
-    },
-    {
      "fantraxId": "05gda",
      "name": "Kent Johnson",
      "nhlTeam": "CBJ",
@@ -5121,7 +5095,7 @@
      "fantraxStatusId": "1",
      "age": 22,
      "salary": 886666,
-     "gp": 35,
+     "gp": 36,
      "minorsEligible": true,
      "rookie": false
     },
@@ -5269,6 +5243,19 @@
      "rookie": false
     },
     {
+     "fantraxId": "067xd",
+     "name": "T.J. Hughes",
+     "nhlTeam": "COL",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "2",
+     "age": 25,
+     "salary": 952500,
+     "gp": 34,
+     "minorsEligible": true,
+     "rookie": true
+    },
+    {
      "fantraxId": "06bdr",
      "name": "Roman Kantserov",
      "nhlTeam": "CHI",
@@ -5342,7 +5329,7 @@
      "fantraxStatusId": "9",
      "age": 24,
      "salary": 4250000,
-     "gp": 35,
+     "gp": 36,
      "minorsEligible": true,
      "rookie": false
     },
@@ -5464,6 +5451,19 @@
      "rookie": false
     },
     {
+     "fantraxId": "02ycf",
+     "name": "Casey DeSmith",
+     "nhlTeam": "DAL",
+     "pos": "G",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 35,
+     "salary": 1050000,
+     "gp": 8,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
      "fantraxId": "03mkm",
      "name": "Adin Hill",
      "nhlTeam": "VGK",
@@ -5472,20 +5472,7 @@
      "fantraxStatusId": "1",
      "age": 30,
      "salary": 6250000,
-     "gp": 17,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "039sy",
-     "name": "Alex Nedeljkovic",
-     "nhlTeam": "SJS",
-     "pos": "G",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 30,
-     "salary": 3000000,
-     "gp": 14,
+     "gp": 18,
      "minorsEligible": false,
      "rookie": false
     },
@@ -5503,19 +5490,6 @@
      "rookie": false
     },
     {
-     "fantraxId": "02ycf",
-     "name": "Casey DeSmith",
-     "nhlTeam": "DAL",
-     "pos": "G",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 35,
-     "salary": 1050000,
-     "gp": 8,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
      "fantraxId": "01d6c",
      "name": "Jacob Markstrom",
      "nhlTeam": "FLA",
@@ -5525,6 +5499,19 @@
      "age": 36,
      "salary": 6000000,
      "gp": 21,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "039sy",
+     "name": "Alex Nedeljkovic",
+     "nhlTeam": "SJS",
+     "pos": "G",
+     "status": "ACTIVE",
+     "fantraxStatusId": "2",
+     "age": 30,
+     "salary": 3000000,
+     "gp": 14,
      "minorsEligible": false,
      "rookie": false
     },
@@ -5550,7 +5537,7 @@
      "fantraxStatusId": "9",
      "age": 24,
      "salary": 1100000,
-     "gp": 24,
+     "gp": 25,
      "minorsEligible": true,
      "rookie": false
     },
@@ -5631,6 +5618,19 @@
      "rookie": false
     },
     {
+     "fantraxId": "05ymk",
+     "name": "Luca Del Bel Belluz",
+     "nhlTeam": "CBJ",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 23,
+     "salary": 859999,
+     "gp": 23,
+     "minorsEligible": true,
+     "rookie": false
+    },
+    {
      "fantraxId": "03rae",
      "name": "Joel Eriksson Ek",
      "nhlTeam": "MIN",
@@ -5670,19 +5670,6 @@
      "rookie": false
     },
     {
-     "fantraxId": "066q4",
-     "name": "Konsta Helenius",
-     "nhlTeam": "BUF",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 20,
-     "salary": 942500,
-     "gp": 19,
-     "minorsEligible": true,
-     "rookie": true
-    },
-    {
      "fantraxId": "05gvq",
      "name": "Seth Jarvis",
      "nhlTeam": "CAR",
@@ -5692,6 +5679,19 @@
      "age": 24,
      "salary": 7420087,
      "gp": 22,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "05ltt",
+     "name": "Alex Laferriere",
+     "nhlTeam": "LAK",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 25,
+     "salary": 4100000,
+     "gp": 31,
      "minorsEligible": false,
      "rookie": false
     },
@@ -5709,15 +5709,15 @@
      "rookie": false
     },
     {
-     "fantraxId": "01zql",
-     "name": "Brock Nelson",
-     "nhlTeam": "COL",
+     "fantraxId": "04uqa",
+     "name": "Vasily Podkolzin",
+     "nhlTeam": "EDM",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "1",
-     "age": 35,
-     "salary": 7500000,
-     "gp": 33,
+     "age": 25,
+     "salary": 2950000,
+     "gp": 36,
      "minorsEligible": false,
      "rookie": false
     },
@@ -5761,19 +5761,6 @@
      "rookie": false
     },
     {
-     "fantraxId": "04yu6",
-     "name": "Jamie Drysdale",
-     "nhlTeam": "PHI",
-     "pos": "D",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 24,
-     "salary": 6500000,
-     "gp": 35,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
      "fantraxId": "05oxk",
      "name": "Mason Lohrei",
      "nhlTeam": "BOS",
@@ -5784,6 +5771,19 @@
      "salary": 3200000,
      "gp": 32,
      "minorsEligible": false,
+     "rookie": false
+    },
+    {
+     "fantraxId": "05tqu",
+     "name": "Logan Mailloux",
+     "nhlTeam": "STL",
+     "pos": "D",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 23,
+     "salary": 850000,
+     "gp": 18,
+     "minorsEligible": true,
      "rookie": false
     },
     {
@@ -5800,28 +5800,28 @@
      "rookie": false
     },
     {
-     "fantraxId": "05ymk",
-     "name": "Luca Del Bel Belluz",
-     "nhlTeam": "CBJ",
+     "fantraxId": "066q4",
+     "name": "Konsta Helenius",
+     "nhlTeam": "BUF",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 23,
-     "salary": 859999,
-     "gp": 23,
+     "age": 20,
+     "salary": 942500,
+     "gp": 19,
      "minorsEligible": true,
-     "rookie": false
+     "rookie": true
     },
     {
-     "fantraxId": "05ltt",
-     "name": "Alex Laferriere",
-     "nhlTeam": "LAK",
+     "fantraxId": "01zql",
+     "name": "Brock Nelson",
+     "nhlTeam": "COL",
      "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 25,
-     "salary": 4100000,
-     "gp": 31,
+     "age": 35,
+     "salary": 7500000,
+     "gp": 34,
      "minorsEligible": false,
      "rookie": false
     },
@@ -5834,19 +5834,6 @@
      "fantraxStatusId": "2",
      "age": 24,
      "salary": 6000000,
-     "gp": 36,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "04uqa",
-     "name": "Vasily Podkolzin",
-     "nhlTeam": "EDM",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 25,
-     "salary": 2950000,
      "gp": 36,
      "minorsEligible": false,
      "rookie": false
@@ -5865,16 +5852,16 @@
      "rookie": false
     },
     {
-     "fantraxId": "05tqu",
-     "name": "Logan Mailloux",
-     "nhlTeam": "STL",
+     "fantraxId": "04yu6",
+     "name": "Jamie Drysdale",
+     "nhlTeam": "PHI",
      "pos": "D",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 23,
-     "salary": 850000,
-     "gp": 18,
-     "minorsEligible": true,
+     "age": 24,
+     "salary": 6500000,
+     "gp": 36,
+     "minorsEligible": false,
      "rookie": false
     },
     {
@@ -5951,7 +5938,7 @@
      "fantraxStatusId": "9",
      "age": 20,
      "salary": 974167,
-     "gp": 33,
+     "gp": 34,
      "minorsEligible": true,
      "rookie": true
     },
@@ -5977,7 +5964,7 @@
      "fantraxStatusId": "9",
      "age": 27,
      "salary": 2250000,
-     "gp": 36,
+     "gp": 37,
      "minorsEligible": true,
      "rookie": false
     },
@@ -6055,35 +6042,35 @@
      "fantraxStatusId": "9",
      "age": 24,
      "salary": 916667,
-     "gp": 19,
+     "gp": 20,
      "minorsEligible": true,
      "rookie": false
     },
     {
-     "fantraxId": "05xct",
-     "name": "Jet Greaves",
-     "nhlTeam": "CBJ",
+     "fantraxId": "04qzc",
+     "name": "Joel Hofer",
+     "nhlTeam": "STL",
      "pos": "G",
      "status": "ACTIVE",
      "fantraxStatusId": "1",
-     "age": 25,
-     "salary": 5000000,
-     "gp": 17,
-     "minorsEligible": true,
+     "age": 26,
+     "salary": 3400000,
+     "gp": 25,
+     "minorsEligible": false,
      "rookie": false
     },
     {
-     "fantraxId": "06j7t",
-     "name": "Ilya Nabokov",
-     "nhlTeam": "COL",
+     "fantraxId": "0457k",
+     "name": "Jake Oettinger",
+     "nhlTeam": "DAL",
      "pos": "G",
      "status": "ACTIVE",
      "fantraxStatusId": "1",
-     "age": 23,
-     "salary": 975000,
-     "gp": 3,
-     "minorsEligible": true,
-     "rookie": true
+     "age": 27,
+     "salary": 8250000,
+     "gp": 26,
+     "minorsEligible": false,
+     "rookie": false
     },
     {
      "fantraxId": "01ud1",
@@ -6099,30 +6086,30 @@
      "rookie": false
     },
     {
-     "fantraxId": "04qzc",
-     "name": "Joel Hofer",
-     "nhlTeam": "STL",
+     "fantraxId": "05xct",
+     "name": "Jet Greaves",
+     "nhlTeam": "CBJ",
      "pos": "G",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 26,
-     "salary": 3400000,
-     "gp": 25,
-     "minorsEligible": false,
+     "age": 25,
+     "salary": 5000000,
+     "gp": 17,
+     "minorsEligible": true,
      "rookie": false
     },
     {
-     "fantraxId": "0457k",
-     "name": "Jake Oettinger",
-     "nhlTeam": "DAL",
+     "fantraxId": "06j7t",
+     "name": "Ilya Nabokov",
+     "nhlTeam": "COL",
      "pos": "G",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 27,
-     "salary": 8250000,
-     "gp": 26,
-     "minorsEligible": false,
-     "rookie": false
+     "age": 23,
+     "salary": 975000,
+     "gp": 4,
+     "minorsEligible": true,
+     "rookie": true
     },
     {
      "fantraxId": "03y7l",
@@ -6188,6 +6175,19 @@
      "rookie": true
     },
     {
+     "fantraxId": "0644c",
+     "name": "Daniil But",
+     "nhlTeam": "UTA",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 21,
+     "salary": 972500,
+     "gp": 25,
+     "minorsEligible": true,
+     "rookie": false
+    },
+    {
      "fantraxId": "04lo0",
      "name": "Quinton Byfield",
      "nhlTeam": "LAK",
@@ -6222,7 +6222,7 @@
      "fantraxStatusId": "1",
      "age": 24,
      "salary": 3750000,
-     "gp": 34,
+     "gp": 35,
      "minorsEligible": false,
      "rookie": false
     },
@@ -6248,7 +6248,7 @@
      "fantraxStatusId": "1",
      "age": 34,
      "salary": 7000000,
-     "gp": 33,
+     "gp": 34,
      "minorsEligible": false,
      "rookie": false
     },
@@ -6279,6 +6279,19 @@
      "rookie": false
     },
     {
+     "fantraxId": "03ra8",
+     "name": "Timo Meier",
+     "nhlTeam": "NJD",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "1",
+     "age": 30,
+     "salary": 8800000,
+     "gp": 34,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
      "fantraxId": "061im",
      "name": "Michael Misa",
      "nhlTeam": "SJS",
@@ -6287,7 +6300,7 @@
      "fantraxStatusId": "1",
      "age": 19,
      "salary": 986250,
-     "gp": 37,
+     "gp": 38,
      "minorsEligible": true,
      "rookie": false
     },
@@ -6305,28 +6318,15 @@
      "rookie": false
     },
     {
-     "fantraxId": "04o0g",
-     "name": "Marco Rossi",
-     "nhlTeam": "VAN",
-     "pos": "F",
+     "fantraxId": "03mqg",
+     "name": "Jakob Chychrun",
+     "nhlTeam": "WSH",
+     "pos": "D",
      "status": "ACTIVE",
      "fantraxStatusId": "1",
-     "age": 25,
-     "salary": 5000000,
-     "gp": 34,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "04y8g",
-     "name": "Trevor Zegras",
-     "nhlTeam": "PHI",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "1",
-     "age": 25,
-     "salary": 9125000,
-     "gp": 35,
+     "age": 28,
+     "salary": 9000000,
+     "gp": 24,
      "minorsEligible": false,
      "rookie": false
     },
@@ -6396,19 +6396,6 @@
      "rookie": false
     },
     {
-     "fantraxId": "0644c",
-     "name": "Daniil But",
-     "nhlTeam": "UTA",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 21,
-     "salary": 972500,
-     "gp": 25,
-     "minorsEligible": true,
-     "rookie": false
-    },
-    {
      "fantraxId": "04zo0",
      "name": "Pavel Dorofeyev",
      "nhlTeam": "NYR",
@@ -6418,19 +6405,6 @@
      "age": 26,
      "salary": 11000000,
      "gp": 22,
-     "minorsEligible": false,
-     "rookie": false
-    },
-    {
-     "fantraxId": "03ra8",
-     "name": "Timo Meier",
-     "nhlTeam": "NJD",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 30,
-     "salary": 8800000,
-     "gp": 34,
      "minorsEligible": false,
      "rookie": false
     },
@@ -6461,6 +6435,19 @@
      "rookie": false
     },
     {
+     "fantraxId": "04o0g",
+     "name": "Marco Rossi",
+     "nhlTeam": "VAN",
+     "pos": "F",
+     "status": "ACTIVE",
+     "fantraxStatusId": "2",
+     "age": 25,
+     "salary": 5000000,
+     "gp": 35,
+     "minorsEligible": false,
+     "rookie": false
+    },
+    {
      "fantraxId": "05r50",
      "name": "Mackie Samoskevich",
      "nhlTeam": "SEA",
@@ -6474,15 +6461,15 @@
      "rookie": false
     },
     {
-     "fantraxId": "03mqg",
-     "name": "Jakob Chychrun",
-     "nhlTeam": "WSH",
-     "pos": "D",
+     "fantraxId": "04y8g",
+     "name": "Trevor Zegras",
+     "nhlTeam": "PHI",
+     "pos": "F",
      "status": "ACTIVE",
      "fantraxStatusId": "2",
-     "age": 28,
-     "salary": 9000000,
-     "gp": 24,
+     "age": 25,
+     "salary": 9125000,
+     "gp": 36,
      "minorsEligible": false,
      "rookie": false
     },
@@ -6729,7 +6716,7 @@
      "fantraxStatusId": "1",
      "age": 28,
      "salary": 3666667,
-     "gp": 20,
+     "gp": 21,
      "minorsEligible": false,
      "rookie": false
     },
