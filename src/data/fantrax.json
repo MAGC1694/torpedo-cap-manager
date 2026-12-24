@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-23T09:02:10.687Z",
+ "syncedAt": "2026-12-24T09:03:39.542Z",
  "leagueId": "1g2v4isomo2ukdb9",
  "teams": [
   {
@@ -3585,19 +3585,6 @@
      "rookie": false
     },
     {
-     "fantraxId": "064mz",
-     "name": "Charlie Stramel",
-     "nhlTeam": "MIN",
-     "pos": "F",
-     "status": "ACTIVE",
-     "fantraxStatusId": "2",
-     "age": 22,
-     "salary": 1075000,
-     "gp": 0,
-     "minorsEligible": true,
-     "rookie": true
-    },
-    {
      "fantraxId": "05ymn",
      "name": "Maveric Lamoureux",
      "nhlTeam": "UTA",
@@ -3713,6 +3700,19 @@
      "gp": 0,
      "minorsEligible": true,
      "rookie": false
+    },
+    {
+     "fantraxId": "064mz",
+     "name": "Charlie Stramel",
+     "nhlTeam": "MIN",
+     "pos": "F",
+     "status": "MINORS",
+     "fantraxStatusId": "9",
+     "age": 22,
+     "salary": 1075000,
+     "gp": 0,
+     "minorsEligible": true,
+     "rookie": true
     },
     {
      "fantraxId": "05rj4",
@@ -3871,7 +3871,7 @@
      "rookie": false
     }
    ],
-   "capUsed": 134930912,
+   "capUsed": 133855912,
    "cap": 145000000,
    "floor": 116000000
   },
@@ -5913,6 +5913,19 @@
      "age": 20,
      "salary": 974167,
      "gp": 37,
+     "minorsEligible": true,
+     "rookie": true
+    },
+    {
+     "fantraxId": "060ja",
+     "name": "Quinn Finley",
+     "nhlTeam": "NYI",
+     "pos": "F",
+     "status": "MINORS",
+     "fantraxStatusId": "9",
+     "age": 22,
+     "salary": 980000,
+     "gp": 6,
      "minorsEligible": true,
      "rookie": true
     },
